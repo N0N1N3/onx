@@ -1,0 +1,12 @@
+<?php 
+$array['tooltip_streams'] = [
+    'movie_symlink' => 'If you choose yes, VOD will not be re-encoded, but a symlink will be used instead that goes directly to your original Source. However, if you are planning to copy the VOD, on another Load Balancer Server othan than the one that the source is located to, VOD will be copied & re-encoded regardless of this setting. If you are planning to transcode, add subtitles or any kind of stuff that needs re-encode, you need to keep this off', 
+    'direct_source' => 'This stream will not be restreamed and the stream URL will be used instead.', 
+    'remove_subtitles' => 'In case your video file has subtitles on it, you may wish to remove them, so you can add your own. It is highly recommended to enable this if you add your own subtitles.', 
+    'subtitles_location' => 'You can select multiple subtitles to add to your vod. All subtitles in *.srt format should be supported. The subtitles will NOT be embed in the video codec, but as seperate subtitle codec inside the VOD. For this reason, the vod needs to encoded but this process is very fast and it will not consume any CPU Power. Please note that some devices might not be able to play the subtitles correctly but this is also depending on the vod output format.', 
+    'redirect_stream' => 'Choosing Yes, user will connect to your own DNS, as any other stream, and a redirection will be applied. Choosing NO, the stream source will not be protected and the original source will appear in the bouquet list. User will not connect to your server at all', 
+    'load_balancer_servers' => 'Select the Servers you want VOD to be saved to. Load balancing will be used.', 
+    'read_native' => 'If you set this to NO, IPTV Panel will read the input as fast as possible. Any process should be executed faster, however your CPU usage may increase, especially when you are transcoding. It is recommended to enable this if you are transcoding, otherwise set this to NO.', 
+    'transcode_profile_id' => 'Sometimes, in order to make a stream compatible with most devices, it must be transcoded. Please note that the transcode will only be applied to the server(s) that take the stream directly from the source, all other servers attached to the transcoding server will not transcode the stream.'
+];
+$array['tooltip_bouquet'] = ['isLocked' => 'is you choose Yes | the bouquet will be Hidden and Locked with Password on Android APP, Windows App, STB Box. End user will go to Locked Packages and unlock this one.'];

