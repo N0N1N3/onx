@@ -48,8 +48,12 @@ class Backup_AppAdmin
         $database = $config['db']['database'];
         $port = $config['db']['port'];
         $file = date('Y-m-d_H_i_s');
-        $command = 'mysqldump -u' . $username . ' -p' . $password . ' ' . $database . ' > /var/www/html/' . $file . '.sql';
-        exec('(mysqldump -u' . $username . ' -p' . $password . ' ' . $database . ' | gzip > /var/www/b/' . $file . '.gz) 2>&1', $output, $result);
+        $dumpCmd = 'MYSQL_PWD=' . escapeshellarg($password) . ' mysqldump -u' . escapeshellarg($username) . ' -P' . intval($port) . ' ' . escapeshellarg($database);
+        exec('(' . $dumpCmd . ' | gzip > /var/www/b/' . $file . '.gz) 2>&1', $output, $result);
+        if( class_exists('PanelLogger') ) 
+        {
+            PanelLogger::event('BACKUP_RUN', 'manual backup executed', ['result' => $result, 'file' => $file . '.gz']);
+        }
         var_dump($result);
         echo '<br />';
         var_dump($output);

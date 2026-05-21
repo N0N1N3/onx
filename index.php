@@ -28,9 +28,25 @@ if( $intro->auth->auth_admin() )
         include('header.php');
     }
     $act = str_replace('.php', '', $intro->act);
+    PanelLogger::requestStart($intro->app, $act);
     if( method_exists($class, $act) ) 
     {
-        $class->$act();
+        PanelLogger::methodCall($app_class, $act);
+        PanelLogger::actionStart($intro->app, $act);
+        try
+        {
+            $class->$act();
+            PanelLogger::actionEnd($intro->app, $act, 'OK');
+        }
+        catch( Exception $e ) 
+        {
+            PanelLogger::actionError($intro->app, $act, $e->getMessage(), [
+                'file' => $e->getFile(),
+                'line' => $e->getLine()
+            ]);
+            PanelLogger::actionEnd($intro->app, $act, 'EXCEPTION');
+            throw $e;
+        }
     }
     else
     {

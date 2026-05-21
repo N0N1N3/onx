@@ -1,0 +1,3219 @@
+{
+    "generated_at": "2026-05-21T13:46:27+00:00",
+    "root": "/workspace/onx",
+    "php_files_scanned": 204,
+    "obf_function_count": 121,
+    "functions": [
+        {
+            "name": "_obf_0D011E16010C0A3322370E3E072C312F130B400C152411",
+            "defined_in": "load.php",
+            "defined_line": 805,
+            "arg_count": 1,
+            "args_raw": "$title = ''",
+            "usage_count": 243,
+            "used_in_files_count": 58,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 805
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 167
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 474
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 780
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 166
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 303
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 381
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1510
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1687
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1759
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D01250828283822072939021F5B09051E1F2B2A073411",
+            "defined_in": "load2.php",
+            "defined_line": 1003,
+            "arg_count": 2,
+            "args_raw": "$stream_id, $row",
+            "usage_count": 3,
+            "used_in_files_count": 3,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 1003
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 433
+                },
+                {
+                    "file": "apps/movies.php",
+                    "line": 118
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D013F08222413321E283D40402B3E082C2B3F29103432",
+            "defined_in": "load2.php",
+            "defined_line": 293,
+            "arg_count": 3,
+            "args_raw": "$id, $failed, $return",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 293
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D02153F1E043D353617120B2B2226110C0B3706371832",
+            "defined_in": "load.php",
+            "defined_line": 288,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 2,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 288
+                },
+                {
+                    "file": "includes/Db.php",
+                    "line": 1409
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D032526222A033D1A2F331C092F2C3636101E15182F22",
+            "defined_in": "load.php",
+            "defined_line": 801,
+            "arg_count": 2,
+            "args_raw": "$title = '', $type = 'default'",
+            "usage_count": 266,
+            "used_in_files_count": 58,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 801
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 156
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 394
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 778
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 163
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 236
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 365
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1487
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1571
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1758
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D042827394002382E07271E152934171C2F1B331B0C11",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 175,
+            "arg_count": 5,
+            "args_raw": "$sel_name, $array, $comp, $txt = '', $first_value = 0",
+            "usage_count": 8,
+            "used_in_files_count": 5,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 175
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 570
+                },
+                {
+                    "file": "apps/movies.php",
+                    "line": 289
+                },
+                {
+                    "file": "apps/settings.php",
+                    "line": 146
+                },
+                {
+                    "file": "apps/settings.php",
+                    "line": 164
+                },
+                {
+                    "file": "apps/settings.php",
+                    "line": 173
+                },
+                {
+                    "file": "apps/admin_menu.php",
+                    "line": 92
+                },
+                {
+                    "file": "apps/admin_menu.php",
+                    "line": 135
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D0524123B2E153138140835181413142829355C032622",
+            "defined_in": "load.php",
+            "defined_line": 574,
+            "arg_count": 2,
+            "args_raw": "$value, $callback",
+            "usage_count": 4,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 574
+                },
+                {
+                    "file": "load.php",
+                    "line": 580
+                },
+                {
+                    "file": "load.php",
+                    "line": 588
+                },
+                {
+                    "file": "load.php",
+                    "line": 599
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D060735305C5C07152D1733241F3E070A1221100A4032",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 2,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "apps/users.php",
+                    "line": 1134
+                },
+                {
+                    "file": "apps/users.php",
+                    "line": 1213
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D060C13350B3B1827071E150A5C171A1B0E3C0B1E0211",
+            "defined_in": "load.php",
+            "defined_line": 656,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 656
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D060F362C303B09232D1026271340150D332934031422",
+            "defined_in": "load.php",
+            "defined_line": 861,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 2,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 827
+                },
+                {
+                    "file": "load.php",
+                    "line": 861
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D065C2709290E0F3F3B130824333F1A18100A182A1E32",
+            "defined_in": "load.php",
+            "defined_line": 357,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 357
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D070E0B0D1C130F05322B102811365B3516331D243222",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 626
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911",
+            "defined_in": "load.php",
+            "defined_line": 869,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 26,
+            "used_in_files_count": 15,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 869
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 49
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 396
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 235
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 446
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 157
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 406
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 570
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 808
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 953
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D0737101B0328065C3B39281F14280201300D21132711",
+            "defined_in": "load.php",
+            "defined_line": 597,
+            "arg_count": 1,
+            "args_raw": "$value",
+            "usage_count": 4,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 597
+                },
+                {
+                    "file": "load.php",
+                    "line": 609
+                },
+                {
+                    "file": "load.php",
+                    "line": 610
+                },
+                {
+                    "file": "load.php",
+                    "line": 611
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D08132E252733262C29011607331D0E0C210806023732",
+            "defined_in": "load.php",
+            "defined_line": 302,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 3,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 302
+                },
+                {
+                    "file": "load.php",
+                    "line": 311
+                },
+                {
+                    "file": "load.php",
+                    "line": 332
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D0819072B341F211D1B32292A2135372C0F0419171201",
+            "defined_in": "load.php",
+            "defined_line": 696,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 696
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D091C1F1B3D112E01120A0F29353427290802241F0101",
+            "defined_in": "load.php",
+            "defined_line": 371,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 371
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D0A1B2325140E310322390E171D0C0E15113635392601",
+            "defined_in": "load.php",
+            "defined_line": 548,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 548
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D0B093535282E07293C2727261D3E36241F1502030C22",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 2,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 498
+                },
+                {
+                    "file": "load.php",
+                    "line": 504
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D0B35352F210E3915162B31313632322D080512342E01",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 2,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "apps/codes_mini.php",
+                    "line": 562
+                },
+                {
+                    "file": "apps/mag.php",
+                    "line": 446
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D0C0E0C0D2F36060B143B3B213D100D2D210C5B100501",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 23,
+            "arg_count": 5,
+            "args_raw": "$html_name, $cat_value, $sql_table, $where = '', $sub = ''",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 23
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D0D2C30250935222A3740360F14123C1703060E1B1011",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 95,
+            "arg_count": 5,
+            "args_raw": "$father, $adminid, $db_modname, $father_name, $view_bal",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 95
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D0D330C0B172A3C08290D16362D1A5C131A1A22091222",
+            "defined_in": "load2.php",
+            "defined_line": 737,
+            "arg_count": 4,
+            "args_raw": "$app, $act, $the_log, $admin = ''",
+            "usage_count": 14,
+            "used_in_files_count": 8,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 737
+                },
+                {
+                    "file": "load2.php",
+                    "line": 968
+                },
+                {
+                    "file": "load2.php",
+                    "line": 981
+                },
+                {
+                    "file": "load2.php",
+                    "line": 998
+                },
+                {
+                    "file": "includes/Auth.php",
+                    "line": 22
+                },
+                {
+                    "file": "includes/Auth.php",
+                    "line": 34
+                },
+                {
+                    "file": "includes/Auth.php",
+                    "line": 45
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1408
+                },
+                {
+                    "file": "apps/renew.php",
+                    "line": 425
+                },
+                {
+                    "file": "apps/payments.php",
+                    "line": 553
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D0E0C021E271714230F1135191C022F35343836305C01",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 268,
+            "arg_count": 7,
+            "args_raw": "$fld_name, $comp, $val, $txtOn, $txtOff, $onStyle = '', $offStyle = ''",
+            "usage_count": 99,
+            "used_in_files_count": 10,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 268
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 717
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 724
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 728
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 732
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 736
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 740
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 744
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 748
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 752
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D0E122A21280A14271F3B1D1727291E290A0A2A092E11",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 9,
+            "used_in_files_count": 5,
+            "sample_uses": [
+                {
+                    "file": "includes/IntroPerms.php",
+                    "line": 33
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 943
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 1302
+                },
+                {
+                    "file": "apps/renew.php",
+                    "line": 178
+                },
+                {
+                    "file": "apps/renew.php",
+                    "line": 404
+                },
+                {
+                    "file": "apps/renew.php",
+                    "line": 491
+                },
+                {
+                    "file": "apps/renew.php",
+                    "line": 653
+                },
+                {
+                    "file": "apps/mag.php",
+                    "line": 855
+                },
+                {
+                    "file": "apps/users.php",
+                    "line": 961
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D0E362213290F163F013D2F2C0F3B3001023F322B3B32",
+            "defined_in": "load.php",
+            "defined_line": 203,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 2,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 203
+                },
+                {
+                    "file": "load2.php",
+                    "line": 24
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D0E3B0402241B2A3B0A332311062E5B143C1940153B22",
+            "defined_in": "load.php",
+            "defined_line": 865,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 2,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 828
+                },
+                {
+                    "file": "load.php",
+                    "line": 865
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D0E3B101F1F141B17071E30192721091B1E0922351901",
+            "defined_in": "load.php",
+            "defined_line": 84,
+            "arg_count": 3,
+            "args_raw": "$fild, $func, $other = ''",
+            "usage_count": 143,
+            "used_in_files_count": 30,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 84
+                },
+                {
+                    "file": "includes/StreamsEdit.php",
+                    "line": 73
+                },
+                {
+                    "file": "apps/trans.php",
+                    "line": 99
+                },
+                {
+                    "file": "apps/blocked_user_agents.php",
+                    "line": 59
+                },
+                {
+                    "file": "apps/blocked_user_agents.php",
+                    "line": 59
+                },
+                {
+                    "file": "apps/blocked_user_agents.php",
+                    "line": 59
+                },
+                {
+                    "file": "apps/blocked_user_agents.php",
+                    "line": 59
+                },
+                {
+                    "file": "apps/packages.php",
+                    "line": 52
+                },
+                {
+                    "file": "apps/packages.php",
+                    "line": 52
+                },
+                {
+                    "file": "apps/packages.php",
+                    "line": 52
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D0E3B292A301E3D17315C402B08361326052C04400E22",
+            "defined_in": "load.php",
+            "defined_line": 777,
+            "arg_count": 1,
+            "args_raw": "$i",
+            "usage_count": 33,
+            "used_in_files_count": 25,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 777
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 492
+                },
+                {
+                    "file": "apps/transcode_profiles.php",
+                    "line": 67
+                },
+                {
+                    "file": "apps/trans.php",
+                    "line": 105
+                },
+                {
+                    "file": "apps/blocked_user_agents.php",
+                    "line": 65
+                },
+                {
+                    "file": "apps/packages.php",
+                    "line": 59
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 78
+                },
+                {
+                    "file": "apps/categories.php",
+                    "line": 126
+                },
+                {
+                    "file": "apps/epg_custom.php",
+                    "line": 50
+                },
+                {
+                    "file": "apps/blocked_ips.php",
+                    "line": 75
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D10012B160723323F261218012618102D062D12373732",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 2,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 496
+                },
+                {
+                    "file": "load.php",
+                    "line": 502
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D10091B17300624270302272215050C111C292B111332",
+            "defined_in": "load.php",
+            "defined_line": 990,
+            "arg_count": 2,
+            "args_raw": "$datetime, $full = false",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 990
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D100E1205282809220501370906032D0F353F29050C11",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "includes/Maxmind.php",
+                    "line": 539
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D100F021038282C2D1B1B071E1C2C5C2B3E160A1A0401",
+            "defined_in": "load.php",
+            "defined_line": 218,
+            "arg_count": 2,
+            "args_raw": "$display = 0, $precision = 3",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 218
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1029270D2B062E351F39253F1B39061037400E130401",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 217,
+            "arg_count": 5,
+            "args_raw": "$sel_name, $array, $comp, $txt = '', $first_value = 0",
+            "usage_count": 23,
+            "used_in_files_count": 14,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 173
+                },
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 217
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 436
+                },
+                {
+                    "file": "apps/transcode_profiles.php",
+                    "line": 111
+                },
+                {
+                    "file": "apps/transcode_profiles.php",
+                    "line": 111
+                },
+                {
+                    "file": "apps/transcode_profiles.php",
+                    "line": 111
+                },
+                {
+                    "file": "apps/transcode_profiles.php",
+                    "line": 111
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 417
+                },
+                {
+                    "file": "apps/categories.php",
+                    "line": 245
+                },
+                {
+                    "file": "apps/movies.php",
+                    "line": 99
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D10361F073B102D294032060E21400727331210083132",
+            "defined_in": "load.php",
+            "defined_line": 953,
+            "arg_count": 1,
+            "args_raw": "$ptime",
+            "usage_count": 8,
+            "used_in_files_count": 7,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 953
+                },
+                {
+                    "file": "includes/StreamsEdit.php",
+                    "line": 51
+                },
+                {
+                    "file": "includes/StreamsEdit.php",
+                    "line": 137
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 274
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 1511
+                },
+                {
+                    "file": "apps/sessions.php",
+                    "line": 57
+                },
+                {
+                    "file": "apps/epg.php",
+                    "line": 119
+                },
+                {
+                    "file": "apps/admins.php",
+                    "line": 185
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D103C08311F24242D2F281F0B3E28333032320A031011",
+            "defined_in": "load.php",
+            "defined_line": 809,
+            "arg_count": 2,
+            "args_raw": "$msg, $type = 'success'",
+            "usage_count": 60,
+            "used_in_files_count": 15,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 809
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 581
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 593
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 600
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 618
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 694
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 789
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 819
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 427
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 436
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1118130A023D34315C330835052F5C171A0F38060101",
+            "defined_in": "load.php",
+            "defined_line": 619,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 3,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 311
+                },
+                {
+                    "file": "load.php",
+                    "line": 332
+                },
+                {
+                    "file": "load.php",
+                    "line": 619
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501",
+            "defined_in": "load.php",
+            "defined_line": 75,
+            "arg_count": 1,
+            "args_raw": "$action",
+            "usage_count": 111,
+            "used_in_files_count": 54,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 75
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 116
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 116
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 119
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 120
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 121
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 122
+                },
+                {
+                    "file": "apps/transcode_profiles.php",
+                    "line": 30
+                },
+                {
+                    "file": "apps/transcode_profiles.php",
+                    "line": 30
+                },
+                {
+                    "file": "apps/trans.php",
+                    "line": 33
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D121115021E2F112D152B220538232718040E3D0E3301",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 332,
+            "arg_count": 2,
+            "args_raw": "$html_name, $selected = ''",
+            "usage_count": 2,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 332
+                },
+                {
+                    "file": "apps/settings.php",
+                    "line": 78
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D12262623113F1D022A011A3E1D1B253D294027090E01",
+            "defined_in": "load2.php",
+            "defined_line": 809,
+            "arg_count": 2,
+            "args_raw": "$htmlname, $comp",
+            "usage_count": 6,
+            "used_in_files_count": 4,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 809
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 404
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 570
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 810
+                },
+                {
+                    "file": "apps/movies.php",
+                    "line": 288
+                },
+                {
+                    "file": "apps/movies.php",
+                    "line": 988
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D131A5B0C3F26380F370F1A2B22021B0F1B1C3B112232",
+            "defined_in": "load2.php",
+            "defined_line": 1096,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 1096
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D13231A3D06231D2E0915212A173318050804182F1322",
+            "defined_in": "load.php",
+            "defined_line": 849,
+            "arg_count": 1,
+            "args_raw": "$str",
+            "usage_count": 20,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 849
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 92
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 93
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 94
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 188
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 353
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 354
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 355
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 643
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 686
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D15132B233C152840360D0A271F3C223C23242C103101",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "apps/series.php",
+                    "line": 907
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D152B2F0123111502260A323212230837173010041E22",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 508
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D152E0528111E401A021F33243837101D0A2D23141711",
+            "defined_in": "load2.php",
+            "defined_line": 1053,
+            "arg_count": 4,
+            "args_raw": "$t, $stream_id, $server_id, $direct_source",
+            "usage_count": 5,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 1053
+                },
+                {
+                    "file": "apps/movies.php",
+                    "line": 463
+                },
+                {
+                    "file": "apps/movies.php",
+                    "line": 478
+                },
+                {
+                    "file": "apps/movies.php",
+                    "line": 900
+                },
+                {
+                    "file": "apps/movies.php",
+                    "line": 1095
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D162C393D0808073D1A062223322C0919102C28242A11",
+            "defined_in": "load2.php",
+            "defined_line": 767,
+            "arg_count": 2,
+            "args_raw": "$str, $reg = ''",
+            "usage_count": 92,
+            "used_in_files_count": 20,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 767
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1036
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1037
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1383
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1384
+                },
+                {
+                    "file": "apps/trans.php",
+                    "line": 51
+                },
+                {
+                    "file": "apps/trans.php",
+                    "line": 52
+                },
+                {
+                    "file": "apps/trans.php",
+                    "line": 53
+                },
+                {
+                    "file": "apps/packages.php",
+                    "line": 38
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 1476
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D16342C3B25040E30351911133C313C1B1D23050B1B11",
+            "defined_in": "load2.php",
+            "defined_line": 429,
+            "arg_count": 1,
+            "args_raw": "$field = ''",
+            "usage_count": 5,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 429
+                },
+                {
+                    "file": "load2.php",
+                    "line": 874
+                },
+                {
+                    "file": "load2.php",
+                    "line": 924
+                },
+                {
+                    "file": "load2.php",
+                    "line": 928
+                },
+                {
+                    "file": "includes/IntroTmdb.php",
+                    "line": 9
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D170A091B2519293238303B0D255C1429333C0D311132",
+            "defined_in": "load.php",
+            "defined_line": 623,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 623
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D17132B07360B2C5B5B1D011A270F33154022371E0111",
+            "defined_in": "load.php",
+            "defined_line": 644,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 644
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D182C25111E19341D351701193E051435032F27102311",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 196,
+            "arg_count": 5,
+            "args_raw": "$sel_name, $array, $comp, $txt = '', $first_value = 0",
+            "usage_count": 4,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 196
+                },
+                {
+                    "file": "apps/settings.php",
+                    "line": 146
+                },
+                {
+                    "file": "apps/settings.php",
+                    "line": 146
+                },
+                {
+                    "file": "apps/settings.php",
+                    "line": 146
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D192107040A1D2A031C033725325B09190E3D34050511",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 319,
+            "arg_count": 2,
+            "args_raw": "$html_name, $json_array",
+            "usage_count": 3,
+            "used_in_files_count": 3,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 319
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 349
+                },
+                {
+                    "file": "apps/settings.php",
+                    "line": 176
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D192231031F101D183B5B3E051D5C1F5B011111280E01",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 4,
+            "arg_count": 3,
+            "args_raw": "$html_name, $cat_value, $txt = ''",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 4
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1A103E0E3F192D062A303301251B141F191A0D390432",
+            "defined_in": "load2.php",
+            "defined_line": 541,
+            "arg_count": 1,
+            "args_raw": "$adminid",
+            "usage_count": 3,
+            "used_in_files_count": 3,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 541
+                },
+                {
+                    "file": "apps/payments.php",
+                    "line": 471
+                },
+                {
+                    "file": "apps/payments_old.php",
+                    "line": 471
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1A180F193501140A035C21291C0F1628385B25320532",
+            "defined_in": "load.php",
+            "defined_line": 853,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 2,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 815
+                },
+                {
+                    "file": "load.php",
+                    "line": 853
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1A26272E104007253C26181D2A2A2B1628105B2C3B22",
+            "defined_in": "load.php",
+            "defined_line": 513,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 513
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1C142634050E01362131030D39111708241D3E3B1932",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 2,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "apps/payments.php",
+                    "line": 513
+                },
+                {
+                    "file": "apps/payments_old.php",
+                    "line": 513
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1D0D3E131403283E0110300F230D3D195B38065B3711",
+            "defined_in": "load2.php",
+            "defined_line": 241,
+            "arg_count": 1,
+            "args_raw": "$mem_group = null",
+            "usage_count": 2,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 241
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1118
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1D174023060A342B333907033D14181B1B032E401B01",
+            "defined_in": "load.php",
+            "defined_line": 857,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 2,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 816
+                },
+                {
+                    "file": "load.php",
+                    "line": 857
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1D2F29402E020A0C4009070E240127221B5B18364032",
+            "defined_in": "load.php",
+            "defined_line": 841,
+            "arg_count": 1,
+            "args_raw": "$str",
+            "usage_count": 3,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 841
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 862
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 962
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1E0F36162C3B153E080E40155C280D0A052340013701",
+            "defined_in": "load.php",
+            "defined_line": 902,
+            "arg_count": 4,
+            "args_raw": "$date, $interval, $add, $format = 'Y-m-d'",
+            "usage_count": 13,
+            "used_in_files_count": 4,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 902
+                },
+                {
+                    "file": "apps/codes_mini.php",
+                    "line": 551
+                },
+                {
+                    "file": "apps/codes_mini.php",
+                    "line": 556
+                },
+                {
+                    "file": "apps/codes_mini.php",
+                    "line": 574
+                },
+                {
+                    "file": "apps/codes_mini.php",
+                    "line": 577
+                },
+                {
+                    "file": "apps/renew.php",
+                    "line": 502
+                },
+                {
+                    "file": "apps/renew.php",
+                    "line": 507
+                },
+                {
+                    "file": "apps/renew.php",
+                    "line": 525
+                },
+                {
+                    "file": "apps/renew.php",
+                    "line": 528
+                },
+                {
+                    "file": "apps/mag.php",
+                    "line": 435
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1E12391F102F2E2A3E23330537315C320C3910402322",
+            "defined_in": "load2.php",
+            "defined_line": 776,
+            "arg_count": 2,
+            "args_raw": "$period, $free_days = 0",
+            "usage_count": 4,
+            "used_in_files_count": 4,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 776
+                },
+                {
+                    "file": "apps/e2.php",
+                    "line": 736
+                },
+                {
+                    "file": "apps/mag.php",
+                    "line": 837
+                },
+                {
+                    "file": "apps/users.php",
+                    "line": 946
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1E16163B0417011133313F2732382C16231D230E1411",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 2,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "includes/Maxmind.php",
+                    "line": 504
+                },
+                {
+                    "file": "includes/Maxmind.php",
+                    "line": 539
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1E175C0D3B3C0502095B11173312022E0914093E0611",
+            "defined_in": "load.php",
+            "defined_line": 335,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 335
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1E2701171B3D1C36152B2D2512305C1003175B1E3E11",
+            "defined_in": "load2.php",
+            "defined_line": 824,
+            "arg_count": 2,
+            "args_raw": "$stream_source, $stream_id",
+            "usage_count": 5,
+            "used_in_files_count": 3,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 824
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 549
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 680
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 686
+                },
+                {
+                    "file": "apps/movies.php",
+                    "line": 247
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1E2E0D072304062E1A2A36080936371D1F3C5C310D01",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "includes/FtpBackup.php",
+                    "line": 35
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1F02043F1E5B3523062740272B06120908165C112622",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 485
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D1F2A041F162D1B2E1C03312F363E2208291C33091122",
+            "defined_in": "load.php",
+            "defined_line": 813,
+            "arg_count": 2,
+            "args_raw": "$input_str, $key = ''",
+            "usage_count": 3,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 813
+                },
+                {
+                    "file": "load.php",
+                    "line": 839
+                },
+                {
+                    "file": "load.php",
+                    "line": 843
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D213C362E1B3D3D25103028320F2C1040390C09332111",
+            "defined_in": "load.php",
+            "defined_line": 672,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 672
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D22253B080E315B340F271A150F283C0F36262C0F0A22",
+            "defined_in": "load.php",
+            "defined_line": 306,
+            "arg_count": 1,
+            "args_raw": "$languages",
+            "usage_count": 2,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 306
+                },
+                {
+                    "file": "includes/Db.php",
+                    "line": 1410
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D223D3913211F2A2E1F3736401B08121C27215B053311",
+            "defined_in": "load.php",
+            "defined_line": 825,
+            "arg_count": 2,
+            "args_raw": "$input_str, $key = ''",
+            "usage_count": 3,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 825
+                },
+                {
+                    "file": "load.php",
+                    "line": 847
+                },
+                {
+                    "file": "load.php",
+                    "line": 851
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D223F350731381A3F101E2F0B0536222129393F132201",
+            "defined_in": "load.php",
+            "defined_line": 27,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 2,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 27
+                },
+                {
+                    "file": "apps/firewall.php",
+                    "line": 60
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D23221F1A0E10165B283C0423172C091A1F291B0B3B11",
+            "defined_in": "load.php",
+            "defined_line": 940,
+            "arg_count": 1,
+            "args_raw": "$ip",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 940
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D235B3219151A0B19310427022C401226140429322811",
+            "defined_in": "load.php",
+            "defined_line": 628,
+            "arg_count": 1,
+            "args_raw": "$object",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 628
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D24242D0C22102F0715263F3E193B275B1B06383C3401",
+            "defined_in": "load.php",
+            "defined_line": 1034,
+            "arg_count": 1,
+            "args_raw": "$date",
+            "usage_count": 3,
+            "used_in_files_count": 3,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 1034
+                },
+                {
+                    "file": "apps/home.php",
+                    "line": 70
+                },
+                {
+                    "file": "apps/renew.php",
+                    "line": 513
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D24391E350A31031E0930142114361C0A1F03161F1901",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 541
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D25032D2B210E1538102515291B2D08111A1816070622",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 237,
+            "arg_count": 4,
+            "args_raw": "$sel_name, $array, $comp, $txt = ''",
+            "usage_count": 41,
+            "used_in_files_count": 16,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 237
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 178
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 345
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 795
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 1194
+                },
+                {
+                    "file": "apps/codes_mini.php",
+                    "line": 150
+                },
+                {
+                    "file": "apps/bouquets.php",
+                    "line": 702
+                },
+                {
+                    "file": "apps/bouquets.php",
+                    "line": 702
+                },
+                {
+                    "file": "apps/bouquets.php",
+                    "line": 705
+                },
+                {
+                    "file": "apps/bouquets.php",
+                    "line": 705
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D252F023F333232033E393D1D1218052D3B5B2F331632",
+            "defined_in": "load.php",
+            "defined_line": 435,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 435
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D261F3D2B2D0D22150D08194025225C3F40085B093301",
+            "defined_in": "load.php",
+            "defined_line": 492,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 492
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D273F082A1A171D2A1A31302D14310D23290B17081F32",
+            "defined_in": "load.php",
+            "defined_line": 845,
+            "arg_count": 1,
+            "args_raw": "$str",
+            "usage_count": 6,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 845
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 470
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 480
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 491
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 496
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 501
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D280429050A3D1F2E26090F401B1306170B131E252D22",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 531
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D282D3708280221011E043117082204131B1A2B400622",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 250,
+            "arg_count": 3,
+            "args_raw": "$fld_name, $array, $comp",
+            "usage_count": 7,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 250
+                },
+                {
+                    "file": "apps/settings.php",
+                    "line": 146
+                },
+                {
+                    "file": "apps/settings.php",
+                    "line": 146
+                },
+                {
+                    "file": "apps/settings.php",
+                    "line": 173
+                },
+                {
+                    "file": "apps/settings.php",
+                    "line": 176
+                },
+                {
+                    "file": "apps/settings.php",
+                    "line": 176
+                },
+                {
+                    "file": "apps/settings.php",
+                    "line": 185
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D29240218250E143407102A213F0D2D3907013C1A3F22",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 7,
+            "used_in_files_count": 4,
+            "sample_uses": [
+                {
+                    "file": "apps/resellers.php",
+                    "line": 165
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1095
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1409
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1767
+                },
+                {
+                    "file": "apps/home.php",
+                    "line": 406
+                },
+                {
+                    "file": "apps/payments.php",
+                    "line": 512
+                },
+                {
+                    "file": "apps/payments_old.php",
+                    "line": 512
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D2A1F0B1D22240D3D103E2A0D32125C5C013F192C3632",
+            "defined_in": "load.php",
+            "defined_line": 11,
+            "arg_count": 2,
+            "args_raw": "$str, $for = 'save'",
+            "usage_count": 5,
+            "used_in_files_count": 3,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 11
+                },
+                {
+                    "file": "apps/e2.php",
+                    "line": 747
+                },
+                {
+                    "file": "apps/e2.php",
+                    "line": 864
+                },
+                {
+                    "file": "apps/mag.php",
+                    "line": 849
+                },
+                {
+                    "file": "apps/mag.php",
+                    "line": 1018
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D2A252E383D2932230A3E041C0C3C3B235B1D01063422",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 2,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "includes/Maxmind.php",
+                    "line": 504
+                },
+                {
+                    "file": "includes/Maxmind.php",
+                    "line": 539
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D2B251B122F1A2823301B2230125B243B043403093422",
+            "defined_in": "load.php",
+            "defined_line": 124,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 2,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 124
+                },
+                {
+                    "file": "load2.php",
+                    "line": 23
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D2B32145C223B0E151F22302C132E2A0A0539333E3722",
+            "defined_in": "load2.php",
+            "defined_line": 526,
+            "arg_count": 3,
+            "args_raw": "$adminid, $amount, $add_sub",
+            "usage_count": 6,
+            "used_in_files_count": 4,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 526
+                },
+                {
+                    "file": "includes/IntroInvoice.php",
+                    "line": 66
+                },
+                {
+                    "file": "apps/payments.php",
+                    "line": 415
+                },
+                {
+                    "file": "apps/payments.php",
+                    "line": 427
+                },
+                {
+                    "file": "apps/payments_old.php",
+                    "line": 415
+                },
+                {
+                    "file": "apps/payments_old.php",
+                    "line": 427
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D2D0C3E2E35132A0B183B401A3D3B2C2314363E250122",
+            "defined_in": "load.php",
+            "defined_line": 837,
+            "arg_count": 1,
+            "args_raw": "$str",
+            "usage_count": 2,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 837
+                },
+                {
+                    "file": "apps/servers.php",
+                    "line": 1088
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D2F2E2605062C14353F0C031D37130E081F09153D3022",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 377
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D2F32243C12041507380F0603331A24041D1E32150A32",
+            "defined_in": "load.php",
+            "defined_line": 64,
+            "arg_count": 1,
+            "args_raw": "$length = 10",
+            "usage_count": 4,
+            "used_in_files_count": 4,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 64
+                },
+                {
+                    "file": "apps/e2.php",
+                    "line": 740
+                },
+                {
+                    "file": "apps/mag.php",
+                    "line": 841
+                },
+                {
+                    "file": "apps/users.php",
+                    "line": 938
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D2F35021E121F07312A06102E0E372E12131B062A2D11",
+            "defined_in": "load.php",
+            "defined_line": 260,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 260
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D30011C3F2A2E3F22302707253C09162F3D0E082D0E11",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 3,
+            "used_in_files_count": 3,
+            "sample_uses": [
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 195
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 461
+                },
+                {
+                    "file": "apps/e2.php",
+                    "line": 307
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D3015381834391534383C26052A360C113F3E3D383B32",
+            "defined_in": "load2.php",
+            "defined_line": 866,
+            "arg_count": 1,
+            "args_raw": "$vars = []",
+            "usage_count": 11,
+            "used_in_files_count": 5,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 866
+                },
+                {
+                    "file": "includes/XtreamApi.php",
+                    "line": 13
+                },
+                {
+                    "file": "includes/XtreamApi.php",
+                    "line": 51
+                },
+                {
+                    "file": "includes/XtreamApi.php",
+                    "line": 78
+                },
+                {
+                    "file": "includes/XtreamApi.php",
+                    "line": 94
+                },
+                {
+                    "file": "includes/XtreamApi.php",
+                    "line": 107
+                },
+                {
+                    "file": "includes/XtreamApi.php",
+                    "line": 132
+                },
+                {
+                    "file": "includes/XtreamApi.php",
+                    "line": 164
+                },
+                {
+                    "file": "apps/movies.php",
+                    "line": 719
+                },
+                {
+                    "file": "apps/epg.php",
+                    "line": 74
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D303E153F1434130E373D01173C280D3E14021B012832",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 763,
+            "arg_count": 2,
+            "args_raw": "$html_name, $selected = ''",
+            "usage_count": 6,
+            "used_in_files_count": 4,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 763
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 157
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 157
+                },
+                {
+                    "file": "apps/movies.php",
+                    "line": 288
+                },
+                {
+                    "file": "apps/movies.php",
+                    "line": 288
+                },
+                {
+                    "file": "apps/settings.php",
+                    "line": 78
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D310332094006251F2A1D300709060C1C245B0E110B32",
+            "defined_in": "load.php",
+            "defined_line": 701,
+            "arg_count": 5,
+            "args_raw": "$base_url, $num_items, $per_page, $start_item, $add_prevnext_text = true",
+            "usage_count": 44,
+            "used_in_files_count": 32,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 701
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 168
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 302
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 497
+                },
+                {
+                    "file": "apps/transcode_profiles.php",
+                    "line": 71
+                },
+                {
+                    "file": "apps/trans.php",
+                    "line": 114
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 82
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 442
+                },
+                {
+                    "file": "apps/categories.php",
+                    "line": 148
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 277
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D31033702041D1F0B1015180339183714070C36032811",
+            "defined_in": "load2.php",
+            "defined_line": 255,
+            "arg_count": 2,
+            "args_raw": "$htmlname, $values = []",
+            "usage_count": 7,
+            "used_in_files_count": 4,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 255
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 157
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 440
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 570
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 811
+                },
+                {
+                    "file": "apps/movies.php",
+                    "line": 289
+                },
+                {
+                    "file": "apps/movies.php",
+                    "line": 989
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D3114132D0E1B5C14292309230C3F01222903383B2811",
+            "defined_in": "load.php",
+            "defined_line": 781,
+            "arg_count": 5,
+            "args_raw": "$sel_name, $array, $comp, $txt = '', $val = 0",
+            "usage_count": 10,
+            "used_in_files_count": 5,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 781
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 157
+                },
+                {
+                    "file": "apps/categories.php",
+                    "line": 242
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 178
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 189
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 812
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 822
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 857
+                },
+                {
+                    "file": "apps/codes_mini.php",
+                    "line": 150
+                },
+                {
+                    "file": "apps/codes_mini.php",
+                    "line": 150
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D311A13371B215B013B112303362D1032353D2E344022",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 132,
+            "arg_count": 10,
+            "args_raw": "$html_name, $html_title, $table, $compair, $the_id, $the_name, $where = '', $order = '', $class = '', $attrib = ''",
+            "usage_count": 40,
+            "used_in_files_count": 15,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 132
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 157
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 401
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 444
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 468
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 471
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1923
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1963
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1963
+                },
+                {
+                    "file": "apps/series.php",
+                    "line": 70
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D311A2B0C283E142A3F02391B17060F232B2A2F313311",
+            "defined_in": "load.php",
+            "defined_line": 923,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 923
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D31260A0B36133C2E350D1D011A1B033501293F080222",
+            "defined_in": "load.php",
+            "defined_line": 231,
+            "arg_count": 2,
+            "args_raw": "$url, $data",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 231
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D312C22263726180408322D1B0C363E320C351C1B0B32",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 54,
+            "arg_count": 2,
+            "args_raw": "$comp = 0, $where = ''",
+            "usage_count": 5,
+            "used_in_files_count": 5,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 54
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 848
+                },
+                {
+                    "file": "apps/e2.php",
+                    "line": 621
+                },
+                {
+                    "file": "apps/mag.php",
+                    "line": 740
+                },
+                {
+                    "file": "apps/users.php",
+                    "line": 789
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D32120E092719172E3B07383704171F252C3C5B172C22",
+            "defined_in": "load2.php",
+            "defined_line": 1107,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 1107
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D322A5B141A102E2824032B03230A35140306272F2F11",
+            "defined_in": "load2.php",
+            "defined_line": 449,
+            "arg_count": 1,
+            "args_raw": "$page = ''",
+            "usage_count": 16,
+            "used_in_files_count": 8,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 449
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 178
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 795
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 1194
+                },
+                {
+                    "file": "apps/codes_mini.php",
+                    "line": 150
+                },
+                {
+                    "file": "apps/renew.php",
+                    "line": 123
+                },
+                {
+                    "file": "apps/renew.php",
+                    "line": 350
+                },
+                {
+                    "file": "apps/renew.php",
+                    "line": 593
+                },
+                {
+                    "file": "apps/e2.php",
+                    "line": 167
+                },
+                {
+                    "file": "apps/e2.php",
+                    "line": 576
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D34231D3437155B1A361A3119261B0E3F043632072101",
+            "defined_in": "load.php",
+            "defined_line": 525,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 525
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D35291A282418300B3D0F0B3424260A020E3E37012E22",
+            "defined_in": "load.php",
+            "defined_line": 187,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 2,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 187
+                },
+                {
+                    "file": "load2.php",
+                    "line": 19
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D3532331B25120716330C3F1626293F1F101B2C1B4032",
+            "defined_in": "load.php",
+            "defined_line": 668,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 3,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 311
+                },
+                {
+                    "file": "load.php",
+                    "line": 332
+                },
+                {
+                    "file": "load.php",
+                    "line": 668
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 282,
+            "arg_count": 3,
+            "args_raw": "$name, $value, $type = 'yes'",
+            "usage_count": 119,
+            "used_in_files_count": 13,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 282
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 433
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 433
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 433
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 433
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 433
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 433
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 466
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 468
+                },
+                {
+                    "file": "apps/transcode_profiles.php",
+                    "line": 111
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D381B16302D3B293D133D2821143C143322063F341001",
+            "defined_in": "load2.php",
+            "defined_line": 342,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 342
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D3909213F06311010382F0C2D25291A171F363F211732",
+            "defined_in": "load.php",
+            "defined_line": 559,
+            "arg_count": 1,
+            "args_raw": "$array",
+            "usage_count": 6,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 559
+                },
+                {
+                    "file": "load.php",
+                    "line": 565
+                },
+                {
+                    "file": "load.php",
+                    "line": 613
+                },
+                {
+                    "file": "load.php",
+                    "line": 614
+                },
+                {
+                    "file": "load.php",
+                    "line": 615
+                },
+                {
+                    "file": "load.php",
+                    "line": 616
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D39372C3B3F300340213F08073235263305310E303C01",
+            "defined_in": "load.php",
+            "defined_line": 882,
+            "arg_count": 1,
+            "args_raw": "$str",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 882
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D3B0A102B29073D0C153B282D0C1D183D1E3D27320122",
+            "defined_in": "load2.php",
+            "defined_line": 271,
+            "arg_count": 1,
+            "args_raw": "$stream_id",
+            "usage_count": 2,
+            "used_in_files_count": 2,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 271
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 337
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D3B10301D181D3007351A3C331D303E151003112D1B01",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 538
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901",
+            "defined_in": "load2.php",
+            "defined_line": 532,
+            "arg_count": 1,
+            "args_raw": "$adminid",
+            "usage_count": 24,
+            "used_in_files_count": 8,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 532
+                },
+                {
+                    "file": "load2.php",
+                    "line": 545
+                },
+                {
+                    "file": "load2.php",
+                    "line": 1104
+                },
+                {
+                    "file": "includes/IntroPerms.php",
+                    "line": 30
+                },
+                {
+                    "file": "includes/IntroPerms.php",
+                    "line": 81
+                },
+                {
+                    "file": "includes/IntroPerms.php",
+                    "line": 89
+                },
+                {
+                    "file": "includes/IntroPerms.php",
+                    "line": 132
+                },
+                {
+                    "file": "includes/IntroPerms.php",
+                    "line": 157
+                },
+                {
+                    "file": "apps/resellers.php",
+                    "line": 1772
+                },
+                {
+                    "file": "apps/codes_mini.php",
+                    "line": 531
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D3C121D0F3E3513340F302611320C311A3219082D2E22",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 699
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D3D40321528110F062A0B0321102712170C15030F2232",
+            "defined_in": "load.php",
+            "defined_line": 878,
+            "arg_count": 2,
+            "args_raw": "$msg, $type = 'success'",
+            "usage_count": 251,
+            "used_in_files_count": 33,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 878
+                },
+                {
+                    "file": "includes/IntroInvoice.php",
+                    "line": 33
+                },
+                {
+                    "file": "includes/IntroInvoice.php",
+                    "line": 38
+                },
+                {
+                    "file": "includes/IntroInvoice.php",
+                    "line": 44
+                },
+                {
+                    "file": "includes/IntroPerms.php",
+                    "line": 85
+                },
+                {
+                    "file": "includes/IntroPerms.php",
+                    "line": 92
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 52
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 227
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 709
+                },
+                {
+                    "file": "includes/AdminStreams.php",
+                    "line": 755
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D3F0C3F21150A010B0A341A38403F140C1E1538263901",
+            "defined_in": "load.php",
+            "defined_line": 421,
+            "arg_count": 1,
+            "args_raw": "$using = null",
+            "usage_count": 5,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 421
+                },
+                {
+                    "file": "load.php",
+                    "line": 446
+                },
+                {
+                    "file": "load.php",
+                    "line": 451
+                },
+                {
+                    "file": "load.php",
+                    "line": 453
+                },
+                {
+                    "file": "load.php",
+                    "line": 455
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D3F250A173507191B5B0B3704142C252A3607262A3101",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 112,
+            "arg_count": 4,
+            "args_raw": "$sel_name, $array, $comp, $txt = 'Choose'",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 112
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D3F5B193D1C173D1A38222C36313C19262B1734343932",
+            "defined_in": "load2.php",
+            "defined_line": 548,
+            "arg_count": 4,
+            "args_raw": "$id, $calc_expire = '', $old_date = 0, $OverPackages = ''",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 548
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D3F5B5B312E2F352234142C1C1F3C1B0C06231A292732",
+            "defined_in": "load2.php",
+            "defined_line": 353,
+            "arg_count": 1,
+            "args_raw": "$return = ''",
+            "usage_count": 5,
+            "used_in_files_count": 4,
+            "sample_uses": [
+                {
+                    "file": "load2.php",
+                    "line": 353
+                },
+                {
+                    "file": "load2.php",
+                    "line": 950
+                },
+                {
+                    "file": "includes/XtreamApi.php",
+                    "line": 14
+                },
+                {
+                    "file": "apps/codes.php",
+                    "line": 432
+                },
+                {
+                    "file": "apps/users.php",
+                    "line": 389
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D400B282A312A0C2F28280229350D1E2A2329341A0F11",
+            "defined_in": null,
+            "defined_line": null,
+            "arg_count": null,
+            "args_raw": null,
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 416
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D40243B224001310E2A340B330829030F123413042811",
+            "defined_in": "includes/functions_forms.php",
+            "defined_line": 304,
+            "arg_count": 2,
+            "args_raw": "$name, $value",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "includes/functions_forms.php",
+                    "line": 304
+                }
+            ]
+        },
+        {
+            "name": "_obf_0D5B0B0C3C2C3002242E06133F071E382D3619010C3F01",
+            "defined_in": "load.php",
+            "defined_line": 605,
+            "arg_count": 0,
+            "args_raw": "",
+            "usage_count": 1,
+            "used_in_files_count": 1,
+            "sample_uses": [
+                {
+                    "file": "load.php",
+                    "line": 605
+                }
+            ]
+        }
+    ]
+}
