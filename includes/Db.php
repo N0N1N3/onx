@@ -1110,6 +1110,15 @@ class Db
         list($usec, $sec) = explode(' ', microtime());
         $stop_timer = (double)$usec + (double)$sec;
         $this->total_execution_time += ($stop_timer - $start_timer);
+        if( class_exists('PanelLogger') ) 
+        {
+            $dbErr = '';
+            if( isset($this->connection) && $this->connection ) 
+            {
+                $dbErr = $this->connection->error;
+            }
+            PanelLogger::query($sql, intval(($stop_timer - $start_timer) * 1000), $dbErr);
+        }
         if( !empty($this->notification_address) && !empty($this->notifier_domain) && $this->max_query_time < ($stop_timer - $start_timer) ) 
         {
             @mail($this->notification_address, @sprintf($this->language['email_subject'], $this->notifier_domain), @sprintf($this->language['email_content'], $this->max_query_time, $stop_timer - $start_timer, $sql), 'From: ' . $this->notifier_domain);
@@ -1932,6 +1941,7 @@ class Db
     }
     public function query_fast($sql)
     {
+        $start = microtime(true);
         $res = mysqli_query($this->connection, $sql);
         if( $this->connection->error != '' ) 
         {
@@ -1944,6 +1954,10 @@ class Db
         }
         $this->returned_rows = $this->num_rows = $this->found_rows = @mysqli_num_rows($res);
         $this->affected_rows = @mysqli_affected_rows($this->connection);
+        if( class_exists('PanelLogger') ) 
+        {
+            PanelLogger::query($sql, intval((microtime(true) - $start) * 1000), $this->connection->error);
+        }
         return $res;
     }
 }

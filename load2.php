@@ -14,6 +14,7 @@ namespace
         error_reporting(32767);
     }
     require(dirname(__FILE__) . '/includes/functions_forms.php');
+    require(dirname(__FILE__) . '/includes/PanelLogger.php');
     require(dirname(__FILE__) . '/load.php');
     _obf_0D35291A282418300B3D0F0B3424260A020E3E37012E22();
     @ini_set('magic_quotes_runtime', 0);
@@ -37,6 +38,28 @@ namespace
         $intro, 
         'autoload'
     ]);
+    PanelLogger::init(dirname(__FILE__), true);
+    set_error_handler(function($errno, $errstr, $errfile, $errline)
+    {
+        PanelLogger::phpError($errno, $errstr, $errfile, $errline);
+        return false;
+    });
+    set_exception_handler(function($e)
+    {
+        PanelLogger::exception($e);
+    });
+    register_shutdown_function(function()
+    {
+        $fatal = error_get_last();
+        if( is_array($fatal) && in_array($fatal['type'], [1, 4, 16, 64]) ) 
+        {
+            PanelLogger::event('FATAL', $fatal['message'], [
+                'file' => $fatal['file'], 
+                'line' => $fatal['line']
+            ]);
+        }
+        PanelLogger::requestEnd('SHUTDOWN');
+    });
     $db = new Db();
     $intro->maxmind = new Maxmind($doc_root . 'geo/GeoLite2-Country.mmdb');
     $db->connect($config['db']['hostname'], $config['db']['username'], $config['db']['password'], $config['db']['database'], (isset($config['db']['port']) ? $config['db']['port'] : ''));

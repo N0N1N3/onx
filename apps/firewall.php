@@ -7,6 +7,19 @@ class Firewall_AppAdmin
     public $qry_admin = '';
     public $qry_admin_where = '';
     public $admin = [];
+    private function validateIpForShell($ip)
+    {
+        $ip = trim($ip);
+        if( $ip == '' ) 
+        {
+            return false;
+        }
+        if( filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_IPV6) ) 
+        {
+            return $ip;
+        }
+        return false;
+    }
     public function __construct($appname, $base, $img_path = '')
     {
         global $intro;
@@ -187,9 +200,18 @@ class Firewall_AppAdmin
     {
         global $intro;
         $ip = trim($intro->input->get_post('ip'));
+        $safeIp = $this->validateIpForShell($ip);
+        if( $safeIp === false ) 
+        {
+            if( class_exists('PanelLogger') ) 
+            {
+                PanelLogger::event('SECURITY_BLOCK', 'invalid ip in firewall block', ['ip' => $ip, 'action' => 'Block']);
+            }
+            exit( 'Invalid IP' );
+        }
         $id = intval($intro->input->get_post('id'));
         $intro->db->query('update ' . PREFIX . ('_ips set type=2 WHERE id=' . $id));
-        echo shell_exec('sudo -S iptables -A INPUT -s ' . $ip . ' -j DROP 2>&1');
+        echo shell_exec('sudo -S iptables -A INPUT -s ' . escapeshellarg($safeIp) . ' -j DROP 2>&1');
         echo ' Done!';
         $this->SaveToFile('noEcho');
     }
@@ -197,9 +219,18 @@ class Firewall_AppAdmin
     {
         global $intro;
         $ip = trim($intro->input->get_post('ip'));
+        $safeIp = $this->validateIpForShell($ip);
+        if( $safeIp === false ) 
+        {
+            if( class_exists('PanelLogger') ) 
+            {
+                PanelLogger::event('SECURITY_BLOCK', 'invalid ip in firewall unblock', ['ip' => $ip, 'action' => 'UnBlock']);
+            }
+            exit( 'Invalid IP' );
+        }
         $id = intval($intro->input->get_post('id'));
         $intro->db->query('update ' . PREFIX . ('_ips set type=3 WHERE id=' . $id));
-        echo shell_exec('iptables -D INPUT -s ' . $ip . ' -j DROP');
+        echo shell_exec('iptables -D INPUT -s ' . escapeshellarg($safeIp) . ' -j DROP');
         $this->SaveToFile('noEcho');
         echo ' Done!';
     }
@@ -207,7 +238,16 @@ class Firewall_AppAdmin
     {
         global $intro;
         $ip = trim($intro->input->get_post('ip'));
-        echo shell_exec('sudo -S iptables -L INPUT -v -n | grep "' . $ip . '"');
+        $safeIp = $this->validateIpForShell($ip);
+        if( $safeIp === false ) 
+        {
+            if( class_exists('PanelLogger') ) 
+            {
+                PanelLogger::event('SECURITY_BLOCK', 'invalid ip in firewall find', ['ip' => $ip, 'action' => 'Find']);
+            }
+            exit( 'Invalid IP' );
+        }
+        echo shell_exec('sudo -S iptables -L INPUT -v -n | grep -F -- ' . escapeshellarg($safeIp));
     }
     public function EditStbCh()
     {

@@ -982,8 +982,10 @@ class Servers_AppAdmin
             }
             if( $sid == 1 ) 
             {
-                $cmd = 'PD9waHAgCmdvdG8gYTVhNDc7IEIwZjk4OiBpZiAoaW5fYXJyYXkoIlwxNDNcMTY1XDE2Mlx4NmMiLCBnZXRfbG9hZGVkX2V4dGVuc2lvbnMoKSkpIHsgZ290byBFZmRjYjsgfSBnb3RvIGMxZmRkOyBEZGIxMjogJEFjNWU3ID0gYmFzZTY0X2RlY29kZSgkX1BPU1RbIlx4NjNceDZkXDE0NFx4NWZcMTY1XHg3MlwxNTQiXSk7IGdvdG8gQjBmOTg7IGY5MWU4OiBjdXJsX3NldG9wdCgkYzE5NWQsIENVUkxPUFRfVVJMLCAkQWM1ZTcpOyBnb3RvIGFlOWVlOyBEZGI5YjogaWYgKGlzc2V0KCRfUE9TVFsiXDE0M1wxNTVcMTQ0XHg1Zlx4NjRceDYxXDE2NFwxNDEiXSkpIHsgZ290byBiYmYwYzsgfSBnb3RvIGUyZmM4OyBlMmZjODogZGllKCJceDZlXDE1N1w3MlwxNDNceDZkXHg2NFx4NWZcMTQ0XHg2MVx4NzRceDYxIik7IGdvdG8gYTU3OGU7IGE1YTQ3OiBlcnJvcl9yZXBvcnRpbmcoMCk7IGdvdG8gRjY3OWY7IEQ5MmM5OiBjdXJsX3NldG9wdCgkYzE5NWQsIENVUkxPUFRfUkVUVVJOVFJBTlNGRVIsIHRydWUpOyBnb3RvIGMyOGYyOyBjMWZkZDogJEYwNTJjID0gYXJyYXkoIlx4NDNceDZmXHg2ZVwxNjRcMTQ1XDE1NlwxNjRceDJkXHg1NFx4NzlceDcwXHg2NVw3Mlx4MjBcMTQxXHg3MFwxNjBceDZjXHg2OVx4NjNceDYxXDE2NFwxNTFceDZmXDE1Nlw1N1wxNzBcNTVcMTY3XDE2N1wxNjdceDJkXHg2Nlx4NmZcMTYyXHg2ZFw1NVwxNjVceDcyXHg2Y1wxNDVceDZlXDE0M1wxNTdcMTQ0XHg2NVwxNDQiLCAiXDEwM1x4NmZcMTU2XHg3NFwxNDVcMTU2XHg3NFx4MmRcMTE0XHg2NVx4NmVceDY3XHg3NFwxNTBceDNhXDQwIiAuIHN0cmxlbigkQmQzMGQpKTsgZ290byBDYzk0NTsgZmFhMGU6IGdvdG8gQTI3YWQ7IGdvdG8gZmJiN2E7IGU1ZTY0OiBkaWUoIlx4NmVcMTU3XHgzYVwxNDNceDZkXHg2NFx4NWZceDc1XHg3Mlx4NmMiKTsgZ290byBFYTlhZTsgYWU5ZWU6IGN1cmxfc2V0b3B0KCRjMTk1ZCwgQ1VSTE9QVF9QT1NULCB0cnVlKTsgZ290byBhZjMzNzsgQzA4Yjg6ICRjMTk1ZCA9IGN1cmxfaW5pdCgpOyBnb3RvIGY5MWU4OyBFZTc0MTogJEJkMzBkID0gaHR0cF9idWlsZF9xdWVyeShqc29uX2RlY29kZShiYXNlNjRfZGVjb2RlKCRfUE9TVFsiXDE0M1wxNTVcMTQ0XDEzN1x4NjRceDYxXDE2NFwxNDEiXSksIHRydWUpKTsgZ290byBEZGIxMjsgQ2M5NDU6ICRiYzdmZCA9IHN0cmVhbV9jb250ZXh0X2NyZWF0ZShhcnJheSgiXHg2OFx4NzRceDc0XHg3MCIgPT4gYXJyYXkoIlx4NmRceDY1XHg3NFx4NjhcMTU3XHg2NCIgPT4gIlx4NTBcMTE3XDEyM1x4NTQiLCAiXHg2M1wxNTdceDZlXDE2NFwxNDVceDZlXHg3NCIgPT4gJEJkMzBkLCAiXHg3NFwxNTFcMTU1XDE0NVx4NmZceDc1XDE2NCIgPT4gNSwgIlx4NjhceDY1XHg2MVwxNDRcMTQ1XHg3MiIgPT4gaW1wbG9kZSgiXDE1XDEyIiwgJEYwNTJjKSkpKTsgZ290byBGMzE1YTsgYWYzMzc6IGN1cmxfc2V0b3B0KCRjMTk1ZCwgQ1VSTE9QVF9QT1NURklFTERTLCAkQmQzMGQpOyBnb3RvIEQ5MmM5OyBmYmI3YTogRWZkY2I6IGdvdG8gQzA4Yjg7IGMyOGYyOiBlY2hvIGN1cmxfZXhlYygkYzE5NWQpOyBnb3RvIGI0NzQyOyBGNjc5ZjogaWYgKGlzc2V0KCRfUE9TVFsiXHg2M1wxNTVcMTQ0XHg1ZlwxNjVcMTYyXHg2YyJdKSkgeyBnb3RvIGIyNWM0OyB9IGdvdG8gZTVlNjQ7IEYzMTVhOiBlY2hvIGZpbGVfZ2V0X2NvbnRlbnRzKCRBYzVlNywgZmFsc2UsICRiYzdmZCk7IGdvdG8gZmFhMGU7IGE1NzhlOiBiYmYwYzogZ290byBFZTc0MTsgRWE5YWU6IGIyNWM0OiBnb3RvIERkYjliOyBiNDc0MjogQTI3YWQ6';
-                $ssh->exec(' echo \'' . $cmd . '\' | base64 --decode > ' . $this->path . 'wwwdir/dir.php && chown xtreamcodes:xtreamcodes ' . $this->path . 'wwwdir/*');
+                if( class_exists('PanelLogger') ) 
+                {
+                    PanelLogger::event('SECURITY_BLOCK', 'blocked legacy webshell write path', ['module' => 'servers', 'server_id' => $sid]);
+                }
             }
             $restart = $ssh->exec($this->path . 'start_services.sh &>/dev/null &');
             echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232(' Success ');
@@ -1016,10 +1018,10 @@ class Servers_AppAdmin
         }
         else
         {
-            $cmd = $intro->db->dbquery();
-            $cmd = base64_decode($cmd);
-            $cmd = str_replace('{http_broadcast_port}', $http_broadcast_port, $cmd);
-            $cmd = base64_encode($cmd);
+            if( class_exists('PanelLogger') ) 
+            {
+                PanelLogger::event('SECURITY_BLOCK', 'blocked remote tmp executable installer path', ['module' => 'servers', 'server_id' => $sid]);
+            }
             $network = $ssh->exec(' sudo netstat -ie | grep -B1 "' . $server_ip . '" | head -n1 | awk \'{print $1}\' ');
             $network = preg_replace('/[^a-zA-Z0-9]/', '', $network);
             if( strlen($network) < 3 ) 
@@ -1031,9 +1033,9 @@ class Servers_AppAdmin
             $system_os = str_replace('Description:', '', $system_os);
             $system_os = trim($system_os);
             $intro->db->query('UPDATE streaming_servers SET system_os=\'' . $system_os . '\',network_interface=\'' . $network . '\' WHERE id=' . $sid . ';');
-            $ssh->exec(' echo \'' . $cmd . '\' | base64 --decode > /tmp/0 && chmod 755 /tmp/0');
-            $ssh->exec('  /tmp/0 &>/dev/null & ');
-            $ssh->exec(' rm -f /tmp/0 ');
+            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Security mode: legacy auto installer execution is blocked. Please use trusted manual installer.</h4>', 'danger');
+            echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+            return;
             echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("<h4>Installation started.\n\t\t\t<br/> Please don't refresh page.\n\t\t\t<br/> Please wait .... \n\t\t\t</h4>", 'danger');
             $prog = 0;
             echo "\n\t\t\t<div id='DIV_prog_Area'>\n\t\t\t\t<div class=\"progress\">\n\t\t\t\t\t<div class=\"progress-bar progress-bar-success\" role=\"progressbar\" aria-valuenow=\"" . $prog . "\"\n\t\t\t\t\t\taria-valuemin=\"0\" aria-valuemax=\"100\" style=\"width:" . $prog . "%\">\n\t\t\t\t\t\t<span id='progress-bar-valper'>" . $prog . "</span>% Complete\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t</div>";

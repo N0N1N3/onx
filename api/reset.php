@@ -5,9 +5,21 @@ $intro->admin_folder = '';
 $intro->auth->flag = 'admin';
 $class = new Reset();
 $mode = get_post('mode');
+PanelLogger::requestStart('api_reset', $mode);
 if( $mode != '' && method_exists($class, $mode) ) 
 {
-    $class->$mode();
+    PanelLogger::actionStart('api_reset', $mode);
+    try
+    {
+        $class->$mode();
+        PanelLogger::actionEnd('api_reset', $mode, 'OK');
+    }
+    catch( Exception $e ) 
+    {
+        PanelLogger::actionError('api_reset', $mode, $e->getMessage(), ['file' => $e->getFile(), 'line' => $e->getLine()]);
+        PanelLogger::actionEnd('api_reset', $mode, 'EXCEPTION');
+        throw $e;
+    }
 }
 else
 {
