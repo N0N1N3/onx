@@ -501,7 +501,7 @@ class Decoder
                 }
                 else if( extension_loaded('gmp') ) 
                 {
-                    $pointer = _obf_0D1E16163B0417011133313F2732382C16231D230E1411(_obf_0D2A252E383D2932230A3E041C0C3C3B235B1D01063422($pointerOffset, $this->pointerBase));
+                    $pointer = gmp_strval(gmp_add($pointerOffset, $this->pointerBase));
                     break;
                 }
                 else if( extension_loaded('bcmath') ) 
@@ -536,7 +536,7 @@ class Decoder
             }
             else if( extension_loaded('gmp') ) 
             {
-                $integer = _obf_0D1E16163B0417011133313F2732382C16231D230E1411(_obf_0D2A252E383D2932230A3E041C0C3C3B235B1D01063422(_obf_0D100E1205282809220501370906032D0F353F29050C11($integer, 256), $part));
+                $integer = gmp_strval(gmp_add(gmp_mul($integer, 256), $part));
             }
             else if( extension_loaded('bcmath') ) 
             {

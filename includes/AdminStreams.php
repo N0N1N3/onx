@@ -192,7 +192,7 @@ class AdminStreams
         global $sess_admin;
         $id = $streams = intval($intro->input->get_post('id'));
         $bypass = intval($intro->input->get_post('bypass'));
-        $host = _obf_0D30011C3F2A2E3F22302707253C09162F3D0E082D0E11('host_port') . ('live/' . $intro->option['play_strm_user'] . '/' . $intro->option['play_strm_pass'] . '/' . $id . '.m3u8');
+        $host = main_server_endpoint('host_port') . ('live/' . $intro->option['play_strm_user'] . '/' . $intro->option['play_strm_pass'] . '/' . $id . '.m3u8');
         $sql = $intro->db->query('SELECT * FROM users where username=\'' . $intro->option['play_strm_user'] . '\' AND password=\'' . $intro->option['play_strm_pass'] . '\';');
         $row = $intro->db->fetch_assoc($sql);
         if( isset($row['id']) ) 

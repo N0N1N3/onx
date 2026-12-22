@@ -509,8 +509,6 @@ class Payments_AppAdmin
         $t = ($t == '' ? $intro->input->get_post('t') : $t);
         $this->nav();
         $balance = calculate_admin_balance($this->admin['adminid']);
-       _obf_0D29240218250E143407102A213F0D2D3907013C1A3F22();
-        _obf_0D1C142634050E01362131030D39111708241D3E3B1932();
         $qry = '';
         if( $this->qry_sub_for_dropdown != '' ) 
         {

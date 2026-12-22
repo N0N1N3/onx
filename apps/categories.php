@@ -248,7 +248,7 @@ class Categories_AppAdmin
         echo panel_close();
         echo "\r\n\t\t<script>\r\n\t\t\r\n\t\t\$(document).ready(function () {\r\n\r\n\t\t\t\$(\"#data_type\").change(function(){\r\n\t\t\t\tvar val = \$(this).val();\r\n\t\t\t});\r\n\t\t});\r\n\t\t</script>";
     }
-    public function form_parent($comp = 0, $category_type)
+    public function form_parent($comp, $category_type)
     {
         global $intro;
         global $error;

@@ -4,6 +4,7 @@ class FtpBackup
     public $db_count = -1;
     public $ftp_count = -1;
     public $db = null;
+    public $ftp = [];
     public function __construct()
     {
         set_time_limit(0);
@@ -32,20 +33,23 @@ class FtpBackup
                 {
                     if( $ftp_item['ftps'] ) 
                     {
-                        $connection_id = _obf_0D1E2E0D072304062E1A2A36080936371D1F3C5C310D01($ftp_item['ftp_server']);
+                        $connection_id = function_exists('ftp_ssl_connect') ? ftp_ssl_connect($ftp_item['ftp_server']) : false;
                     }
                     else
                     {
-                        $connection_id = ftp_connect($ftp_item['ftp_server']);
+                        $connection_id = function_exists('ftp_connect') ? ftp_connect($ftp_item['ftp_server']) : false;
                     }
                     if( !$connection_id ) 
                     {
                         echo 'Error: Can\'t connect to ' . $ftp_item['ftp_server'] . "\n";
+                        continue;
                     }
                     $login_result = ftp_login($connection_id, $ftp_item['ftp_user'], $ftp_item['ftp_password']);
                     if( !$login_result ) 
                     {
                         echo 'Error: Login wrong for ' . $ftp_item['ftp_server'] . "\n";
+                        ftp_close($connection_id);
+                        continue;
                     }
                     ftp_pasv($connection_id, $ftp_item['ftp_passive_mode']);
                     if( !ftp_put($connection_id, $ftp_item['ftp_remote_folder'] . '/' . $db_item['sql_file'] . '.gz', $db_item['sql_file'] . '.gz', FTP_BINARY) ) 

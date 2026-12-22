@@ -958,7 +958,7 @@ class Users_AppAdmin
         $data['force_server_id'] = intval($intro->input->post('force_server_id'));
         if( $package > 0 ) 
         {
-            $pkg = _obf_0D0E122A21280A14271F3B1D1727291E290A0A2A092E11($package);
+            $pkg = package_with_expiry($package);
             $data['max_connections'] = $pkg['max_connections'];
             $data['exp_date'] = $pkg['exp_date'];
             $data['is_trial'] = $pkg['is_trial'];
@@ -1131,7 +1131,7 @@ class Users_AppAdmin
         }
         if( $this->adminRow['can_set_pass'] == 1 || $this->admin['level'] == 1 ) 
         {
-            $data['password'] = ($password == '' ? _obf_0D060735305C5C07152D1733241F3E070A1221100A4032() : $password);
+            $data['password'] = ($password == '' ? random_alphanumeric() : $password);
         }
         if( $this->admin['level'] == 1 ) 
         {
@@ -1210,7 +1210,7 @@ class Users_AppAdmin
             echo '<h1>Not authorized!</h1>';
             exit();
         }
-        $newpass = _obf_0D060735305C5C07152D1733241F3E070A1221100A4032();
+        $newpass = random_alphanumeric();
         $intro->db->query('update users set password=\'' . $newpass . '\' WHERE id=' . $id . ' ' . $this->qry_admin);
         echo render_alert('Password Changed! New Password = ' . $newpass, 'success');
         echo "<script>\r\n\t\t\$(function () {\r\n\t\t\t\$('#pwd_" . $id . '\').html(\'<span class="blinking" style="color:red;font-size:16px;">' . $newpass . "</span>');\r\n\t\t   setTimeout(function()\r\n\t\t   {\r\n\t\t\t\t\$('#m3u-modal').modal('hide');\r\n\t\t\t\t\r\n\t\t   }, 1000);\r\n\t\t   \r\n\t\t});</script>";

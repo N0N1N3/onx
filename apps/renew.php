@@ -2,6 +2,7 @@
 class Renew_AppAdmin
 {
     public $appname = null;
+    public $cur_date = null;
     public $base = null;
     public $img_path = null;
     public $qry_admin = '';
@@ -175,7 +176,7 @@ class Renew_AppAdmin
         }
         if( $package > 0 ) 
         {
-            $pkg = _obf_0D0E122A21280A14271F3B1D1727291E290A0A2A092E11($package, 'calc_expire', $date_expire);
+            $pkg = package_with_expiry($package, 'calc_expire', $date_expire);
             if( $pkg['new_expire_date'] < time() ) 
             {
                 echo render_alert('Error: Wrong date calculations.', 'danger');
@@ -401,7 +402,7 @@ class Renew_AppAdmin
         $new_end = $this->getEndDate($date_expire, $period);
         if( $package > 0 ) 
         {
-            $pkg = _obf_0D0E122A21280A14271F3B1D1727291E290A0A2A092E11($package, 'calc_expire', $exp_date);
+            $pkg = package_with_expiry($package, 'calc_expire', $exp_date);
             if( $pkg['new_expire_date'] < time() ) 
             {
                 echo render_alert('Error: Wrong date calculations.', 'danger');
@@ -488,8 +489,11 @@ class Renew_AppAdmin
         $period = $package = trim($intro->input->get_post('period'));
         if( $this->adminRow['member_group_id'] > 0 ) 
         {
-            $pkg = _obf_0D0E122A21280A14271F3B1D1727291E290A0A2A092E11($package, 'calc_expire', strtotime($cur_date));
-            echo date('Y-m-d', $pkg['new_expire_date']);
+            $pkg = package_with_expiry($package, 'calc_expire', strtotime($cur_date));
+            if (!empty($pkg['new_expire_date'])) {
+                echo date('Y-m-d', $pkg['new_expire_date']);
+            }
+            return;
         }
         if( in_array($period, $this->free) ) 
         {
@@ -510,7 +514,7 @@ class Renew_AppAdmin
     }
     public function getEndDate($date_expire, $period)
     {
-        $rem = is_valid_calendar_date(date('Y-m-d'), $date_expire);
+        $rem = datediff(date('Y-m-d'), $date_expire);
         if( $rem > 0 ) 
         {
             $this->cur_date = $date_expire;
@@ -650,7 +654,7 @@ class Renew_AppAdmin
         }
         if( $package > 0 ) 
         {
-            $pkg = _obf_0D0E122A21280A14271F3B1D1727291E290A0A2A092E11($package, 'calc_expire', $date_expire);
+            $pkg = package_with_expiry($package, 'calc_expire', $date_expire);
             if( $pkg['new_expire_date'] < time() ) 
             {
                 echo render_alert('Error: Wrong date calculations.', 'danger');

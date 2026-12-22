@@ -30,7 +30,7 @@ class IntroPerms
         $this->balance = calculate_admin_balance($this->adminid);
         if( $this->admin['member_group_id'] > 0 && $this->package > 0 ) 
         {
-            $pkg = _obf_0D0E122A21280A14271F3B1D1727291E290A0A2A092E11($this->package, '', 0, $this->admin['packages']);
+            $pkg = package_with_expiry($this->package, '', 0, $this->admin['packages']);
             if( !$pkg ) 
             {
                 return null;

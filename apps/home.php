@@ -403,7 +403,7 @@ class Home_AppAdmin
             }
         }
         $intro->db->query('UPDATE `solus_options` set val=\'' . _intro_db_ver . '\' WHERE name=\'db_ver\';');
-        _obf_0D29240218250E143407102A213F0D2D3907013C1A3F22();
+        rebuild_admin_hierarchy();
         $intro->redirect($this->appname);
     }
     public function find_index($table, $index)

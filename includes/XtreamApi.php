@@ -10,7 +10,7 @@ class XtreamApi
     {
         global $intro;
         $this->post_data = $data;
-        $this->post_data['api_pass'] = $this->xtream_api_pass = send_stream_server_request('api_pass');
+        $this->post_data['api_pass'] = $this->xtream_api_pass = read_panel_settings('api_pass');
         $this->xtream_api_url = main_server_endpoint('api');
         $this->$mode();
     }
