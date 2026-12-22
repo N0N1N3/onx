@@ -80,7 +80,7 @@ class Comments_AppAdmin
             {
                 $title = 'Series: <a href="' . $intro->app_url('series', 'Form?t=edit&sid=' . $series_id) . ('" target="_blank">' . $title_series . '</a>');
             }
-            echo "\r\n\t\t\t<tr class=\"" . row_parity_class($i) . ("\">\r\n\t\t\t\t\r\n\t\t\t\t<td class=\"center\">" . $id . "</td>\r\n\t\t\t\t<td>" . $title . "</td>\r\n\t\t\t\t<td>" . $date . "</td>\r\n\t\t\t\t<td>" . $name . "</td>\r\n\t\t\t\t<td>" . $comment . "</td>\r\n\t\t\t\t<td><a href=\"https://www.ip-tracker.org/locator/ip-lookup.php?ip=" . $ip . '" target=\'_blank\'>' . $ip . "</a></td>\r\n\t\t\t\t<td>") . $this->status[$theStatus] . "</td>\r\n\t\t\t\t<td class='text-center'><img src='" . admin_path . ('style/img/star_' . $rating_number . '.png\'> ' . $rating_number . "</td>\r\n\t\t\t\t<td class=\"center\">");
+            echo "\r\n\t\t\t<tr class=\"" . row_parity_class($i) . ("\">\r\n\t\t\t\t\r\n\t\t\t\t<td class=\"center\">" . $id . "</td>\r\n\t\t\t\t<td>" . $title . "</td>\r\n\t\t\t\t<td>" . $date . "</td>\r\n\t\t\t\t<td>" . $name . "</td>\r\n\t\t\t\t<td>" . $comment . "</td>\r\n\t\t\t\t<td><span>" . htmlspecialchars($ip, ENT_QUOTES, 'UTF-8') . "</span></td>\r\n\t\t\t\t<td>") . $this->status[$theStatus] . "</td>\r\n\t\t\t\t<td class='text-center'><img src='" . admin_path . ('style/img/star_' . $rating_number . '.png\'> ' . $rating_number . "</td>\r\n\t\t\t\t<td class=\"center\">");
             if( $theStatus == 0 ) 
             {
                 echo '<a class="btn btn-success p_edit" href="' . $this->base . '/Active?id=' . $id . '" title="Publish"><i class="icon-check"></i></a>';

@@ -2,6 +2,12 @@
 
 ONX is a legacy PHP administration panel for managing streaming servers. This repository documents how the panel works and tracks maintenance work on request logging, database access, backups and server administration.
 
+## Network behavior
+
+Admin login uses the local database. The panel uses the configured Xtream server registry for management requests. Restrict writes to that registry and enforce the approved addresses and ports at the firewall. Restrict inbound admin access separately. Review existing database URLs, cached responses and credentials before deployment. Updating the repository does not change an installed database or remove obsolete files from a running server.
+
+Remote media lookups, outbound email recovery, FTP uploads and arbitrary SSH setup are disabled. Use local uploads. V6 modes that depended exclusively on a remote catalog return empty results. Test your clients and playback against your own Xtream configuration before deployment.
+
 ## Start here
 
 To trace an admin action, start in [index.php](index.php). It loads [load2.php](load2.php) to initialize the runtime, checks administrator access and dispatches the action to a module under `apps/`. Follow the [execution map](docs/PANEL_EXECUTION_MAP.md) for the routing conventions.

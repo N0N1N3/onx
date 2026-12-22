@@ -198,11 +198,8 @@ class Streams_radio_AppAdmin extends AdminStreams
                     $pos_p = count($ex) - 2;
                     $u = $ex[$pos_u];
                     $p = $ex[$pos_p];
-                    $full_url = $scheme . '://' . $host . ':' . $port . ('/panel_api.php?username=' . $u . '&password=' . $p);
-                    $ctx = stream_context_create([
-                        'http' => ['timeout' => 2]
-                    ]);
-                    $json = @file_get_contents($full_url, false, $ctx);
+                    $json = xtream_panel_info($scheme, $host, $port, $u, $p);
+                    $full_url = $scheme . '://' . $host . ':' . (int)$port . '/panel_api.php?' . http_build_query(['username' => $u, 'password' => $p]);
                     if( strlen($json) > 200 ) 
                     {
                         $data = json_decode($json, true);
@@ -435,24 +432,6 @@ class Streams_radio_AppAdmin extends AdminStreams
         echo render_alert('<h3>Success token=: <b>' . $num . '</b> <br/><br/>' . $str . '</h3>', 'success');
         echo panel_close();
     }
-    public function curl($url, $strip = false)
-    {
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
-        curl_setopt($ch, CURLOPT_USERAGENT, 'red');
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_ANY);
-        $answer = curl_exec($ch);
-        if( $strip ) 
-        {
-            $answer = strip_tags($answer);
-            $answer = substr($answer, 0, 1000);
-            curl_close($ch);
-        }
-        return $answer;
-    }
     public function Top100()
     {
         global $intro;
@@ -606,7 +585,7 @@ class Streams_radio_AppAdmin extends AdminStreams
             {
                 $admin = '-';
             }
-            echo "<tr>\r\n\t\t\t\t\t<td class=\"center\">" . $username . "</td>\r\n\t\t\t\t\t<td class='c'>" . $admin . "</td>\r\n\t\t\t\t\t<td class=\"c\">" . $stream_display_name . "</td>\r\n                     <td class=\"c\">" . $server_id . "</th>\r\n                     <td class=\"c\"><a title=\"" . $user_agent . '">' . substr($user_agent, 0, 15) . "</a></th>\r\n\t\t\t\t\t <td class=\"c\"><img src=\"" . admin_path . 'style/css/flags/blank.gif" class="flag flag-' . strtolower($geoip_country_code) . ("\" /></th>\r\n                     <td class=\"c\"><a href='https://www.ip-tracker.org/locator/ip-lookup.php?ip=" . $user_ip . '\' target=\'_blank\' title="' . $isp . '">' . $user_ip . "</a> </th>\r\n                     <td class=\"c\">" . $container . "</th>\r\n                     <td class=\"c\">" . $ago . '</th>');
+            echo "<tr>\r\n\t\t\t\t\t<td class=\"center\">" . $username . "</td>\r\n\t\t\t\t\t<td class='c'>" . $admin . "</td>\r\n\t\t\t\t\t<td class=\"c\">" . $stream_display_name . "</td>\r\n                     <td class=\"c\">" . $server_id . "</th>\r\n                     <td class=\"c\"><a title=\"" . $user_agent . '">' . substr($user_agent, 0, 15) . "</a></th>\r\n\t\t\t\t\t <td class=\"c\"><img src=\"" . admin_path . 'style/css/flags/blank.gif" class="flag flag-' . strtolower($geoip_country_code) . ("\" /></th>\r\n                     <td class=\"c\"><span>" . htmlspecialchars($user_ip, ENT_QUOTES, 'UTF-8') . "</span> </th>\r\n                     <td class=\"c\">" . $container . "</th>\r\n                     <td class=\"c\">" . $ago . '</th>');
             echo "\r\n\t\t </tr>";
         }
         echo '</table>';

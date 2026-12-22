@@ -262,10 +262,8 @@ class Tools_AppAdmin
             }
             if( $u != '' && $p != '' ) 
             {
-                $full_url = $scheme . '://' . $host . ':' . $port . ('/panel_api.php?username=' . $u . '&password=' . $p);
-                $json = @file_get_contents($full_url, false, @stream_context_create([
-                    'http' => ['timeout' => 2]
-                ]));
+                $json = xtream_panel_info($scheme, $host, $port, $u, $p);
+                $full_url = $scheme . '://' . $host . ':' . (int)$port . '/panel_api.php?' . http_build_query(['username' => $u, 'password' => $p]);
                 if( strlen($json) > 200 ) 
                 {
                     $data = json_decode($json, true);

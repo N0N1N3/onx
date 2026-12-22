@@ -191,49 +191,7 @@ class Login
     }
     public function do_Forgot_pwd()
     {
-        global $admin;
-        global $intro;
-        global $db;
-        global $email;
-        global $admin_name;
-        global $error_msg;
-        global $site_name;
-        global $site_email;
-        global $site_url;
-        $admin_name = trim($_POST['admin_name']);
-        $email = trim($_POST['email']);
-        $result = $intro->db->query(
-            'SELECT adminid,email FROM ' . PREFIX . '_admin WHERE adm_username=? AND email=?',
-            [$admin_name, $email]
-        );
-        if ($result && $intro->db->returned_rows == 1) {
-            $account = $intro->db->fetch_assoc($result);
-            $email = $account['email'];
-            $new_pwd = random_alphanumeric(8);
-            $md5_password = $intro->pwd($new_pwd);
-            $subject = 'New password';
-            $message = "\n\t\tHello " . $admin_name . ",\n\n\t\tYou are receiving this email because you have (or someone pretending to be you has) requested a new password be sent for your account on " . $site_name . ".\n\n\t\tHere it is below.\n\t\t--------------------------\n\t\tadmin name: " . $admin_name . "\n\t\tPassword: " . $new_pwd . "\n\t\t--------------------------\n\t\tYou may login below:\n\t\t" . $site_url . "\n\n\t\tYou can of course change this password yourself via the profile page. If you have any difficulties please contact the webmaster.\n\n\t\t--\n\t\t-Thanks\n\t\t" . $site_name . "\n\n\t\tThis email was automatically generated.\n\t\tPlease do not respond to this email or it will ignored.";
-            $sent = mail($email, $subject, $message, 'FROM: ' . $site_name . ' <' . $site_email . '>');
-            echo '<meta http-equiv="refresh" content="5; url=login.php">';
-            if (!$sent) {
-                echo render_alert('تعذر إرسال كلمة المرور عبر البريد الإلكتروني. يرجى التواصل مع المسؤول.', 'danger');
-                return;
-            }
-            $saved = $intro->db->query(
-                'UPDATE ' . PREFIX . '_admin SET adm_password=? WHERE adminid=? AND email=?',
-                [$md5_password, (int)$account['adminid'], $email]
-            );
-            if (!$saved || $intro->db->affected_rows != 1) {
-                echo render_alert('تعذر تحديث كلمة المرور. يرجى التواصل مع المسؤول.', 'danger');
-                return;
-            }
-            echo render_alert('تم توليد كلمة مرور جديدة وإرسالها إلى بريدك الإلكتروني. الرجاء فحص بريدك الإلكتروني.');
-            return;
-        } else {
-            $this->error['msg'] = '<center><font class="error">خطأ: تأكد من اسم المشرف أو البريد الالكتروني</font></center><br>';
-            $this->error['user'] = '';
-            $this->error['pass'] = '';
-            $this->Login();
-        }
+        $this->error['msg'] = render_alert('Email recovery is disabled. Contact your panel administrator.', 'warning');
+        $this->Login();
     }
 }

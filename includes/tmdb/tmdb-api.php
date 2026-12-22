@@ -222,27 +222,7 @@ class TMDB
     }
     private function _call($action, $appendToResponse = '')
     {
-        $url = 'http://api.themoviedb.org/3/' . $action . '?api_key=' . $this->getConfig()->getAPIKey() . '&language=' . $this->getConfig()->getLang() . '&append_to_response=' . implode(',', (array)$appendToResponse) . '&include_adult=' . $this->getConfig()->getAdult();
-        if( $this->getConfig()->getDebug() ) 
-        {
-            echo '<pre><a href="' . $url . '">check request</a></pre>';
-        }
-        if( function_exists('curl_version') ) 
-        {
-            $ch = curl_init();
-            curl_setopt($ch, CURLOPT_URL, $url);
-            curl_setopt($ch, CURLOPT_HEADER, 0);
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-            curl_setopt($ch, CURLOPT_FAILONERROR, 1);
-            $results = curl_exec($ch);
-            curl_close($ch);
-        }
-        else
-        {
-            //error_clear_last();
-            $results = file_get_contents($url);
-        }
-        return (array)json_decode($results, true);
+        throw new RuntimeException('External service disabled.');
     }
     public function getSeriesTrailer($id)
     {

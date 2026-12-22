@@ -148,30 +148,7 @@ class Movies_AppAdmin
     }
     public function youtube($movie = '', $year = '', $return = 'echo')
     {
-        global $intro;
-        if( $movie == '' ) 
-        {
-            $movie = trim(urldecode($intro->input->get_post('movie')));
-        }
-        if( $year == '' ) 
-        {
-            $year = trim($intro->input->get_post('year'));
-        }
-        $movieName = str_replace(' ', '+', $movie);
-        $movieName = str_replace('.', '+', $movieName);
-        $movieYear = $year;
-        $page = file_get_contents('http://www.youtube.com/results?search_query=' . $movieName . '+' . $movieYear . '+trailer&aq=1&hl=en');
-        if( $page != '' && preg_match('~<a .*?href="/watch\?v=(.*?)".*?</div>~s', $page, $matches) ) 
-        {
-            if( $return == 'echo' ) 
-            {
-                echo $matches[1];
-            }
-            else
-            {
-                return $matches[1];
-            }
-        }
+        return '';
     }
     public function start()
     {
@@ -316,19 +293,7 @@ class Movies_AppAdmin
     }
     public function tmdb()
     {
-        global $intro;
-        global $error;
-        $json = [];
-        $tmdb_id = trim($intro->input->get_post('tmdb_id'));
-        $tmdb_lang = trim($intro->input->get_post('tmdb_lang'));
-        $_SER = intval($intro->input->get_post('ser'));
-        if( $tmdb_id == '' ) 
-        {
-            $json['error'] = 'Please input Title or TMDB ID.';
-            exit( json_encode($json) );
-        }
-        $tmdb = new IntroTmdb($tmdb_id, $tmdb_lang, $_SER);
-        echo json_encode($tmdb->json, JSON_UNESCAPED_SLASHES);
+        echo json_encode(['error' => 'External metadata disabled. Enter movie details locally.']);
     }
     public function removeLines($str)
     {
@@ -1188,61 +1153,7 @@ class Movies_AppAdmin
     }
     public function doImageDl()
     {
-        global $intro;
-        global $poster;
-        global $name;
-        $poster = trim($intro->input->post('poster'));
-        $name = trim($intro->input->post('name'));
-        if( strlen($poster) < 10 ) 
-        {
-            exit( render_alert('Error: Please input poster url', 'danger') );
-        }
-        if( strlen($intro->option['VodRemoteServerAPI']) < 10 ) 
-        {
-            exit( render_alert('Error: Please set API url in Tools->  Codes Options [Movies/Series Posters]', 'danger') );
-        }
-        if( strlen($intro->option['VodRemoteUloadPath']) < 10 ) 
-        {
-            exit( render_alert('Error: Please set [Upload Path:] in Tools->  Codes Options [Movies/Series Posters]', 'danger') );
-        }
-        if( !filter_var($intro->option['VodRemoteUloadPath'], FILTER_VALIDATE_URL) ) 
-        {
-            exit( render_alert('Error: Please set correct [Upload Path:] in Tools->  Codes Options [Movies/Series Posters]', 'danger') );
-        }
-        $ex = explode('.', $poster);
-        $extension = end($ex);
-        $name = str_replace([
-            ' ', 
-            ',', 
-            '"', 
-            '\'', 
-            '`', 
-            '~', 
-            ':', 
-            '*', 
-            '?', 
-            '\\', 
-            '/'
-        ], '_', $name);
-        if( $name == '' ) 
-        {
-            $name = date('Y-m-d_H-i-s') . microtime(true);
-        }
-        $fileName = 'vod_' . $name . '.' . $extension;
-        $curl = new IntroCurl($intro->option['VodRemoteServerAPI']);
-        $rep = $curl->post('', [
-            'fileName' => $fileName, 
-            'fileData' => $poster
-        ]);
-        if( $rep == 'Success' ) 
-        {
-            $img = $intro->option['VodRemoteUloadPath'] . $fileName;
-            echo render_alert('Success. <input class=\'form-control\' value=\'' . $img . '\'/>', 'success');
-        }
-        else
-        {
-            echo render_alert('Error: ' . $rep . ' ', 'danger');
-        }
+        echo render_alert('External service disabled. Only configured Xtream servers are supported.', 'warning');
     }
     public function TaskStratEncode($vodStratStopEncode, $stream_id, $server_id, $task_id, $field)
     {
@@ -1262,45 +1173,7 @@ class Movies_AppAdmin
     }
     public function TaskFetchTmdb($stream_id, $stream_display_name, $task_id, $field)
     {
-        global $intro;
-        global $error;
-        $movieID = $stream_display_name;
-        $tmdb_lang = '';
-        $_SER = 0;
-        if( $movieID == '' ) 
-        {
-            return 'empty tmdb id';
-        }
-        $return_data = '';
-        $VodData = new IntroTmdb($movieID, $tmdb_lang, $_SER);
-        if( count($VodData) < 10 ) 
-        {
-            return 'TMDB fetch Faild. (' . $return_data . ')';
-        }
-        $json = [];
-        $json['movie_image'] = $VodData['movie_image'];
-        $json['backdrop_path'] = $this->backdrop_path($VodData['backdrop_path']);
-        $json['tmdb_id'] = $VodData['tmdb_id'];
-        $json['youtube_trailer'] = $VodData['youtube_trailer'];
-        $json['plot'] = $VodData['plot'];
-        $json['cast'] = $VodData['cast'];
-        $json['rating'] = $VodData['rating'];
-        $json['director'] = $VodData['director'];
-        $json['releasedate'] = $VodData['releasedate'];
-        $json['duration_secs'] = $VodData['duration_secs'];
-        $json['duration'] = $VodData['duration'];
-        $json['video'] = [];
-        $json['audio'] = [];
-        $json['bitrate'] = (isset($VodData['bitrate']) ? $VodData['bitrate'] : '');
-        $json['year'] = $VodData['year'];
-        $json['mpaa'] = $VodData['mpaa'];
-        $intro->db->update('streams', [
-            'stream_icon' => $json['movie_image'], 
-            'movie_propeties' => json_encode($json)
-        ], 'id=' . $stream_id);
-        $this->success = true;
-        $intro->db->query('update solus_tasks set ' . $field . '=1 WHERE task_id=' . $task_id . ';');
-        return 'tmdb success ' . $VodData['tmdb_id'];
+        return 'External metadata disabled.';
     }
     public function DelTask()
     {

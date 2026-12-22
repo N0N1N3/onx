@@ -42,18 +42,6 @@ class Epg_AppAdmin
         echo policy($sess_admin['adminid'], $this->appname . '.php');
         echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . '/index"><icon class="icon-list"></icon>') . $intro->lang['epg_appname'] . "</a> \r\n\t\t<a class=\"btn btn-" . action_button_class('Form') . (' p_add" href="' . $this->base . '/Form?t=add"><icon class="icon-plus-squared"></icon>') . $intro->lang['epg_add'] . "</a>  \t\t \t\t \r\n\t\t<a class=\"btn btn-" . action_button_class('Set_Streams') . (' p_add" href="' . $this->base . "/Set_Streams\"><icon class=\"icon-podcast\"></icon>Set EPG for Streams</a>  \t\r\n\t\t<a class=\"btn btn-danger p_add\" href=\"" . $this->base . "/index/?action=Flush\" OnClick=\"return confirm('This will delete all EPG Data. You must do Reload EPG to update all sources.');\"><icon class=\"icon-X\"></icon>Flush EPG</a>  \t\t \t\t \t\t\r\n\t\t<a class=\"btn btn-danger p_add\" href=\"" . $this->base . "/index/?action=Reload\"><icon class=\"icon-X\"></icon>Reload EPG</a>  \t\t \t\t \t\t\r\n\t\t</div>");
     }
-    public function gz_get_contents($path)
-    {
-        $file = @gzopen($path, 'rb', false);
-        if( $file ) 
-        {
-            for( $data = ''; !gzeof($file); $data .= gzread($file, 1024) ) 
-            {
-            }
-            gzclose($file);
-        }
-        return $data;
-    }
     public function index()
     {
         global $intro;
@@ -124,45 +112,7 @@ class Epg_AppAdmin
     }
     public function EpgReload($epg_id, $url)
     {
-        global $intro;
-        $epg_id = intval($epg_id);
-        $data = file_get_contents($url);
-        $xml = simplexml_load_string($data);
-        if( $xml === false ) 
-        {
-            echo '<span class=\'label label-danger\'>Failed loading XML: ';
-            foreach( libxml_get_errors() as $error ) 
-            {
-                echo $error->message;
-            }
-            echo '</span>';
-        }
-        else
-        {
-            $channels = [];
-            foreach( $xml->channel as $c ) 
-            {
-                $langs = [];
-                $id = $c['id']->__toString();
-                $name = $c->display_name->__toString();
-                $lang = $c->display_name['lang'];
-                $channels[$id] = [
-                    'display_name' => $name, 
-                    'langs' => (array)$lang
-                ];
-            }
-            if( is_array($channels) && count($channels) > 5 ) 
-            {
-                $data = [];
-                $data['data'] = json_encode($channels);
-                $intro->db->update('epg', $data, 'id=' . $epg_id);
-                echo '<span class=\'label label-success\'>Success</span>';
-            }
-            else
-            {
-                echo '<span class=\'label label-danger\'>Error: unable to read xml data.</span>';
-            }
-        }
+        echo render_alert('Use Reload EPG on the Xtream server.', 'warning');
     }
     public function Form($t = '')
     {

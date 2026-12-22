@@ -44,19 +44,7 @@ class Api
     }
     public function intro_url($url, $host, $data)
     {
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_POST, 1);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, [
-            'host' => $host, 
-            'data' => $data
-        ]);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 1);
-        curl_setopt($ch, CURLOPT_TIMEOUT, 5);
-        $output = curl_exec($ch);
-        curl_close($ch);
-        return $output;
+        throw new RuntimeException('External service disabled.');
     }
     public function intro_xor($InputString, $KeyPhrase = 9120589)
     {

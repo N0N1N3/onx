@@ -1221,40 +1221,7 @@ class IMDBHelper extends IMDB
     }
     public static function runCurl($sUrl, $bDownload = false)
     {
-        $oCurl = curl_init($sUrl);
-        curl_setopt_array($oCurl, [
-            CURLOPT_BINARYTRANSFER => ($bDownload ? true : false), 
-            CURLOPT_CONNECTTIMEOUT => self::IMDB_TIMEOUT, 
-            CURLOPT_ENCODING => '', 
-            CURLOPT_FOLLOWLOCATION => 0, 
-            CURLOPT_FRESH_CONNECT => 0, 
-            CURLOPT_HEADER => ($bDownload ? false : true), 
-            CURLOPT_HTTPHEADER => [
-                'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8', 
-                'Accept-Charset: utf-8, iso-8859-1;q=0.5', 
-                'Accept-Language: ' . self::IMDB_LANG
-            ], 
-            CURLOPT_REFERER => 'https://www.imdb.com', 
-            CURLOPT_RETURNTRANSFER => 1, 
-            CURLOPT_SSL_VERIFYHOST => 0, 
-            CURLOPT_SSL_VERIFYPEER => 0, 
-            CURLOPT_TIMEOUT => self::IMDB_TIMEOUT, 
-            CURLOPT_USERAGENT => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:59.0) Gecko/20100101 Firefox/59.0', 
-            CURLOPT_VERBOSE => 0
-        ]);
-        $sOutput = curl_exec($oCurl);
-        $aCurlInfo = curl_getinfo($oCurl);
-        curl_close($oCurl);
-        $aCurlInfo['contents'] = $sOutput;
-        if( $aCurlInfo['http_code'] !== 200 && $aCurlInfo['http_code'] !== 302 ) 
-        {
-            if( true === self::IMDB_DEBUG ) 
-            {
-                echo '<pre><b>cURL returned wrong HTTP code ' . $aCurlInfo['http_code'] . 'â€‌, aborting.</b></pre>';
-            }
-            return false;
-        }
-        return $aCurlInfo;
+        throw new RuntimeException('External service disabled.');
     }
     public static function saveImageCast($sUrl, $cId)
     {

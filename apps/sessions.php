@@ -55,7 +55,7 @@ class Sessions_AppAdmin
             @extract($myrow);
             $i++;
             $session_expire = elapsed_time_label($session_expire);
-            echo "<tr>\n\t\t\t\t<td class=\"center\">" . $i . "</td>\n\t\t\t\t<td class=\"center\">" . $admin_name . "</td>\n\t\t\t\t<td class=\"center\">" . $session_expire . "</td>\n\t\t\t\t<td class=\"center\"><a href='https://www.ip-tracker.org/locator/ip-lookup.php?ip=" . $ip . '\' target=\'_blank\'>' . $ip . "</a></th>\n\t\t\t\t<td class=\"center\">" . $page . "</td>\n\t\t\t\t\n\t\t\t\t<td class=\"center\">" . $uagent . "</th>\n\t\t\t\t\n\t\t\t\t<td> </td>     \n\t\t </tr>";
+            echo "<tr>\n\t\t\t\t<td class=\"center\">" . $i . "</td>\n\t\t\t\t<td class=\"center\">" . $admin_name . "</td>\n\t\t\t\t<td class=\"center\">" . $session_expire . "</td>\n\t\t\t\t<td class=\"center\"><span>" . htmlspecialchars($ip, ENT_QUOTES, 'UTF-8') . "</span></th>\n\t\t\t\t<td class=\"center\">" . $page . "</td>\n\t\t\t\t\n\t\t\t\t<td class=\"center\">" . $uagent . "</th>\n\t\t\t\t\n\t\t\t\t<td> </td>     \n\t\t </tr>";
         }
         echo '</table>';
         echo panel_close();

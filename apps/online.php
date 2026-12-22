@@ -192,7 +192,7 @@ class Online_AppAdmin
             {
                 echo '<td class=\'c\'>' . $admin . '</td>';
             }
-            echo "\n\t\t\t\t\t<td class=\"c\">" . $stream_display_name . "</td>\n                     <td class=\"c\">" . $server_id . "</th>\n                     <td class=\"c\"><a title=\"" . $user_agent . '">' . substr($user_agent, 0, 15) . "</a></th>\n\t\t\t\t\t <td class=\"c\"><img src=\"" . admin_path . 'style/css/flags/blank.gif" class="flag flag-' . strtolower($geoip_country_code) . ("\" /></th>\n                     <td class=\"c\"><a href='https://www.ip2location.com/demo/" . $user_ip . '\' target=\'_blank\' title="' . $isp . '">' . $user_ip . "</a> </th>\n                     <td class=\"c\">" . $container . "</th>\n                     <td class=\"c\">" . $ago . '</th>');
+            echo "\n\t\t\t\t\t<td class=\"c\">" . $stream_display_name . "</td>\n                     <td class=\"c\">" . $server_id . "</th>\n                     <td class=\"c\"><a title=\"" . $user_agent . '">' . substr($user_agent, 0, 15) . "</a></th>\n\t\t\t\t\t <td class=\"c\"><img src=\"" . admin_path . 'style/css/flags/blank.gif" class="flag flag-' . strtolower($geoip_country_code) . ("\" /></th>\n                     <td class=\"c\"><span>" . htmlspecialchars($user_ip, ENT_QUOTES, 'UTF-8') . "</span> </th>\n                     <td class=\"c\">" . $container . "</th>\n                     <td class=\"c\">" . $ago . '</th>');
             if( $for == 'code' ) 
             {
                 echo '<td class="c">' . $mac . "</th>\n                     <td class=\"c\">" . $serial . '</th>';
@@ -366,7 +366,7 @@ class Online_AppAdmin
             {
                 echo '<td class="c">' . (($server_name == '' ? '<span class=\'label label-danger\'>' . $server_id . '</span>' : '<a href="?server_id=' . $server_id . '">' . $server_name . '</a>')) . '</th>';
             }
-            echo "\n\t\t\t\t\t\t<td class=\"c\"><a  href=\"?useragent=" . urlencode($user_agent) . ('" title="' . $user_agent . '">') . substr($user_agent, 0, 15) . ("</a></th>\n\t\t\t\t\t\t<td class=\"c\"><a href='https://www.ip2location.com/demo/" . $user_ip . '\' target=\'_blank\' title="' . $isp . '">' . $user_ip . "</a> </th>\n\t\t\t\t\t\t<td class=\"c\"><img src=\"") . admin_path . 'style/css/flags/blank.gif" class="flag flag-' . strtolower($geoip_country_code) . ("\" /></th>\n\t\t\t\t\t\t<td class=\"c\">" . $isp . "</th>\n\t\t\t\t\t\t<td class=\"c\">" . $container . '</th>');
+            echo "\n\t\t\t\t\t\t<td class=\"c\"><a  href=\"?useragent=" . urlencode($user_agent) . ('" title="' . $user_agent . '">') . substr($user_agent, 0, 15) . ("</a></th>\n\t\t\t\t\t\t<td class=\"c\"><span>" . htmlspecialchars($user_ip, ENT_QUOTES, 'UTF-8') . "</span> </th>\n\t\t\t\t\t\t<td class=\"c\"><img src=\"") . admin_path . 'style/css/flags/blank.gif" class="flag flag-' . strtolower($geoip_country_code) . ("\" /></th>\n\t\t\t\t\t\t<td class=\"c\">" . $isp . "</th>\n\t\t\t\t\t\t<td class=\"c\">" . $container . '</th>');
             echo '<td class="c">' . $ago . "</th>\n\t\t\t\t\t</tr>";
         }
         $order = str_replace(' ', ':', $order);
@@ -439,7 +439,7 @@ class Online_AppAdmin
             {
                 $ago = '-';
             }
-            echo "<tr>\n\t\t\t\t\t\t<td class=\"center\">" . $i . "</td>\n\t\t\t\t\t\t<td class=\"center\"><a class=\"AjaxModal\" href=\"" . $this->base . '/Online?user_name=' . $user_name . '">' . $user_name . "</a></td>\n\t\t\t\t\t\t<td class=\"c\">" . $stream_name . "</td>\n\t\t\t\t\t\t<td class=\"c\">" . $server_name . "</th>\n\t\t\t\t\t\t<td class=\"c\"><a title=\"" . $user_agent . '">' . substr($user_agent, 0, 15) . ("</a></th>\n\t\t\t\t\t\t<td class=\"c\"><a href='https://www.ip2location.com/demo/" . $user_ip . '\' target=\'_blank\' title="' . $isp . '">' . $user_ip . "</a> </th>\n\t\t\t\t\t\t<td class=\"c\">" . $isp . "</th>\n\t\t\t\t\t\t<td class=\"c\">" . $container . "</th>\n\t\t\t\t\t\t<td class=\"c\">" . $pid . "</th>\n\t\t\t\t\t\t<td class=\"c\">" . $date_start . "</th>\n\t\t\t\t\t\t<td class=\"c\">" . $ago . "</th>\n\t\t\t\t\t\t<td class=\"c\"><img src=\"") . admin_path . 'style/css/flags/blank.gif" class="flag flag-' . strtolower($geoip_country_code) . "\" /></th>\n\n\t\t\t\t\t</tr>";
+            echo "<tr>\n\t\t\t\t\t\t<td class=\"center\">" . $i . "</td>\n\t\t\t\t\t\t<td class=\"center\"><a class=\"AjaxModal\" href=\"" . $this->base . '/Online?user_name=' . $user_name . '">' . $user_name . "</a></td>\n\t\t\t\t\t\t<td class=\"c\">" . $stream_name . "</td>\n\t\t\t\t\t\t<td class=\"c\">" . $server_name . "</th>\n\t\t\t\t\t\t<td class=\"c\"><a title=\"" . $user_agent . '">' . substr($user_agent, 0, 15) . ("</a></th>\n\t\t\t\t\t\t<td class=\"c\"><span>" . htmlspecialchars($user_ip, ENT_QUOTES, 'UTF-8') . "</span> </th>\n\t\t\t\t\t\t<td class=\"c\">" . $isp . "</th>\n\t\t\t\t\t\t<td class=\"c\">" . $container . "</th>\n\t\t\t\t\t\t<td class=\"c\">" . $pid . "</th>\n\t\t\t\t\t\t<td class=\"c\">" . $date_start . "</th>\n\t\t\t\t\t\t<td class=\"c\">" . $ago . "</th>\n\t\t\t\t\t\t<td class=\"c\"><img src=\"") . admin_path . 'style/css/flags/blank.gif" class="flag flag-' . strtolower($geoip_country_code) . "\" /></th>\n\n\t\t\t\t\t</tr>";
         }
         echo '</table>';
         echo panel_close();
@@ -486,7 +486,7 @@ class Online_AppAdmin
             {
                 $admin = '-';
             }
-            echo "<tr>\n\t\t\t\t\t<td class=\"center\">" . $username . "</td>\n\t\t\t\t\t<td class=\"center\">" . $cnt . "</td>\n\t\t\t\t\t<td class='c'>" . $admin . "</td>\n\t\t\t\t\t<td class=\"c\">" . $stream_display_name . "</td>\n                     <td class=\"c\">" . $server_id . "</th>\n                     <td class=\"c\"><a title=\"" . $user_agent . '">' . substr($user_agent, 0, 15) . "</a></th>\n\t\t\t\t\t <td class=\"c\"><img src=\"" . admin_path . 'style/css/flags/blank.gif" class="flag flag-' . strtolower($geoip_country_code) . ("\" /></th>\n                     <td class=\"c\"><a href='https://www.ip-tracker.org/locator/ip-lookup.php?ip=" . $user_ip . '\' target=\'_blank\' title="' . $isp . '">' . $user_ip . "</a> </th>\n                     <td class=\"c\">" . $container . "</th>\n                     <td class=\"c\">" . $ago . "</th>\n\t\t </tr>");
+            echo "<tr>\n\t\t\t\t\t<td class=\"center\">" . $username . "</td>\n\t\t\t\t\t<td class=\"center\">" . $cnt . "</td>\n\t\t\t\t\t<td class='c'>" . $admin . "</td>\n\t\t\t\t\t<td class=\"c\">" . $stream_display_name . "</td>\n                     <td class=\"c\">" . $server_id . "</th>\n                     <td class=\"c\"><a title=\"" . $user_agent . '">' . substr($user_agent, 0, 15) . "</a></th>\n\t\t\t\t\t <td class=\"c\"><img src=\"" . admin_path . 'style/css/flags/blank.gif" class="flag flag-' . strtolower($geoip_country_code) . ("\" /></th>\n                     <td class=\"c\"><span>" . htmlspecialchars($user_ip, ENT_QUOTES, 'UTF-8') . "</span> </th>\n                     <td class=\"c\">" . $container . "</th>\n                     <td class=\"c\">" . $ago . "</th>\n\t\t </tr>");
         }
         echo '</table>';
         echo panel_close();

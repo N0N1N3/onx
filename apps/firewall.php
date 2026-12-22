@@ -107,8 +107,12 @@ class Firewall_AppAdmin
         {
             @extract($myrow);
             $i++;
+            $ip = $this->validateIpForShell($ip);
+            if ($ip === false) {
+                continue;
+            }
             $html .= ('iptables -A INPUT -s ' . $ip . ' -j DROP &&');
-            echo shell_exec('iptables -A INPUT -s ' . $ip . ' -j DROP') . ('<li>' . $ip . ' Blocked.');
+            echo shell_exec('iptables -A INPUT -s ' . escapeshellarg($ip) . ' -j DROP') . ('<li>' . $ip . ' Blocked.');
             $intro->db->query('update ' . PREFIX . ('_ips set type=2 where id=' . $id));
         }
         echo '<h1>All</h1> ' . $html;
@@ -190,7 +194,7 @@ class Firewall_AppAdmin
         {
             @extract($myrow);
             $i++;
-            echo "\n\t\t\t<tr class=\"" . row_parity_class($i) . ("\">\n\t\t\t\t<td class=\"center\">" . $i . "</td>\n\t\t\t\t<td class=\"center\"><a href='http://www.ip-tracker.org/locator/ip-lookup.php?ip=" . $ip . '\' target=\'_blank\'>' . $ip . "</a></td>\n\t\t\t\t<td class=\"center\">" . $hits . "</td>\n\t\t\t\t<td class=\"center\">" . $file . "</td>\n\t\t\t\t<td class=\"center\">" . $type . "</td>\n\t\t\t\t\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<a class=\"btn btn-danger btn-xs IpBlock\" id=\"" . $id . '" href="' . $this->base . '/Block?NH=1&id=' . $id . '&ip=' . $ip . "\" OnClick=\"return false;\" title='Block'>B</a>\n\t\t\t\t\t<a class=\"btn btn-info btn-xs IpFind\" id=\"" . $id . '" href="' . $this->base . '/Find?NH=1&id=' . $id . '&ip=' . $ip . "\" OnClick=\"return false;\" title='Find'>F</a>\n\t\t\t\t\t<a class=\"btn btn-success btn-xs UnBlock\" id=\"" . $id . '" href="' . $this->base . '/UnBlock?NH=1&id=' . $id . '&ip=' . $ip . "\" OnClick=\"return false;\" title='Unblock'>U</a>\n\t\t\t\t</td>\n\t\t\t\t<td id='ipResultBlock" . $id . "'></td>\n\t\t\t</tr>");
+            echo "\n\t\t\t<tr class=\"" . row_parity_class($i) . ("\">\n\t\t\t\t<td class=\"center\">" . $i . "</td>\n\t\t\t\t<td class=\"center\"><span>" . htmlspecialchars($ip, ENT_QUOTES, 'UTF-8') . "</span></td>\n\t\t\t\t<td class=\"center\">" . $hits . "</td>\n\t\t\t\t<td class=\"center\">" . $file . "</td>\n\t\t\t\t<td class=\"center\">" . $type . "</td>\n\t\t\t\t\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<a class=\"btn btn-danger btn-xs IpBlock\" id=\"" . $id . '" href="' . $this->base . '/Block?NH=1&id=' . $id . '&ip=' . $ip . "\" OnClick=\"return false;\" title='Block'>B</a>\n\t\t\t\t\t<a class=\"btn btn-info btn-xs IpFind\" id=\"" . $id . '" href="' . $this->base . '/Find?NH=1&id=' . $id . '&ip=' . $ip . "\" OnClick=\"return false;\" title='Find'>F</a>\n\t\t\t\t\t<a class=\"btn btn-success btn-xs UnBlock\" id=\"" . $id . '" href="' . $this->base . '/UnBlock?NH=1&id=' . $id . '&ip=' . $ip . "\" OnClick=\"return false;\" title='Unblock'>U</a>\n\t\t\t\t</td>\n\t\t\t\t<td id='ipResultBlock" . $id . "'></td>\n\t\t\t</tr>");
         }
         echo "</tbody>\n\t\t\t</table>";
         echo panel_close('<center>' . render_pagination($this->base . '/index?&order=' . $order, $totalrows, $rows_per_page, $page) . '</center>');

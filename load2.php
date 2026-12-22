@@ -2,6 +2,8 @@
 namespace 
 {
     error_reporting(1);
+    header('Referrer-Policy: no-referrer');
+    header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'");
     define('WP_CONTENT_DIR', '.');
     $conf_file = dirname(__FILE__) . '/includes/Config.php';
     if( !file_exists($conf_file) ) 
@@ -350,6 +352,28 @@ namespace
         }
         return $ar;
     }
+    // Only allow a panel API request to an exact host and port in Xtream.
+    function xtream_panel_info($scheme, $host, $port, $user, $password)
+    {
+        global $intro;
+        if (!in_array($scheme, ['http', 'https'], true) || !filter_var($port, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 65535]])) {
+            return '';
+        }
+        if (!filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) && !filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)) {
+            return '';
+        }
+        $servers = $intro->db->query('SELECT server_ip, domain_name, http_broadcast_port FROM streaming_servers');
+        while ($server = $intro->db->fetch_assoc($servers)) {
+            if ((int)$server['http_broadcast_port'] !== (int)$port || !in_array($host, [$server['server_ip'], $server['domain_name']], true)) {
+                continue;
+            }
+            $query = http_build_query(['username' => $user, 'password' => $password]);
+            $context = stream_context_create(['http' => ['timeout' => 2, 'follow_location' => 0, 'max_redirects' => 0]]);
+            return (string)@file_get_contents($scheme . '://' . $host . ':' . (int)$port . '/panel_api.php?' . $query, false, $context);
+        }
+        return '';
+    }
+
     function main_server_endpoint($return = '')
     {
         global $intro;
@@ -869,6 +893,10 @@ namespace
         $server_id = intval($vars['server_id']);
         $sql = $intro->db->query('SELECT server_ip,http_broadcast_port FROM `streaming_servers` WHERE id=' . $server_id . ';');
         $row = $intro->db->fetch_assoc($sql);
+        if (!$row || !filter_var($row['server_ip'], FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) ||
+            (int)$row['http_broadcast_port'] < 1 || (int)$row['http_broadcast_port'] > 65535) {
+            return 'err:invalid-xtream-server';
+        }
         $cmd = '';
         $cmd_data = [];
         $cmd_data['password'] = urlencode(read_panel_settings('live_streaming_pass'));
@@ -948,7 +976,12 @@ namespace
             $cmd_data['command'] = $command;
         }
         $main_url = main_server_endpoint('cmd');
-        $cmd_url = 'http://' . $row['server_ip'] . ':' . $row['http_broadcast_port'] . '/system_api.php';
+        if (!filter_var(parse_url($main_url, PHP_URL_HOST), FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)
+            || !parse_url($main_url, PHP_URL_PORT) || parse_url($main_url, PHP_URL_USER) !== null
+            || parse_url($main_url, PHP_URL_PATH) !== '/dir.php') {
+            return 'err:invalid-xtream-server';
+        }
+        $cmd_url = 'http://' . $row['server_ip'] . ':' . (int)$row['http_broadcast_port'] . '/system_api.php';
         $post_data = [
             'cmd_url' => base64_encode($cmd_url), 
             'cmd_data' => base64_encode(json_encode($cmd_data))
@@ -957,7 +990,9 @@ namespace
             'http' => [
                 'method' => 'POST', 
                 'header' => 'Content-type: application/x-www-form-urlencoded', 
-                'timeout' => 5, 
+                'timeout' => 5,
+                'follow_location' => 0,
+                'max_redirects' => 0,
                 'content' => http_build_query($post_data)
             ]
         ];
