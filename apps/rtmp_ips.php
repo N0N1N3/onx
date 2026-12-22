@@ -32,7 +32,7 @@ class Rtmp_ips_AppAdmin
         global $intro;
         global $sess_admin;
         echo policy($sess_admin['adminid'], $this->appname . '.php');
-        echo "<div class=\"app_nav\">\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-building\">RTMP IPs</icon></a> \n\t\t<a class=\"btn btn-") . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Form') . ('" href="' . $this->base . "/Form?t=add\"><icon class=\"icon-plus-squared\">Add RTMP IP</icon></a> \n\t\t\n\t\t</div>");
+        echo "<div class=\"app_nav\">\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-building\">RTMP IPs</icon></a> \n\t\t<a class=\"btn btn-") . action_button_class('Form') . ('" href="' . $this->base . "/Form?t=add\"><icon class=\"icon-plus-squared\">Add RTMP IP</icon></a> \n\t\t\n\t\t</div>");
     }
     public function index()
     {
@@ -49,7 +49,7 @@ class Rtmp_ips_AppAdmin
         $order = str_replace(':', ' ', $order);
         $result = $intro->db->query('SELECT * from rtmp_ips order by ' . $order);
         $totrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<h4 style=\'display:inline\'><i class="icon-globe"></i> RTMP IPs (' . $totrows . ') ' . $txt . '</h4>');
+        echo panel_open('<h4 style=\'display:inline\'><i class="icon-globe"></i> RTMP IPs (' . $totrows . ') ' . $txt . '</h4>');
         echo "\n\t\t<table class=\"table table-hover table-bordered\" id=\"table_codes\">\n        <thead>\n\t    <tr>\n\t\t\n\t\t\t<th>ID</th>\n\t\t\t<th> IP </th>\n\t\t\t<th> Notes </th>\n\t\t\t<th> Options </th>\n\t\t\t\n\t    </tr>\n\t\t</thead>\n\t\t\n\t\t<tbody>";
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
@@ -59,7 +59,7 @@ class Rtmp_ips_AppAdmin
             echo "\n\t\t\t<tr>\n\t\t\t\t<td class=\"center\">" . $id . "</td>\n\t\t\t\t<td class=\"center\">" . $ip . "</td>\n\t\t\t\t<td class=\"center\">" . $notes . "</td>\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<a class=\"btn btn-info\" href=\"" . $this->base . '/Form?t=edit&amp;id=' . $id . '" title="' . $intro->lang['edit'] . ("\"><i class=\"icon-edit\"></i></a>\n\t\t\t\t\t<a class=\"btn btn-danger p_del intro_ui_del\" href=\"" . $this->base . '/Del?id=' . $id . '" OnClick="return false;" title="') . $intro->lang['del'] . "\"><i class=\"icon-cancel-circled2\"></i></a>\n\t\t\t\t</td>\n\t\t\t</tr>";
         }
         echo "</tbody>\n\t\t\t</table>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function Form($t = '')
     {
@@ -97,9 +97,9 @@ class Rtmp_ips_AppAdmin
             $btn['img_icon'] = 'icon-plus-squared';
             $btn['action'] = 'doAdd';
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'info');
-        echo "\n\t\t" . _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911() . ("\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\n\t\t<table class=\"table table-bordered table-hover table-striped\">\n\t\t\n\t\t<tr>\n\t\t\t<td style='width:20%;'>IP  : </td>\n\t\t\t<td ><input type=text name='ip' value='" . $ip . "' class='form-control'></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td style='width:20%;'>Notes  : </td>\n\t\t\t<td ><textarea class='form-control' name='notes'>" . $notes . "</textarea></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td></td>\n\t\t\t<td>\n\t\t\t\t<input type=\"hidden\" name=\"app_name\"  value=\"" . $this->appname . "\">\n\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\n\t\t\t\t<input type=\"hidden\" name=\"id\"  value=\"" . $id . "\">\n\t\t\t\t<button type=\"submit\" name=\"app_action\" value=\"" . $btn['action'] . "\">\n\t\t\t\t\t<i class=\"" . $btn['img_icon'] . '"></i> ' . $btn['name'] . " \n\t\t\t\t</button>\n\t\t\t</td>\n\t\t</tr>\n\t\t</table>\n\t\n\t\t</form>");
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_open('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'info');
+        echo "\n\t\t" . take_flash_message() . ("\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\n\t\t<table class=\"table table-bordered table-hover table-striped\">\n\t\t\n\t\t<tr>\n\t\t\t<td style='width:20%;'>IP  : </td>\n\t\t\t<td ><input type=text name='ip' value='" . $ip . "' class='form-control'></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td style='width:20%;'>Notes  : </td>\n\t\t\t<td ><textarea class='form-control' name='notes'>" . $notes . "</textarea></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td></td>\n\t\t\t<td>\n\t\t\t\t<input type=\"hidden\" name=\"app_name\"  value=\"" . $this->appname . "\">\n\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\n\t\t\t\t<input type=\"hidden\" name=\"id\"  value=\"" . $id . "\">\n\t\t\t\t<button type=\"submit\" name=\"app_action\" value=\"" . $btn['action'] . "\">\n\t\t\t\t\t<i class=\"" . $btn['img_icon'] . '"></i> ' . $btn['name'] . " \n\t\t\t\t</button>\n\t\t\t</td>\n\t\t</tr>\n\t\t</table>\n\t\n\t\t</form>");
+        echo panel_close();
     }
     public function doAdd()
     {
@@ -111,7 +111,7 @@ class Rtmp_ips_AppAdmin
         if( $ip == '' ) 
         {
             $msg .= '<li>ip is required </li>';
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011($msg, 'danger');
+            set_flash_message($msg, 'danger');
             $this->Form('add');
             exit();
         }
@@ -138,7 +138,7 @@ class Rtmp_ips_AppAdmin
                 $msg .= '<li>ip is required </li>';
             }
             $t = 'edit';
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011($msg, 'danger');
+            set_flash_message($msg, 'danger');
             $this->Form('edit');
             exit();
         }

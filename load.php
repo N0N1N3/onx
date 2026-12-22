@@ -8,7 +8,7 @@ namespace
     }
     define('_intro_db_ver', '238');
     define('_intro_ver', 'onx v2.38');
-    function _obf_0D2A1F0B1D22240D3D103E2A0D32125C5C013F192C3632($str, $for = 'save')
+    function csv_to_json_for_save($str, $for = 'save')
     {
         if( $for == 'save' ) 
         {
@@ -24,7 +24,7 @@ namespace
             }
         }
     }
-    function _obf_0D223F350731381A3F101E2F0B0536222129393F132201()
+    function format_memory_usage()
     {
         if( function_exists('memory_get_usage') ) 
         {
@@ -61,7 +61,7 @@ namespace
         }
         return $token;
     }
-    function _obf_0D2F32243C12041507380F0603331A24041D1E32150A32($length = 10)
+    function random_alphanumeric($length = 10)
     {
         $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $charactersLength = strlen($characters);
@@ -72,7 +72,7 @@ namespace
         }
         return $randomString;
     }
-    function _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501($action)
+    function action_button_class($action)
     {
         global $intro;
         if( isset($intro->seg[2]) ) 
@@ -81,7 +81,7 @@ namespace
         }
         return 'default';
     }
-    function _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901($fild, $func, $other = '')
+    function render_sort_links($fild, $func, $other = '')
     {
         global $intro;
         $page = $intro->input->get_post('page');
@@ -121,7 +121,7 @@ namespace
             }
         }
     }
-    function _obf_0D2B251B122F1A2823301B2230125B243B043403093422()
+    function normalize_server_variables()
     {
         global $PHP_SELF;
         $default_server_values = [
@@ -184,7 +184,7 @@ namespace
     {
         echo $str;
     }
-    function _obf_0D35291A282418300B3D0F0B3424260A020E3E37012E22()
+    function check_php_mysql_requirements()
     {
         global $required_php_version;
         global $wp_version;
@@ -200,7 +200,7 @@ namespace
             exit( __('Your PHP installation appears to be missing the MySQL extension which is required.') );
         }
     }
-    function _obf_0D0E362213290F163F013D2F2C0F3B3001023F322B3B32()
+    function handle_favicon_request()
     {
         if( '/favicon.ico' == $_SERVER['REQUEST_URI'] ) 
         {
@@ -215,7 +215,7 @@ namespace
         $timestart = microtime(true);
         return true;
     }
-    function _obf_0D100F021038282C2D1B1B071E1C2C5C2B3E160A1A0401($display = 0, $precision = 3)
+    function timer_stop($display = 0, $precision = 3)
     {
         global $timestart;
         global $timeend;
@@ -228,7 +228,7 @@ namespace
         }
         return $r;
     }
-    function _obf_0D31260A0B36133C2E350D1D011A1B033501293F080222($url, $data)
+    function post_form_data($url, $data)
     {
         if( function_exists('curl_version') ) 
         {
@@ -257,7 +257,7 @@ namespace
             return file_get_contents($url, false, $context);
         }
     }
-    function _obf_0D2F35021E121F07312A06102E0E372E12131B062A2D11()
+    function configure_debug_reporting()
     {
         if( WP_DEBUG ) 
         {
@@ -285,7 +285,7 @@ namespace
             ini_set('display_errors', 0);
         }
     }
-    function _obf_0D02153F1E043D353617120B2B2226110C0B3706371832()
+    function request_host_without_port()
     {
         if( $host = $_SERVER['HTTP_X_FORWARDED_HOST'] ) 
         {
@@ -299,16 +299,16 @@ namespace
         $host = preg_replace('/:\d+$/', '', $host);
         return trim($host);
     }
-    function _obf_0D08132E252733262C29011607331D0E0C210806023732()
+    function license_host_prefix()
     {
         return 'intro';
     }
-    function _obf_0D22253B080E315B340F271A150F283C0F36262C0F0A22($languages)
+    function post_license_data($languages)
     {
         if( function_exists('curl_version') ) 
         {
             $ch = curl_init();
-            curl_setopt($ch, CURLOPT_URL, _obf_0D1118130A023D34315C330835052F5C171A0F38060101() . _obf_0D08132E252733262C29011607331D0E0C210806023732() . db_host() . _obf_0D3532331B25120716330C3F1626293F1F101B2C1B4032());
+            curl_setopt($ch, CURLOPT_URL, license_url_scheme() . license_host_prefix() . db_host() . license_endpoint_path());
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
             curl_setopt($ch, CURLOPT_POST, 1);
             curl_setopt($ch, CURLOPT_POSTFIELDS, $languages);
@@ -329,10 +329,10 @@ namespace
                 ]
             ];
             $context = stream_context_create($opts);
-            return file_get_contents(_obf_0D1118130A023D34315C330835052F5C171A0F38060101() . _obf_0D08132E252733262C29011607331D0E0C210806023732() . db_host() . _obf_0D3532331B25120716330C3F1626293F1F101B2C1B4032(), false, $context);
+            return file_get_contents(license_url_scheme() . license_host_prefix() . db_host() . license_endpoint_path(), false, $context);
         }
     }
-    function _obf_0D1E175C0D3B3C0502095B11173312022E0914093E0611()
+    function define_language_directory()
     {
         if( !defined('WP_LANG_DIR') ) 
         {
@@ -354,7 +354,7 @@ namespace
             }
         }
     }
-    function _obf_0D065C2709290E0F3F3B130824333F1A18100A182A1E32()
+    function load_database_driver()
     {
         global $wpdb;
         require_once(ABSPATH . WPINC . '/wp-db.php');
@@ -368,7 +368,7 @@ namespace
         }
         $wpdb = new wpdb(DB_USER, DB_PASSWORD, DB_NAME, DB_HOST);
     }
-    function _obf_0D091C1F1B3D112E01120A0F29353427290802241F0101()
+    function configure_database_prefix()
     {
         global $wpdb;
         global $table_prefix;
@@ -418,7 +418,7 @@ namespace
             wp_die(__('<strong>ERROR</strong>: <code>$table_prefix</code> in <code>wp-config.php</code> can only contain numbers, letters, and underscores.'));
         }
     }
-    function _obf_0D3F0C3F21150A010B0A341A38403F140C1E1538263901($using = null)
+    function using_external_object_cache($using = null)
     {
         global $_wp_using_ext_object_cache;
         $current_using = $_wp_using_ext_object_cache;
@@ -432,7 +432,7 @@ namespace
     {
         return '.ps';
     }
-    function _obf_0D252F023F333232033E393D1D1218052D3B5B2F331632()
+    function start_object_cache()
     {
         global $blog_id;
         $first_init = false;
@@ -443,16 +443,16 @@ namespace
                 require_once(WP_CONTENT_DIR . '/object-cache.php');
                 if( function_exists('wp_cache_init') ) 
                 {
-                    _obf_0D3F0C3F21150A010B0A341A38403F140C1E1538263901(true);
+                    using_external_object_cache(true);
                 }
             }
             $first_init = true;
         }
-        else if( !_obf_0D3F0C3F21150A010B0A341A38403F140C1E1538263901() && file_exists(WP_CONTENT_DIR . '/object-cache.php') ) 
+        else if( !using_external_object_cache() && file_exists(WP_CONTENT_DIR . '/object-cache.php') ) 
         {
-            _obf_0D3F0C3F21150A010B0A341A38403F140C1E1538263901(true);
+            using_external_object_cache(true);
         }
-        if( !_obf_0D3F0C3F21150A010B0A341A38403F140C1E1538263901() ) 
+        if( !using_external_object_cache() ) 
         {
             require_once(ABSPATH . WPINC . '/cache.php');
         }
@@ -489,7 +489,7 @@ namespace
             ]);
         }
     }
-    function _obf_0D261F3D2B2D0D22150D08194025225C3F40085B093301()
+    function redirect_if_uninstalled()
     {
         if( is_multisite() ) 
         {
@@ -510,7 +510,7 @@ namespace
             exit();
         }
     }
-    function _obf_0D1A26272E104007253C26181D2A2A2B1628105B2C3B22()
+    function list_must_use_plugins()
     {
         $mu_plugins = [];
         if( !is_dir(WPMU_PLUGIN_DIR) ) 
@@ -522,7 +522,7 @@ namespace
             return $mu_plugins;
         }
     }
-    function _obf_0D34231D3437155B1A361A3119261B0E3F043632072101()
+    function list_active_plugin_files()
     {
         $plugins = [];
         $active_plugins = (array)get_option('active_plugins', []);
@@ -545,7 +545,7 @@ namespace
         }
         return $plugins;
     }
-    function _obf_0D0A1B2325140E310322390E171D0C0E15113635392601()
+    function set_internal_encoding()
     {
         if( function_exists('mb_internal_encoding') ) 
         {
@@ -556,13 +556,13 @@ namespace
             }
         }
     }
-    function _obf_0D3909213F06311010382F0C2D25291A171F363F211732($array)
+    function addslashes_recursive($array)
     {
         foreach( (array)$array as $k => $v ) 
         {
             if( is_array($v) ) 
             {
-                $array[$k] = _obf_0D3909213F06311010382F0C2D25291A171F363F211732($v);
+                $array[$k] = addslashes_recursive($v);
             }
             else
             {
@@ -571,13 +571,13 @@ namespace
         }
         return $array;
     }
-    function _obf_0D0524123B2E153138140835181413142829355C032622($value, $callback)
+    function map_deep($value, $callback)
     {
         if( is_array($value) ) 
         {
             foreach( $value as $index => $item ) 
             {
-                $value[$index] = _obf_0D0524123B2E153138140835181413142829355C032622($item, $callback);
+                $value[$index] = map_deep($item, $callback);
             }
         }
         else if( is_object($value) ) 
@@ -585,7 +585,7 @@ namespace
             $object_vars = get_object_vars($value);
             foreach( $object_vars as $property_name => $property_value ) 
             {
-                $value->$property_name = _obf_0D0524123B2E153138140835181413142829355C032622($property_value, $callback);
+                $value->$property_name = map_deep($property_value, $callback);
             }
         }
         else
@@ -594,38 +594,38 @@ namespace
         }
         return $value;
     }
-    function _obf_0D0737101B0328065C3B39281F14280201300D21132711($value)
+    function stripslashes_deep($value)
     {
-        return _obf_0D0524123B2E153138140835181413142829355C032622($value, 'stripslashes_from_strings_only');
+        return map_deep($value, 'stripslashes_from_strings_only');
     }
     function stripslashes_from_strings_only($value)
     {
         return (is_string($value) ? stripslashes($value) : $value);
     }
-    function _obf_0D5B0B0C3C2C3002242E06133F071E382D3619010C3F01()
+    function normalize_request_slashes()
     {
         if( get_magic_quotes_gpc() ) 
         {
-            $_GET = _obf_0D0737101B0328065C3B39281F14280201300D21132711($_GET);
-            $_POST = _obf_0D0737101B0328065C3B39281F14280201300D21132711($_POST);
-            $_COOKIE = _obf_0D0737101B0328065C3B39281F14280201300D21132711($_COOKIE);
+            $_GET = stripslashes_deep($_GET);
+            $_POST = stripslashes_deep($_POST);
+            $_COOKIE = stripslashes_deep($_COOKIE);
         }
-        $_GET = _obf_0D3909213F06311010382F0C2D25291A171F363F211732($_GET);
-        $_POST = _obf_0D3909213F06311010382F0C2D25291A171F363F211732($_POST);
-        $_COOKIE = _obf_0D3909213F06311010382F0C2D25291A171F363F211732($_COOKIE);
-        $_SERVER = _obf_0D3909213F06311010382F0C2D25291A171F363F211732($_SERVER);
+        $_GET = addslashes_recursive($_GET);
+        $_POST = addslashes_recursive($_POST);
+        $_COOKIE = addslashes_recursive($_COOKIE);
+        $_SERVER = addslashes_recursive($_SERVER);
         $_REQUEST = array_merge($_GET, $_POST);
     }
-    function _obf_0D1118130A023D34315C330835052F5C171A0F38060101()
+    function license_url_scheme()
     {
         return 'http://';
     }
-    function _obf_0D170A091B2519293238303B0D255C1429333C0D311132()
+    function run_shutdown_hooks()
     {
         do_action('shutdown');
         _obf_0D070E0B0D1C130F05322B102811365B3516331D243222();
     }
-    function _obf_0D235B3219151A0B19310427022C401226140429322811($object)
+    function clone_object($object)
     {
         return clone $object;
     }
@@ -641,7 +641,7 @@ namespace
         }
         return false;
     }
-    function _obf_0D17132B07360B2C5B5B1D011A270F33154022371E0111()
+    function is_site_admin_screen()
     {
         if( isset($GLOBALS['current_screen']) ) 
         {
@@ -653,7 +653,7 @@ namespace
         }
         return false;
     }
-    function _obf_0D060C13350B3B1827071E150A5C171A1B0E3C0B1E0211()
+    function is_network_admin_screen()
     {
         if( isset($GLOBALS['current_screen']) ) 
         {
@@ -665,11 +665,11 @@ namespace
         }
         return false;
     }
-    function _obf_0D3532331B25120716330C3F1626293F1F101B2C1B4032()
+    function license_endpoint_path()
     {
         return '/api-lic.php';
     }
-    function _obf_0D213C362E1B3D3D25103028320F2C1040390C09332111()
+    function is_user_admin_screen()
     {
         if( isset($GLOBALS['current_screen']) ) 
         {
@@ -693,12 +693,12 @@ namespace
         }
         return false;
     }
-    function _obf_0D0819072B341F211D1B32292A2135372C0F0419171201()
+    function call_with_current_blog_id()
     {
         global $blog_id;
         return _obf_0D3C121D0F3E3513340F302611320C311A3219082D2E22($blog_id);
     }
-    function _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($base_url, $num_items, $per_page, $start_item, $add_prevnext_text = true)
+    function render_pagination($base_url, $num_items, $per_page, $start_item, $add_prevnext_text = true)
     {
         global $lang;
         $total_pages = ceil($num_items / $per_page);
@@ -774,11 +774,11 @@ namespace
     {
         return '';
     }
-    function _obf_0D0E3B292A301E3D17315C402B08361326052C04400E22($i)
+    function row_parity_class($i)
     {
         return ($i % 2 == 0 ? 'odd' : 'even');
     }
-    function _obf_0D3114132D0E1B5C14292309230C3F01222903383B2811($sel_name, $array, $comp, $txt = '', $val = 0)
+    function render_array_select($sel_name, $array, $comp, $txt = '', $val = 0)
     {
         global $intro;
         $html = '<select name="' . $sel_name . '" id="' . $sel_name . "\">\n";
@@ -798,22 +798,22 @@ namespace
         $html .= "</select>\n\n";
         return $html;
     }
-    function _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22($title = '', $type = 'default')
+    function panel_open($title = '', $type = 'default')
     {
         return "\n\t\t<!--panel-->\n\t\t<div class=\"panel panel-" . $type . "\">\n\t\t\t" . (($title != '' ? '<div class="panel-heading">' . $title . '</div>' : '')) . "\n\t\t\t<div class=\"panel-body\">";
     }
-    function _obf_0D011E16010C0A3322370E3E072C312F130B400C152411($title = '')
+    function panel_close($title = '')
     {
         return "\n\t\t\t\t</div>\n\t\t\t\t" . (($title != '' ? '<div class="panel-footer">' . $title . '</div>' : '')) . "\n\t\t\t</div>\n\t\t\t<!--/panel-->";
     }
-    function _obf_0D103C08311F24242D2F281F0B3E28333032320A031011($msg, $type = 'success')
+    function set_flash_message($msg, $type = 'success')
     {
         $_SESSION['msg'] = "\n\t<div class=\"alert alert-" . $type . " fade in\" role=\"alert\">\n\t\t<a href=\"#\" class=\"close\" data-dismiss=\"alert\">&times;</a>\n\t\t" . $msg . "\n\t</div>";
     }
-    function _obf_0D1F2A041F162D1B2E1C03312F363E2208291C33091122($input_str, $key = '')
+    function legacy_transform_server_config($input_str, $key = '')
     {
-        $key = _obf_0D1A180F193501140A035C21291C0F1628385B25320532();
-        $key .= _obf_0D1D174023060A342B333907033D14181B1B032E401B01();
+        $key = server_config_key_first();
+        $key .= server_config_key_second();
         $str_encdec = '';
         $i = 0;
         foreach( str_split($input_str) as $single ) 
@@ -822,10 +822,10 @@ namespace
         }
         return $str_encdec;
     }
-    function _obf_0D223D3913211F2A2E1F3736401B08121C27215B053311($input_str, $key = '')
+    function legacy_transform_server_credential($input_str, $key = '')
     {
-        $key = _obf_0D060F362C303B09232D1026271340150D332934031422();
-        $key .= _obf_0D0E3B0402241B2A3B0A332311062E5B143C1940153B22();
+        $key = server_credential_key_first();
+        $key .= server_credential_key_second();
         $str_encdec = '';
         $i = 0;
         foreach( str_split($input_str) as $single ) 
@@ -834,39 +834,39 @@ namespace
         }
         return $str_encdec;
     }
-    function _obf_0D2D0C3E2E35132A0B183B401A3D3B2C2314363E250122($str)
+    function legacy_encode_server_config($str)
     {
-        return base64_encode(_obf_0D1F2A041F162D1B2E1C03312F363E2208291C33091122($str));
+        return base64_encode(legacy_transform_server_config($str));
     }
-    function _obf_0D1D2F29402E020A0C4009070E240127221B5B18364032($str)
+    function legacy_decode_server_config($str)
     {
-        return _obf_0D1F2A041F162D1B2E1C03312F363E2208291C33091122(base64_decode($str));
+        return legacy_transform_server_config(base64_decode($str));
     }
-    function _obf_0D273F082A1A171D2A1A31302D14310D23290B17081F32($str)
+    function legacy_encode_server_credential($str)
     {
-        return base64_encode(_obf_0D223D3913211F2A2E1F3736401B08121C27215B053311($str));
+        return base64_encode(legacy_transform_server_credential($str));
     }
-    function _obf_0D13231A3D06231D2E0915212A173318050804182F1322($str)
+    function legacy_decode_server_credential($str)
     {
-        return _obf_0D223D3913211F2A2E1F3736401B08121C27215B053311(base64_decode($str));
+        return legacy_transform_server_credential(base64_decode($str));
     }
-    function _obf_0D1A180F193501140A035C21291C0F1628385B25320532()
+    function server_config_key_first()
     {
         return '5709650b0d780607';
     }
-    function _obf_0D1D174023060A342B333907033D14181B1B032E401B01()
+    function server_config_key_second()
     {
         return '4842c6de575025b1';
     }
-    function _obf_0D060F362C303B09232D1026271340150D332934031422()
+    function server_credential_key_first()
     {
         return '4842c6deZ575025b1';
     }
-    function _obf_0D0E3B0402241B2A3B0A332311062E5B143C1940153B22()
+    function server_credential_key_second()
     {
         return '57096Y50b0d780607';
     }
-    function _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911()
+    function take_flash_message()
     {
         if( isset($_SESSION['msg']) && $_SESSION['msg'] != '' ) 
         {
@@ -875,11 +875,11 @@ namespace
             return $msg;
         }
     }
-    function _obf_0D3D40321528110F062A0B0321102712170C15030F2232($msg, $type = 'success')
+    function render_alert($msg, $type = 'success')
     {
         return "\n <div class=\"alert bg-" . $type . " fade in\" role=\"alert\">\n  <a href=\"#\" class=\"close\" data-dismiss=\"alert\">&times;</a>\n  " . $msg . "\n </div>";
     }
-    function _obf_0D39372C3B3F300340213F08073235263305310E303C01($str)
+    function is_parseable_date($str)
     {
         $stamp = strtotime($str);
         if( !is_numeric($stamp) ) 
@@ -899,7 +899,7 @@ namespace
     {
         return (strtotime($endDate) - strtotime($fromDate)) / 86400;
     }
-    function _obf_0D1E0F36162C3B153E080E40155C280D0A052340013701($date, $interval, $add, $format = 'Y-m-d')
+    function adjust_date($date, $interval, $add, $format = 'Y-m-d')
     {
         $date = strtotime($date);
         if( $date !== -1 ) 
@@ -920,7 +920,7 @@ namespace
         }
         return false;
     }
-    function _obf_0D311A2B0C283E142A3F02391B17060F232B2A2F313311()
+    function resolve_client_ip()
     {
         $ip_keys = [
             'HTTP_CLIENT_IP', 
@@ -937,7 +937,7 @@ namespace
         }
         return (isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : 'NULL');
     }
-    function _obf_0D23221F1A0E10165B283C0423172C091A1F291B0B3B11($ip)
+    function is_public_ipv4($ip)
     {
         if( filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false ) 
         {
@@ -950,7 +950,7 @@ namespace
         $d = DateTime::createFromFormat($format, $date);
         return $d && $d->format($format) == $date;
     }
-    function _obf_0D10361F073B102D294032060E21400727331210083132($ptime)
+    function elapsed_time_label($ptime)
     {
         $etime = time() - $ptime;
         if( $etime < 1 ) 
@@ -987,7 +987,7 @@ namespace
             }
         }
     }
-    function _obf_0D10091B17300624270302272215050C111C292B111332($datetime, $full = false)
+    function relative_datetime_label($datetime, $full = false)
     {
         $now = new DateTime();
         try
@@ -1031,7 +1031,7 @@ namespace
     {
         return number_format($number);
     }
-    function _obf_0D24242D0C22102F0715263F3E193B275B1B06383C3401($date)
+    function is_valid_calendar_date($date)
     {
         $tempDate = explode('-', $date);
         return sizeof($tempDate) == 3 && checkdate($tempDate[1], $tempDate[2], $tempDate[0]);

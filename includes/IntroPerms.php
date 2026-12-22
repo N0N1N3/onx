@@ -27,7 +27,7 @@ class IntroPerms
         $this->period = $period;
         $this->package = $package;
         $this->adminid = intval($this->admin['adminid']);
-        $this->balance = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($this->adminid);
+        $this->balance = calculate_admin_balance($this->adminid);
         if( $this->admin['member_group_id'] > 0 && $this->package > 0 ) 
         {
             $pkg = _obf_0D0E122A21280A14271F3B1D1727291E290A0A2A092E11($this->package, '', 0, $this->admin['packages']);
@@ -78,18 +78,18 @@ class IntroPerms
         }
         if( $level == 7 ) 
         {
-            $balanceF = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($father);
+            $balanceF = calculate_admin_balance($father);
             $fatherRow = $intro->auth->admin_data($father);
             if( $balanceF <= 0 && intval($fatherRow['postpaid']) == 0 && $intro->option['CreditSystem'] != 'restrict' ) 
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error 610: You can\'t add now. Please contact your Admin.', 'danger');
+                echo render_alert('Error 610: You can\'t add now. Please contact your Admin.', 'danger');
                 exit();
             }
         }
-        $balance = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($this->admin['adminid']);
+        $balance = calculate_admin_balance($this->admin['adminid']);
         if( $balance <= 0 && intval($this->admin['postpaid']) == 0 ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Insufficient balance! for Reseller (' . $this->admin['admin_name'] . '). Please add credit.', 'danger');
+            echo render_alert('Insufficient balance! for Reseller (' . $this->admin['admin_name'] . '). Please add credit.', 'danger');
             exit();
         }
     }
@@ -129,7 +129,7 @@ class IntroPerms
         $this->ResellerCost = floatval($this->admin['cost_' . $period]);
         if( $level == 7 ) 
         {
-            $balanceF = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($father);
+            $balanceF = calculate_admin_balance($father);
             $fatherRow = $intro->auth->admin_data($father);
             if( $balanceF <= 0 && intval($fatherRow['postpaid']) == 0 && $intro->option['CreditSystem'] != 'restrict' ) 
             {
@@ -154,7 +154,7 @@ class IntroPerms
                 $this->error = 'Error 610: You can\'t add now. Please contact your Admin.';
             }
         }
-        $balance = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($adminid);
+        $balance = calculate_admin_balance($adminid);
         if( $balance <= 0 && intval($this->admin['postpaid']) == 0 ) 
         {
             $this->error = 'Insufficient balance! for Reseller (' . $this->admin['admin_name'] . '). Please add credit.';

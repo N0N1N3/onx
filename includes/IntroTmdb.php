@@ -6,7 +6,7 @@ class IntroTmdb
     public $json = [];
     public function __construct($tmdb_id, $tmdb_lang = '', $_SER = 0)
     {
-        $_SET = _obf_0D16342C3B25040E30351911133C313C1B1D23050B1B11();
+        $_SET = read_panel_settings();
         $cnf = [];
         $cnf['apikey'] = $_SET['tmdb_api_key'];
         $cnf['lang'] = $_SET['tmdb_default'];

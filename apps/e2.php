@@ -62,7 +62,7 @@ class E2_AppAdmin
     {
         global $intro;
         global $sess_admin;
-        echo "\r\n\t\t<div class=\"app_nav\">\r\n\t\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-user\"></icon> E2 Devices</a>  \r\n\t\t\t<a class=\"btn btn-") . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Form') . (' p_add" href="' . $this->base . "/Form?t=add\"><icon class=\"icon-plus-squared\"></icon> Add New E2 Box</a>\r\n\t\t</div>");
+        echo "\r\n\t\t<div class=\"app_nav\">\r\n\t\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-user\"></icon> E2 Devices</a>  \r\n\t\t\t<a class=\"btn btn-") . action_button_class('Form') . (' p_add" href="' . $this->base . "/Form?t=add\"><icon class=\"icon-plus-squared\"></icon> Add New E2 Box</a>\r\n\t\t</div>");
     }
     public function index()
     {
@@ -73,16 +73,16 @@ class E2_AppAdmin
         $view = trim($intro->input->get_post('view'));
         $page = intval($intro->input->get_post('page'));
         $order = trim($intro->input->get_post('order'));
-        $mac = strtoupper(trim(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('mac'), ':')));
+        $mac = strtoupper(trim(filter_alphanumeric($intro->input->get_post('mac'), ':')));
         $period = intval($intro->input->get_post('period'));
         $is_restreamer = intval($intro->input->get_post('is_restreamer'));
         $is_trial = intval($intro->input->get_post('is_trial'));
         $member_id = intval($intro->input->get_post('resid'));
         $adminid = intval($intro->input->get_post('adminid'));
-        $admin_notes = trim(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('admin_notes'), ' {ar}' . $this->user_pattern));
-        $reseller_notes = trim(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('reseller_notes'), ' {ar}' . $this->user_pattern));
-        $mobile = trim(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('mobile'), '\+\-\*'));
-        $username = trim(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('username'), $this->user_pattern));
+        $admin_notes = trim(filter_alphanumeric($intro->input->get_post('admin_notes'), ' {ar}' . $this->user_pattern));
+        $reseller_notes = trim(filter_alphanumeric($intro->input->get_post('reseller_notes'), ' {ar}' . $this->user_pattern));
+        $mobile = trim(filter_alphanumeric($intro->input->get_post('mobile'), '\+\-\*'));
+        $username = trim(filter_alphanumeric($intro->input->get_post('username'), $this->user_pattern));
         $this->nav();
         if( $is_trial == 1 ) 
         {
@@ -163,8 +163,8 @@ class E2_AppAdmin
         $totrows = $intro->db->returned_rows;
         $sql_all_rows = $intro->db->query('SELECT device_id from enigma2_devices where true /*' . $this->qry_admin . ' ' . $qry . '*/ ');
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Found users (' . money($totalrows) . ')', 'primary');
-        echo "\r\n\t\t<form action=\"\" method=\"GET\">\r\n\t\t\t<table class=\"table table-bordered table-condensed\">\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>E2 MAC:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"mac\" value=\"" . $mac . "\" size=\"20\" placeholder='E2 Device MAC Address' autofocus></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t</tr>\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Period: </td>\r\n\t\t\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period', _obf_0D322A5B141A102E2824032B03230A35140306272F2F11(), $period, 'All') . "</td>\r\n\t\t\t\t\t<td>Rseller:</td>";
+        echo panel_open('Found users (' . money($totalrows) . ')', 'primary');
+        echo "\r\n\t\t<form action=\"\" method=\"GET\">\r\n\t\t\t<table class=\"table table-bordered table-condensed\">\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>E2 MAC:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"mac\" value=\"" . $mac . "\" size=\"20\" placeholder='E2 Device MAC Address' autofocus></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t</tr>\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Period: </td>\r\n\t\t\t\t\t<td>" . render_empty_default_select('period', available_periods(), $period, 'All') . "</td>\r\n\t\t\t\t\t<td>Rseller:</td>";
         if( $this->admin['level'] == 1 ) 
         {
             echo "\r\n\t\t\t\t\t<td>" . form_resellers('resid', $member_id, 'All Resellers') . '</td>';
@@ -183,7 +183,7 @@ class E2_AppAdmin
             echo "<td>Notes:</td>\r\n\t\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"reseller_notes\" value=\"" . $reseller_notes . '" size="20" placeholder=Notes></td>';
         }
         echo "<td><input type=\"submit\" class=\"btn btn-success\" value=\" Search! \" class='btn btn-default'></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t</tr>\r\n\t\t\t</table>\r\n\t\t\t<input type=\"hidden\" name=\"status\" value=\"" . $status . "\">\r\n\t\t</form>";
-        echo "\r\n\t\t<table class=\"DataTable table-striped table-bordered table-condensed\" id=\"table_codes\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>ID " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('device_id', 'index') . " </th>\r\n\t\t\t<th></th>\r\n\t\t\t<th>Reseller</th>\r\n\t\t\t<th>Userid " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('user_id', 'index') . "</th>\r\n\t\t\t<th>Device MAC " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('mac', 'index') . " </th>\r\n\t\t\t<th>Original MAC</th>\r\n\t\t\t<th>Image Ver.</th>\r\n\t\t\t<th>Plugin Ver.</th>\r\n\t\t\t<th>Device CPU</th>\r\n\t\t\t<th>Expire " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('exp_date', 'index') . "</th>\r\n\t\t\t<th>" . (($this->admin['level'] == 1 ? 'Admin ' : '')) . "Notes</th>\r\n\t\t\t<th>Options</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
+        echo "\r\n\t\t<table class=\"DataTable table-striped table-bordered table-condensed\" id=\"table_codes\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>ID " . render_sort_links('device_id', 'index') . " </th>\r\n\t\t\t<th></th>\r\n\t\t\t<th>Reseller</th>\r\n\t\t\t<th>Userid " . render_sort_links('user_id', 'index') . "</th>\r\n\t\t\t<th>Device MAC " . render_sort_links('mac', 'index') . " </th>\r\n\t\t\t<th>Original MAC</th>\r\n\t\t\t<th>Image Ver.</th>\r\n\t\t\t<th>Plugin Ver.</th>\r\n\t\t\t<th>Device CPU</th>\r\n\t\t\t<th>Expire " . render_sort_links('exp_date', 'index') . "</th>\r\n\t\t\t<th>" . (($this->admin['level'] == 1 ? 'Admin ' : '')) . "Notes</th>\r\n\t\t\t<th>Options</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
         $i = 0;
         $free_days = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
@@ -255,7 +255,7 @@ class E2_AppAdmin
         }
         echo "</tbody>\r\n\t\t\t</table>";
         $order = str_replace(' ', ':', $order);
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411('<div class=\'text-center\'>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?' . $params, $totalrows, $rows_per_page, $page) . '</div>');
+        echo panel_close('<div class=\'text-center\'>' . render_pagination($this->base . '/index?' . $params, $totalrows, $rows_per_page, $page) . '</div>');
         echo "\t\t<script>\r\n\t\t\$(document).ready(function() {\r\n\r\n\t\t\t";
         if( $this->admin['level'] == 1 || $this->admin['level'] == 9 ) 
         {
@@ -299,7 +299,7 @@ class E2_AppAdmin
         @extract($row);
         if( $username == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("Error: you cannot change this username:\r\n\t\t\t\t<li>The username may not found or is deleted.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this username.", 'danger');
+            echo render_alert("Error: you cannot change this username:\r\n\t\t\t\t<li>The username may not found or is deleted.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this username.", 'danger');
             exit();
         }
         $user = $username;
@@ -339,15 +339,15 @@ class E2_AppAdmin
         @extract($row);
         if( $username == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("Error: you cannot change this code:\r\n\t\t\t\t<li>The code may not found or is deleted.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this code.", 'danger');
+            echo render_alert("Error: you cannot change this code:\r\n\t\t\t\t<li>The code may not found or is deleted.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this code.", 'danger');
             exit();
         }
         $exp_date = ($exp_date != '' ? date('Y-m-d', $exp_date) : '-');
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Send OSD Message to username: ' . $username, 'success');
+        echo panel_open('Send OSD Message to username: ' . $username, 'success');
         echo "<table class=\"table table-striped table-bordered\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td class='info'>username:</td>\r\n\t\t\t\t<td>" . $username . "</td>\r\n\t\t\t\t<td class='info'>Adminid:</td>\r\n\t\t\t\t<td>" . $array['admins'][$member_id] . ("</td>\r\n\t\t\t\t\r\n\t\t\t</tr>\r\n\t\t\t<tr>\t\t\r\n\t\t\t\t<td class='info'>Days:</td>\r\n\t\t\t\t<td> </td>\r\n\t\t\t\t<td class='info'>Date Expire</td>\r\n\t\t\t\t<td>" . $exp_date . "</td>\t\r\n\t\t\t\t\r\n\t\t\t</tr>\r\n\t\t</table>");
         echo "\r\n\t\t<form name=\"frmSendOSD\"  id=\"frmSendOSD\" method=\"post\" action=\"" . $this->base . "/doSendOSD\">\r\n\t\t<div id='result'></div>\r\n\t\t<table class=\"table table-striped table-bordered\">\r\n\t\t<tr>\r\n\t\t\t<td>Mesaage: </td>\r\n\t\t\t<td><textarea name=\"OSD_message\" style=\"width:99%;height:150px\">  </textarea></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Status:</td>\r\n\t\t\t<td>  </td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td> </td>\r\n\t\t\t<td> <input type=\"submit\" id=\"OsdSubmit\" value=\" Send \" class=\"btn btn-success\" OnClick=\"return confirm('Are you sure?')\" /> </td>\r\n\t\t</tr>\r\n\t\t\r\n\t\t</table>\r\n\r\n\t\t<input type=\"hidden\" name=\"userid\" value=\"" . $id . "\" />\r\n\t\t\r\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\r\n\t\t\$(document).ready(function(){\r\n\t\t\t\$(\"#frmSendOSD\").submit(function(event){\r\n\t\t\t\tevent.preventDefault();\r\n\r\n\t\t\t\t\$.ajax({\r\n\t\t\t\t\turl:'" . $this->base . "/doSendOSD?NH=1',\r\n\t\t\t\t\ttype:'POST',\r\n\t\t\t\t\tdata:\$(this).serialize(),\r\n\t\t\t\t\tsuccess:function(result){\r\n\t\t\t\t\t\t\$('#result').html(result);\r\n\t\t\t\t\t}\r\n\r\n\t\t\t\t});\r\n\t\t\t});\r\n\t\t});\r\n\t\t</script>";
     }
     public function doSendOSD()
@@ -358,7 +358,7 @@ class E2_AppAdmin
         $OSD_message = trim($intro->input->get_post('OSD_message'));
         $OSD_message = strip_tags($OSD_message);
         $OSD_message = preg_replace('/[^a-zA-Z0-9-أ-ي. ]/ui', '', $OSD_message);
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Success:  Message Sent. ', 'success');
+        echo render_alert('Success:  Message Sent. ', 'success');
     }
     public function Suspend()
     {
@@ -445,13 +445,13 @@ class E2_AppAdmin
         $row = $intro->db->fetch_assoc($sql);
         if( !is_array($row) ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('E2 Device MAC is not found or deleted. OR you are not authorized to delete this E2 Device.', 'danger');
+            echo render_alert('E2 Device MAC is not found or deleted. OR you are not authorized to delete this E2 Device.', 'danger');
             exit();
         }
         @extract($row);
         $exp_date = ($exp_date != '' ? date('Y-m-d H:s', $exp_date) : 'Unlimited');
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Delete E2 Device MAC: ' . $mac, 'danger');
+        echo panel_open('Delete E2 Device MAC: ' . $mac, 'danger');
         echo "<table class=\"table table-striped table-bordered\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td class='info'>MAC:</td>\r\n\t\t\t\t<td>" . $mac . "</td>\r\n\t\t\t\t<td class='info'>Reseller:</td>\r\n\t\t\t\t<td>" . ((isset($array['admins'][$member_id]) ? $array['admins'][$member_id] : 'not set')) . ("</td>\r\n\t\t\t\t<td class='info'>Expire:</td>\r\n\t\t\t\t<td>" . $exp_date . "</td>\r\n\t\t\t</tr>");
         $sql = $intro->db->query('SELECT * from ' . PREFIX . ('_trans where type=1 AND userid=' . $id));
         $r = $intro->db->fetch_assoc($sql);
@@ -462,7 +462,7 @@ class E2_AppAdmin
         echo "\r\n\t\t</table>";
         echo "<div class=\"btn-group\" role=\"group\" aria-label=\"Delete\">\r\n\t\t\t\t  \r\n\t\t\t\t  <a class=\"btn btn-danger p_del\" id=\"delete\" href=\"" . $this->base . '/Del?e2=' . $e2 . "&NH=1&db=1\">\r\n\t\t\t\t\t<i class=\"icon-cancel-circled2\"></i> Delete E2 Device MAC From database\r\n\t\t\t\t  </a>\r\n\t\t\t\t  \r\n\t\t\t</div>\r\n\t\t\t\t\r\n\t\t\t\t<span id=\"spin\" class='icon-spin5'></span>";
         echo '<div id=\'result\'>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\r\n\t\t\$('documnet').ready(function(){\r\n\t\t\t\$('#delete').click(function(e){\r\n\t\t\t\te.preventDefaults;\r\n\t\t\t\t\r\n\t\t\t\tif(!confirm('Are you sure?')) return false;\r\n\t\t\t\t\r\n\t\t\t\t\$('#spin').addClass('animate-spin');\r\n\t\t\t\t\$.get( \$(this).attr('href'), function( data ) {\r\n\t\t\t\t\t\$( \"#result\" ).html( data );\r\n\t\t\t\t\t\$('#spin').removeClass('animate-spin');\r\n\t\t\t\t});\r\n\t\t\t\treturn false;\r\n\t\t\t});\r\n\t\t\t\r\n\t\t});\r\n\t\t</script>";
     }
     public function Form($t = '')
@@ -570,10 +570,10 @@ class E2_AppAdmin
                 $member_id = intval($intro->input->post('adminid'));
             }
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ') . "\r\n\t\t" . _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911() . (" \r\n\t\t<form method=\"POST\" name=\"form_add\" id='frmUsers' action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\r\n\t\t<table class=\"table table-bordered\">\r\n\t\t<tr>\r\n\t\t\t<td style='width:30%'>") . $intro->lang['codes_fullname'] . (" :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td>\r\n\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"fullname\" value=\"" . $fullname . "\" class=\"form-control\" style='min-width:70%'>\r\n\t\t\t\t\t" . $this->error('fullname') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Mobile : </td>\r\n\t\t\t<td>\r\n\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"mobile\" value=\"" . $mobile . "\" class=\"form-control\"  style='min-width:70%'> \r\n\t\t\t\t\t" . $this->error('mobile') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Device MAC Address : <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td><div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"mac\" value=\"" . $mac . "\" class=\"form-control\" style=\"min-width:300px;text-transform:uppercase\"> \r\n\t\t\t\t\t" . $this->error('mac') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>");
+        echo panel_open('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ') . "\r\n\t\t" . take_flash_message() . (" \r\n\t\t<form method=\"POST\" name=\"form_add\" id='frmUsers' action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\r\n\t\t<table class=\"table table-bordered\">\r\n\t\t<tr>\r\n\t\t\t<td style='width:30%'>") . $intro->lang['codes_fullname'] . (" :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td>\r\n\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"fullname\" value=\"" . $fullname . "\" class=\"form-control\" style='min-width:70%'>\r\n\t\t\t\t\t" . $this->error('fullname') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Mobile : </td>\r\n\t\t\t<td>\r\n\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"mobile\" value=\"" . $mobile . "\" class=\"form-control\"  style='min-width:70%'> \r\n\t\t\t\t\t" . $this->error('mobile') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Device MAC Address : <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td><div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"mac\" value=\"" . $mac . "\" class=\"form-control\" style=\"min-width:300px;text-transform:uppercase\"> \r\n\t\t\t\t\t" . $this->error('mac') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>");
         if( $this->admin['level'] == 1 || $t == 'add' ) 
         {
-            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Period (days) :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td><div class=\"form-inline\">\r\n\t\t\t\t\t\t" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period', _obf_0D322A5B141A102E2824032B03230A35140306272F2F11(), $period) . (' ' . $this->error('period'));
+            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Period (days) :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td><div class=\"form-inline\">\r\n\t\t\t\t\t\t" . render_empty_default_select('period', available_periods(), $period) . (' ' . $this->error('period'));
             if( $this->admin['level'] == 1 ) 
             {
                 echo '<span id="span_free_days" style="display:none">Free Extra Days: <input  type="number" name="free_days" value="' . $free_days . '" ' . (($t == 'add' ? 'min="1"' : '')) . ' class="form-control" size="10"></span>';
@@ -591,7 +591,7 @@ class E2_AppAdmin
         if( $this->admin['level'] == 1 && $t == 'edit' ) 
         {
             $exp_date = date('Y-m-d H:i:s', $exp_date);
-            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>End Date : </td>\r\n\t\t\t\t<td><input type=\"text\" name=\"exp_date\" value=\"" . $exp_date . "\" size=\"25\"></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Is Trial  : </td>\r\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('is_trial', $is_trial, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>";
+            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>End Date : </td>\r\n\t\t\t\t<td><input type=\"text\" name=\"exp_date\" value=\"" . $exp_date . "\" size=\"25\"></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Is Trial  : </td>\r\n\t\t\t\t<td>" . render_checkbox('is_trial', $is_trial, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>";
         }
         echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Bouquets:  <span style='color:#ff0000'>*</span>\r\n\t\t\t\t\t<div style=\"float:right;\">\r\n\t\t\t\t\t\t   <input type=\"checkbox\" id=\"checkAll\"/> <b>Check All</b>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t</td>\r\n\t\t\t\t<td> " . $this->error('bouquets') . ' ' . bouquets($bouquet) . "</td>\r\n\t\t\t</tr>";
         if( $this->admin['level'] == 1 || $this->adminRow['can_set_country'] == 1 ) 
@@ -600,7 +600,7 @@ class E2_AppAdmin
         }
         if( $this->admin['level'] == 1 ) 
         {
-            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Lock STB Device on Hardware :</td>\r\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('lock_device', $lock_device, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Lock user to his ISP :</td>\r\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('is_isplock', $is_isplock, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>";
+            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Lock STB Device on Hardware :</td>\r\n\t\t\t\t<td>" . render_checkbox('lock_device', $lock_device, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Lock user to his ISP :</td>\r\n\t\t\t\t<td>" . render_checkbox('is_isplock', $is_isplock, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>";
             echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Allowed IPs :</td>\r\n\t\t\t\t<td>\r\n\t\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t\t<input class=\"form-control\" data-role=\"tagsinput\" type=\"text\" name=\"allowed_ips\" value=\"" . $allowed_ips . '" size="30"> ' . $this->error('allowed_ips') . " \r\n\t\t\t\t\t</div>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>";
         }
         if( in_array($this->admin['level'], [
@@ -618,14 +618,14 @@ class E2_AppAdmin
                     $adminid = $fath;
                 }
             }
-            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>" . $intro->lang['codes_adminid'] . " :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td>" . _obf_0D312C22263726180408322D1B0C363E320C351C1B0B32($adminid, $qry_father) . (' ' . $this->error('adminid') . "</td>\r\n\t\t\t</tr>");
+            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>" . $intro->lang['codes_adminid'] . " :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td>" . render_admin_select($adminid, $qry_father) . (' ' . $this->error('adminid') . "</td>\r\n\t\t\t</tr>");
         }
         if( $this->admin['level'] == 1 ) 
         {
             echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Admin Notes :</td>\r\n\t\t\t\t<td><textarea name=\"admin_notes\" class=\"form-control\" style='width:100%;height:70px;'>" . $admin_notes . '</textarea> ' . $this->error('admin_notes') . "</td>\r\n\t\t\t</tr>";
         }
         echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Reseller Notes :</td>\r\n\t\t\t\t<td><textarea name=\"reseller_notes\" class=\"form-control\" style='width:100%;height:70px;'>" . $reseller_notes . '</textarea> ' . $this->error('reseller_notes') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td class=\"center\" colspan=\"2\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"app_name\"  value=\"" . $this->appname . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"user_id\"  value=\"" . $user_id . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"device_id\"  value=\"" . $device_id . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"IF\"  value=\"" . $IF . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"page\"  value=\"" . $page . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"db_mac\"  value=\"" . $db_mac . "\">\r\n\t\t\t\t\t<button type=\"submit\" class=\"btn btn-success\" value=\"" . $btn['action'] . '"><i class="' . $btn['img_icon'] . '"> ' . $btn['name'] . " </i></button>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>\r\n\t\t</table>\r\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\r\n\t\tfunction isValidMac(mystring){\r\n\t\t\tvar regex = /^([0-9A-F]{2}[:-]){5}([0-9A-F]{2})\$/;\r\n\t\t\treturn regex.test(mystring);\r\n\t\t}\r\n\t\t\$(document).ready(function(){\r\n\r\n\t\t\t\$(\"#checkAll\").change(function () {\r\n\t\t\t\t\$(this).closest('tr').find(':checkbox').prop('checked', \$(this).prop(\"checked\"));\r\n\t\t\t});\r\n\t\t\t\r\n\t\t\t\$(\"select[name=period]\").change(function () {\r\n\t\t\t\t\r\n\t\t\t\tvar groupName = \$(this).val();\r\n\t\t\t\t\r\n\t\t\t\tif(groupName < 100 && groupName >= 1){\r\n\t\t\t\t\t\$('#span_free_days').show();\r\n\t\t\t\t\t\r\n\t\t\t\t}else{\r\n\t\t\t\t\t\$('#span_free_days').hide();\r\n\t\t\t\t}\r\n\t\t\t});\r\n\t\t\t\r\n\t\t\t\$.validator.addMethod(\"macVldt\", function(value) {\r\n\t\t\t\treturn isValidMac(value.toUpperCase());\r\n\t\t\t}, 'Please enter valid MAC Address!');\r\n\t\t\t\r\n\t\t\t\$(\"#frmUsers\").validate({\r\n\t\t\t\tignore: [],\r\n\t\t\t\trules: {\r\n\t\t\t\t\tfullname: \"required\",\r\n\t\t\t\t\tperiod: \"required\",\r\n\t\t\t\t\tadminid: \"required\",\r\n\t\t\t\t\tusername: {\r\n\t\t\t\t\t\trequired: true,\r\n\t\t\t\t\t\tminlength: 5\r\n\t\t\t\t\t},\r\n\t\t\t\t\tmac: 'macVldt',\r\n\t\t\t\t\t'bouquets[]': {\r\n\t\t\t\t\t\trequired: true,\r\n\t\t\t\t\t\tminlength: 1\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\tmessages: {\r\n\t\t\t\t\tfullname: \"Required!\",\r\n\t\t\t\t\tperiod: \"Choose Period!\",\r\n\t\t\t\t\tusername: \"Required!\",\r\n\t\t\t\t\t\r\n\t\t\t\t\t'bouquets[]': \"Choose Bouquets.\"\r\n\t\t\t\t}\r\n\t\t\t});\r\n\t\t\t\r\n\t\t});";
         if( $period >= 1 && $period < 100 ) 
         {
@@ -667,9 +667,9 @@ class E2_AppAdmin
         global $intro;
         global $error;
         global $array;
-        $fullname = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('fullname'), ' {ar}');
-        $mobile = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('mobile'), '+-');
-        $mac = strtoupper(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('mac'), ':'));
+        $fullname = filter_alphanumeric($intro->input->post('fullname'), ' {ar}');
+        $mobile = filter_alphanumeric($intro->input->post('mobile'), '+-');
+        $mac = strtoupper(filter_alphanumeric($intro->input->post('mac'), ':'));
         $period = intval($intro->input->post('period'));
         $adminid = intval($intro->input->post('adminid'));
         $bypass_ua = intval($intro->input->post('bypass_ua'));
@@ -711,7 +711,7 @@ class E2_AppAdmin
         $intro->db->query_fast('SELECT device_id FROM `enigma2_devices`  where mac LIKE \'' . $mac . '\';');
         if( $intro->db->returned_rows > 0 ) 
         {
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Error: adding E2.', 'danger');
+            set_flash_message('Error: adding E2.', 'danger');
             $error['mac'] = '<span class=\'error\'>E2 MAC ' . $mac . ' Already used. Please input new one.</span>';
             $this->Form('add');
             exit();
@@ -724,8 +724,8 @@ class E2_AppAdmin
         $p = new IntroPerms('CheckCost', $adm, 1, $period);
         if( $p->error != '' ) 
         {
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011($p->error, 'danger');
-            $error['cost_err'] = _obf_0D3D40321528110F062A0B0321102712170C15030F2232($p->error, 'danger');
+            set_flash_message($p->error, 'danger');
+            $error['cost_err'] = render_alert($p->error, 'danger');
             $this->Form('add');
             exit();
         }
@@ -733,18 +733,18 @@ class E2_AppAdmin
         $time = time();
         $dataUser = [
             'is_e2' => 1, 
-            'exp_date' => _obf_0D1E12391F102F2E2A3E23330537315C320C3910402322($period, $free_days), 
+            'exp_date' => calculate_period_expiry($period, $free_days), 
             'member_id' => $adminid, 
             'created_by' => $adminid, 
             'username' => $username, 
-            'password' => _obf_0D2F32243C12041507380F0603331A24041D1E32150A32(), 
+            'password' => random_alphanumeric(), 
             'is_isplock' => $is_isplock, 
             'admin_notes' => $admin_notes, 
             'allowed_ua' => json_encode([]), 
             'created_at' => $time, 
             'reseller_notes' => $reseller_notes, 
             'forced_country' => $forced_country, 
-            'allowed_ips' => _obf_0D2A1F0B1D22240D3D103E2A0D32125C5C013F192C3632($allowed_ips, 'save'), 
+            'allowed_ips' => csv_to_json_for_save($allowed_ips, 'save'), 
             'bouquet' => json_encode($bouquets)
         ];
         $dataUser['is_trial'] = (in_array($period, $array['free']) && $period != -1 ? 1 : 0);
@@ -763,7 +763,7 @@ class E2_AppAdmin
         $device_id = intval($magRow['device_id']);
         if( $device_id == 0 ) 
         {
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Error: adding E2.', 'danger');
+            set_flash_message('Error: adding E2.', 'danger');
             $error['mac'] = '<span class=\'error\'>Error: something wrong with adding E2 MAC. can\'t know id.</span>';
             $this->Form('add');
             exit();
@@ -812,11 +812,11 @@ class E2_AppAdmin
         exit( '<h1>Soon' );
         $userid = intval($intro->input->get_post('user_id'));
         $device_id = intval($intro->input->get_post('device_id'));
-        $fullname = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('fullname'), ' {ar}');
-        $mobile = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('mobile'), '\+');
-        $mac = strtoupper(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('mac'), ':'));
-        $username = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('username'));
-        $password = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('password'));
+        $fullname = filter_alphanumeric($intro->input->post('fullname'), ' {ar}');
+        $mobile = filter_alphanumeric($intro->input->post('mobile'), '\+');
+        $mac = strtoupper(filter_alphanumeric($intro->input->post('mac'), ':'));
+        $username = filter_alphanumeric($intro->input->post('username'));
+        $password = filter_alphanumeric($intro->input->post('password'));
         $period = intval($intro->input->post('period'));
         $adminid = intval($intro->input->post('adminid'));
         $bypass_ua = intval($intro->input->post('bypass_ua'));
@@ -839,7 +839,7 @@ class E2_AppAdmin
             $row_check = $intro->db->fetch_assoc($sql);
             if( intval($row_check['device_id']) > 0 ) 
             {
-                _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Error: the MAC ' . $mac . ' is already exists.', 'danger');
+                set_flash_message('Error: the MAC ' . $mac . ' is already exists.', 'danger');
                 $error['mac'] = '<span class=\'error\'>your new MAC (' . $mac . ') already used.</span>';
                 $this->Form('edit');
                 exit();
@@ -861,7 +861,7 @@ class E2_AppAdmin
         }
         $data['bouquet'] = '[' . implode(',', $bouquets) . ']';
         $data['forced_country'] = $forced_country;
-        $data['allowed_ips'] = _obf_0D2A1F0B1D22240D3D103E2A0D32125C5C013F192C3632($allowed_ips, 'save');
+        $data['allowed_ips'] = csv_to_json_for_save($allowed_ips, 'save');
         $data['is_isplock'] = $is_isplock;
         $data['reseller_notes'] = $reseller_notes;
         $qry = '';
@@ -897,7 +897,7 @@ class E2_AppAdmin
             $intro->db->query('delete FROM `user_output` where user_id=' . $id . ';');
             $intro->db->query('delete FROM `users` WHERE id=' . $id . ';');
             $intro->db->query('delete FROM `enigma2_devices` WHERE device_id=' . $e2 . ' ' . $this->qry_admin);
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('E2 deleted form database forever!', 'success');
+            echo render_alert('E2 deleted form database forever!', 'success');
             echo "<script>\r\n\t\t\t\$(function () {\r\n\t\t\t   setTimeout(function()\r\n\t\t\t   {\r\n\t\t\t\t\t\$('#m3u-modal').modal('hide');\r\n\t\t\t\t\t\$('#tr_" . $id . "').fadeOut();\r\n\t\t\t   }, 1000);\r\n\t\t\t   \r\n\t\t\t});</script>";
             exit();
         }

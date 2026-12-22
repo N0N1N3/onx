@@ -30,7 +30,7 @@ class Trans_AppAdmin
         global $intro;
         global $sess_admin;
         echo policy($sess_admin['adminid'], $this->appname . '.php');
-        echo "<div class=\"app_nav\">\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-list\">Code Trans Records</icon></a> \n\t\t\n\t\t</div>");
+        echo "<div class=\"app_nav\">\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-list\">Code Trans Records</icon></a> \n\t\t\n\t\t</div>");
         if( $this->admin['level'] == 1 ) 
         {
             echo "\n\t\t<div class=center>\n\t\t\t<span class=\"btn btn-danger\">Danger! Danger! Danger!\n\t\t\t<br/>\n\t\t\tWarning: if you delete any record from here, all related codes will be deleted.\n\t\t\t</span>\n\t\t</div><br/>";
@@ -48,9 +48,9 @@ class Trans_AppAdmin
         $date1 = trim($intro->input->get_post('date1'));
         $date2 = trim($intro->input->get_post('date2'));
         $admin = intval($intro->input->get_post('admin'));
-        $trans_name = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($trans_name, ' ');
-        $date1 = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($date1, '-');
-        $date2 = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($date2, '-');
+        $trans_name = filter_alphanumeric($trans_name, ' ');
+        $date1 = filter_alphanumeric($date1, '-');
+        $date2 = filter_alphanumeric($date2, '-');
         $this->nav();
         $rows_per_page = 50;
         if( $trans_name != '' ) 
@@ -91,18 +91,18 @@ class Trans_AppAdmin
         $totrows = $intro->db->returned_rows;
         $sql_all_rows = $intro->db->query('SELECT trans_id from ' . PREFIX . ('_codes_trans where true ' . $this->qry_admin . ' ' . $qry . ' '));
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<h4 style=\'display:inline\'><i class="icon-list"></i> Code Trans (' . $totalrows . ') ' . $txt . '</h4>');
+        echo panel_open('<h4 style=\'display:inline\'><i class="icon-list"></i> Code Trans (' . $totalrows . ') ' . $txt . '</h4>');
         if( $this->admin['level'] == 1 ) 
         {
             echo "<form action=\"\" method=\"GET\" class=\"form-inline\">\n\t\t\t<table class='table' style='max-width:700px;'>\n\t\t\t<tr>\n\t\t\t\t<td>Reseller:</td>\n\t\t\t\t<td>" . form_resellers('admin', $admin, 'All Resellers') . ("</td>\n\t\t\t\t<td>Date:</td>\n\t\t\t\t<td>\n\t\t\t\t\t<input type=\"text\" name=\"date1\" value=\"" . $date1 . "\" placeholder='From yyyy-mm-dd' class='form-control form-inline' style='width:150px;'>\n\t\t\t\t\t<input type=\"text\" name=\"date2\" value=\"" . $date2 . "\" placeholder='To yyyy-mm-dd' class='form-control form-inline' style='width:150px;'>\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Trans Name:</td>\n\t\t\t\t<td><input type=\"text\" name=\"name\" value=\"" . $trans_name . "\" placeholder='Trans Name' class='form-control'></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td><input type=\"submit\" value=\" Search! \" class='btn btn-default'></td>\n\t\t\t</tr>\n\t\t\t</table>\n\t\t\t</form>");
         }
-        echo "\n\t\t<table class=\"table table-hover table-bordered\" id=\"table_codes\">\n        <thead>\n\t    <tr>\n\t\t\t<th> </th>\n\t\t\t<th>ID " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('id', 'index') . "</th>\n\t\t\t<th> Reseller </th>\n\t\t\t<th> Name </th>\n\t\t\t<th> Date </th>\n\t\t\t<th> Period </th>\n\t\t\t<th> +Free Days </th>\n\t\t\t<th>Codes</th>\n\t\t\t<th> Length </th>\n\t\t\t<th>" . $intro->lang['options'] . "</th>\n\t    </tr>\n\t\t</thead>\n\t\t\n\t\t<tbody>";
+        echo "\n\t\t<table class=\"table table-hover table-bordered\" id=\"table_codes\">\n        <thead>\n\t    <tr>\n\t\t\t<th> </th>\n\t\t\t<th>ID " . render_sort_links('id', 'index') . "</th>\n\t\t\t<th> Reseller </th>\n\t\t\t<th> Name </th>\n\t\t\t<th> Date </th>\n\t\t\t<th> Period </th>\n\t\t\t<th> +Free Days </th>\n\t\t\t<th>Codes</th>\n\t\t\t<th> Length </th>\n\t\t\t<th>" . $intro->lang['options'] . "</th>\n\t    </tr>\n\t\t</thead>\n\t\t\n\t\t<tbody>";
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
         {
             @extract($myrow);
             $i++;
-            echo "\n\t\t\t<tr class=\"" . _obf_0D0E3B292A301E3D17315C402B08361326052C04400E22($i) . ("\">\n\t\t\t\t<td class=\"center\"><input type=\"checkbox\" value=\"" . $trans_id . "\" name=\"selected_fld[]\"></td>\n\t\t\t\t<td class=\"center\">" . $trans_id . "</td>\n\t\t\t\t<td>") . $array['admins'][$adminid] . ("</td>\n\t\t\t\t<td><span class=\"editable\" data-type=\"text\" data-pk=\"" . $trans_id . '" data-name="trans_name">' . $trans_name . "</span></td>\n\t\t\t\t<td class=\"center\">") . date('Y-m-d H:i:s', $trans_date) . "</td>\n\t\t\t\t<td class=\"center\">" . period($trans_period, $trans_free_days) . ("</td>\n\t\t\t\t<td class=\"center\">" . $trans_free_days . "</td>\n\t\t\t\t<td class=\"center\">") . number_format($totCodes) . ' ' . (($totCodes == 0 ? '<span class="label label-danger">Empty: you can delete it.</span>' : '')) . ("</td>\n\t\t\t\t<td class=\"center\">" . $trans_codes_length . "</td>\n\t\t\t\t\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<a class=\"btn btn-success\" href=\"" . $this->base . '/DownloadTXT?tid=' . $trans_id . "\">TXT</a>\n \t\t\t\t\t<a class=\"btn btn-success\" href=\"" . $this->base . '/Download?NH=1&amp;tid=' . $trans_id . '">XLS</a> ');
+            echo "\n\t\t\t<tr class=\"" . row_parity_class($i) . ("\">\n\t\t\t\t<td class=\"center\"><input type=\"checkbox\" value=\"" . $trans_id . "\" name=\"selected_fld[]\"></td>\n\t\t\t\t<td class=\"center\">" . $trans_id . "</td>\n\t\t\t\t<td>") . $array['admins'][$adminid] . ("</td>\n\t\t\t\t<td><span class=\"editable\" data-type=\"text\" data-pk=\"" . $trans_id . '" data-name="trans_name">' . $trans_name . "</span></td>\n\t\t\t\t<td class=\"center\">") . date('Y-m-d H:i:s', $trans_date) . "</td>\n\t\t\t\t<td class=\"center\">" . period($trans_period, $trans_free_days) . ("</td>\n\t\t\t\t<td class=\"center\">" . $trans_free_days . "</td>\n\t\t\t\t<td class=\"center\">") . number_format($totCodes) . ' ' . (($totCodes == 0 ? '<span class="label label-danger">Empty: you can delete it.</span>' : '')) . ("</td>\n\t\t\t\t<td class=\"center\">" . $trans_codes_length . "</td>\n\t\t\t\t\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<a class=\"btn btn-success\" href=\"" . $this->base . '/DownloadTXT?tid=' . $trans_id . "\">TXT</a>\n \t\t\t\t\t<a class=\"btn btn-success\" href=\"" . $this->base . '/Download?NH=1&amp;tid=' . $trans_id . '">XLS</a> ');
             if( $this->admin['level'] == 1 ) 
             {
                 echo '<a class="btn btn-danger p_del intro_ui_del" href="' . $this->base . '/Del?id=' . $trans_id . '" OnClick="return false;" title="' . $intro->lang['del'] . '">Delete All Codes</a>';
@@ -111,8 +111,8 @@ class Trans_AppAdmin
         }
         echo "</tbody>\n\t\t\t</table>";
         $order = str_replace(' ', ':', $order);
-        echo '<center>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?order=' . $order . $params, $totalrows, $rows_per_page, $page) . '</center>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo '<center>' . render_pagination($this->base . '/index?order=' . $order . $params, $totalrows, $rows_per_page, $page) . '</center>';
+        echo panel_close();
         echo "\t\t<script>\n\t\t\$('documnet').ready(function(){\n\t\t\n\t\t\t\$.fn.editable.defaults.mode = 'pop';\n\t\t\t\$('.editable').editable({\n\t\t\t\turl: '";
         echo $this->base;
         echo "/EditInPlace?NH=1',\n\t\t\t\tsuccess: function(response) {\n\t\t\t\t}\n\t\t\t});\n\t\t\t\n\t\t});\n\t\t</script>\n\t\t";

@@ -47,7 +47,7 @@ class Home_AppAdmin
         global $config;
         $item_no = $intro->input->get_post('item_no');
         $jsjs = '';
-        echo _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911();
+        echo take_flash_message();
         $intro->db->halt_on_errors = false;
         if( $this->admin['level'] == 1 ) 
         {
@@ -67,7 +67,7 @@ class Home_AppAdmin
         }
         $this->adminRow = $intro->auth->admin_data(intval($this->admin['adminid']));
         $hide = false;
-        if( isset($intro->option['global_msg_expiry']) && _obf_0D24242D0C22102F0715263F3E193B275B1B06383C3401($intro->option['global_msg_expiry']) && $intro->option['global_msg_expiry'] < date('Y-m-d') ) 
+        if( isset($intro->option['global_msg_expiry']) && is_valid_calendar_date($intro->option['global_msg_expiry']) && $intro->option['global_msg_expiry'] < date('Y-m-d') ) 
         {
             $hide = true;
         }
@@ -111,7 +111,7 @@ class Home_AppAdmin
                 if( $table == 'user_activity_now' && intval($row['AUTO_INCREMENT']) >= 2000000000 ) 
                 {
                     $intro->db->query_fast('TRUNCATE user_activity_now;');
-                    echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h2>Online Users has been auto fixed successfully.</h2>');
+                    echo render_alert('<h2>Online Users has been auto fixed successfully.</h2>');
                 }
                 $panel1 .= ("\t\n\t\t\t\t\t <tr>\n\t\t\t\t\t\t<td>" . $table_name . "</td>\n\t\t\t\t\t\t<td id=\"numResult" . $i . '"><!--<span class=\'icon-spin5 animate-spin\'></span>-->' . $num . "</td>\n\t\t\t\t\t\t<td>" . (($table != 'user_activity_now' ? '<a href="' . $this->base . '/Truncate?table=' . $table . '">Truncate</a>' : '-')) . "</td>\n\t\t\t\t\t  </tr>");
             }
@@ -144,20 +144,20 @@ class Home_AppAdmin
         }
         else
         {
-            echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22();
+            echo panel_open();
             echo "<div class=\"row\">\n\t\t\t<div class=\"col-md-6\">\n\t\t\t\n\t\t\t\t<!-- Welcome to onx IPTV Panel with Active Code. Please choose your needs form top menu.--->\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t<br/>\n\t\t\t\t<table class=\"table table-striped\">\n\t\t\t\t<thead>\n\t\t\t\t  <tr>\n\t\t\t\t\t<th>Name</th>\n\t\t\t\t\t<th>Count</th>\n\t\t\t\t\t<th></th>\n\t\t\t\t  </tr>\n\t\t\t\t</thead>\n\t\t\t\t<tbody>\n\t\t\t\n\t\t\t\t  <tr>\n\t\t\t\t\t<td>Expired Codes</td>\n\t\t\t\t\t<td><a class='btn btn-info' href=\"" . $intro->app_url('codes', 'index') . '?view=expired">' . $code_expired . "</a></td>\n\t\t\t\t\t<td><!--<a href=\"" . $this->base . "/Delete?mode=del_expired_codes\" OnClick=\"return confirm('Are you sure?');\">Move to Delete</a>--></td>\n\t\t\t\t  </tr>\n\t\t\t\t  <tr>\n\t\t\t\t\t<td>Users Expiring in 7 days</td>\n\t\t\t\t\t<td><a class='btn btn-warning' href=\"" . $intro->app_url('users', 'index') . '?view=soon_to_expire">' . $user_soon_to_expire . "</a></td>\n\t\t\t\t\t<td><!--<a class='intro_ui_del' href=\"" . $this->base . "/Delete?mode=del_user_expired\" OnClick=\"return false\">Delete</a>--></td>\n\t\t\t\t  </tr>\n\t\t\t\t  <tr>\n\t\t\t\t\t<td>Expired Users</td>\n\t\t\t\t\t<td><a class='btn btn-info' href=\"" . $intro->app_url('users', 'index') . '?view=expired">' . $user_expired . "</a></td>\n\t\t\t\t\t<td><!--<a class='intro_ui_del' href=\"" . $this->base . "/Delete?mode=del_user_expired\" OnClick=\"return false\">Delete</a>--></td>\n\t\t\t\t  </tr>\n\t\t\t\t  </tbody>\n\t\t\t\t  </table>\n\t\t\t\t\n\t\t\t\t<br/>\n\t\t\t\t<br/>\n\t\t\t\t<br/>\n\t\t\t\t<br/>\n\t\t\t\n\t\t\t</div>\n\t\t\t<div class=\"col-md-6\"> </div>\n\t\t</div>";
-            echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+            echo panel_close();
             if( isset($intro->option['global_msg']) && strlen($intro->option['global_msg']) > 20 && !$hide ) 
             {
-                echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Global Message', 'danger');
+                echo panel_open('Global Message', 'danger');
                 echo $intro->option['global_msg'];
-                echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+                echo panel_close();
             }
             if( strlen($this->adminRow['msg_welcome']) > 20 ) 
             {
-                echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Message to: ' . $this->admin['admin_name'], 'warning');
+                echo panel_open('Message to: ' . $this->admin['admin_name'], 'warning');
                 echo $this->adminRow['msg_welcome'];
-                echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+                echo panel_close();
             }
         }
         echo '<script src="' . admin_path . 'style/js/ajaxq.js"></script>';
@@ -348,11 +348,11 @@ class Home_AppAdmin
         if( $up_count > 0 ) 
         {
             $intro->db->query('UPDATE `solus_options` set val=\'' . _intro_db_ver . '\' WHERE name=\'db_ver\';');
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Update success!', 'success');
+            set_flash_message('Update success!', 'success');
         }
         else
         {
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Update Failed! <a class="btn btn-success" href="' . $this->base . '/Update?force=237"> Click to force Update!</a>', 'danger');
+            set_flash_message('Update Failed! <a class="btn btn-success" href="' . $this->base . '/Update?force=237"> Click to force Update!</a>', 'danger');
         }
         if( intval($intro->input->get('force')) == 0 ) 
         {

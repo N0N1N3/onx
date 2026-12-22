@@ -43,7 +43,7 @@ class Firewall_AppAdmin
         global $intro;
         global $sess_admin;
         echo policy($sess_admin['adminid'], $this->appname . '.php');
-        echo "\n\t\t<div class=\"app_nav\">\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . "/index\">\n\t\t\t<icon class=\"icon-list\">Firewall IPs</icon>\n\t\t</a>\n\t\t<a class=\"btn btn-danger\" href=\"" . $this->base . "/Block_by_iptables\" OnClick=\"return confirm('This will block bad IPs using iptables firewall.');\">Block in iptables</a>\n\t\t<a class=\"btn btn-info\" href=\"" . $this->base . "/Export?maa=all\">Export All</a>\n\t\t<a class=\"btn btn-success\" href=\"" . $this->base . "/resetHits\" OnClick=\"return confirm('This will make Hits = 0.');\">Reset Hits</a>\n\t\t<a class=\"btn btn-success\" href=\"" . $this->base . "/unblockall\" OnClick=\"return confirm('Warning: This will clear all blocked IPs!.');\">Clear All</a>\n\t\t<a class=\"btn btn-primary\" href=\"" . $this->base . "/SaveToFile\" OnClick=\"return confirm('This will add bad IPs to ip.txt and block them manually.');\">Block by File</a>\n\t\t</div>\n\t\t\n\t\t<div class=\"app_nav\">\n\t\t\t<a class=\"btn btn-info\" href=\"" . $this->base . "/index?type=1\">View Not Blocked</a> \n\t\t\t<a class=\"btn btn-info\" href=\"" . $this->base . "/index?type=2\">View Blocked</a>\n\t\t</div>");
+        echo "\n\t\t<div class=\"app_nav\">\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\">\n\t\t\t<icon class=\"icon-list\">Firewall IPs</icon>\n\t\t</a>\n\t\t<a class=\"btn btn-danger\" href=\"" . $this->base . "/Block_by_iptables\" OnClick=\"return confirm('This will block bad IPs using iptables firewall.');\">Block in iptables</a>\n\t\t<a class=\"btn btn-info\" href=\"" . $this->base . "/Export?maa=all\">Export All</a>\n\t\t<a class=\"btn btn-success\" href=\"" . $this->base . "/resetHits\" OnClick=\"return confirm('This will make Hits = 0.');\">Reset Hits</a>\n\t\t<a class=\"btn btn-success\" href=\"" . $this->base . "/unblockall\" OnClick=\"return confirm('Warning: This will clear all blocked IPs!.');\">Clear All</a>\n\t\t<a class=\"btn btn-primary\" href=\"" . $this->base . "/SaveToFile\" OnClick=\"return confirm('This will add bad IPs to ip.txt and block them manually.');\">Block by File</a>\n\t\t</div>\n\t\t\n\t\t<div class=\"app_nav\">\n\t\t\t<a class=\"btn btn-info\" href=\"" . $this->base . "/index?type=1\">View Not Blocked</a> \n\t\t\t<a class=\"btn btn-info\" href=\"" . $this->base . "/index?type=2\">View Blocked</a>\n\t\t</div>");
         if( function_exists('sys_getloadavg') ) 
         {
             $load = sys_getloadavg();
@@ -57,7 +57,7 @@ class Firewall_AppAdmin
                 echo '</div>';
             }
         }
-        echo 'Mem: <span class=\'label-success\'> ' . _obf_0D223F350731381A3F101E2F0B0536222129393F132201() . '</span>';
+        echo 'Mem: <span class=\'label-success\'> ' . format_memory_usage() . '</span>';
     }
     public function unblockall()
     {
@@ -66,7 +66,7 @@ class Firewall_AppAdmin
         $this->nav();
         $result = $intro->db->query('SELECT * from ' . PREFIX . '_ips;');
         $totrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Unblock ALL (' . $totrows . ')');
+        echo panel_open('Unblock ALL (' . $totrows . ')');
         $intro->db->query('delete from ' . PREFIX . '_ips where hits <= 10;');
         exit( 'Success. all IPs cleared. hits less than 10' );
         $html = '';
@@ -83,7 +83,7 @@ class Firewall_AppAdmin
         echo '<h1>All</h1> ' . $html;
         $result = $intro->db->query('truncate ' . PREFIX . '_ips');
         file_put_contents('ip.txt', '', LOCK_EX);
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function Block_by_iptables()
     {
@@ -100,7 +100,7 @@ class Firewall_AppAdmin
         }
         $result = $intro->db->query('SELECT * from ' . PREFIX . ('_ips where ' . $qry . ' hits > 5 order by hits DESC;'));
         $totrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Exported to BLOCK (' . $totrows . ')');
+        echo panel_open('Exported to BLOCK (' . $totrows . ')');
         $html = '';
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
@@ -112,7 +112,7 @@ class Firewall_AppAdmin
             $intro->db->query('update ' . PREFIX . ('_ips set type=2 where id=' . $id));
         }
         echo '<h1>All</h1> ' . $html;
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function SaveToFile($echo = '')
     {
@@ -123,7 +123,7 @@ class Firewall_AppAdmin
         $totrows = $intro->db->returned_rows;
         if( $echo == '' ) 
         {
-            echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Exported to File (' . $totrows . ')');
+            echo panel_open('Exported to File (' . $totrows . ')');
         }
         $html = '';
         $i = 0;
@@ -137,7 +137,7 @@ class Firewall_AppAdmin
         if( $echo == '' ) 
         {
             echo '<h1> ' . $totrows . ' IPs Saved to file <a href=\'../../ip.txt\'>ip.txt</a></h1>';
-            echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+            echo panel_close();
         }
     }
     public function resetHits()
@@ -182,7 +182,7 @@ class Firewall_AppAdmin
         $totrows = $intro->db->returned_rows;
         $resultnumm = $intro->db->query('SELECT id from ' . PREFIX . ('_ips ' . $qry));
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('IPs (' . $totalrows . ')');
+        echo panel_open('IPs (' . $totalrows . ')');
         echo "\n\t\t<form action=\"\" method=\"post\" class=''>\n\t\t\t<input type=\"text\" name=\"ip\" value=\"" . $ip . "\" size=\"25\" placeholder=\" IP \">\t\t\t\n\t\t\t<input  name=\"name\" value=\"Search\" type=\"submit\">\n\t\t</form>";
         echo "\n\t\t\n\t\t\n\t\t<table class=\"DataTable table-striped table-bordered table-hover\" id=\"table_codes\">\n        <thead>\n\t    <tr>\n\t\t\n\t\t\t<th>#</th>\n\t\t\t<th> IP </th>\n\t\t\t<th> Hits </th>\n\t\t\t<th> Protocol </th>\n\t\t\t<th> Type </th>\n\t\t\t<th> Options </th>\n\t\t\t<th>  </th>\n\t\t\t\n\t    </tr>\n\t\t</thead>\n\t\t\n\t\t<tbody>";
         $i = 0;
@@ -190,10 +190,10 @@ class Firewall_AppAdmin
         {
             @extract($myrow);
             $i++;
-            echo "\n\t\t\t<tr class=\"" . _obf_0D0E3B292A301E3D17315C402B08361326052C04400E22($i) . ("\">\n\t\t\t\t<td class=\"center\">" . $i . "</td>\n\t\t\t\t<td class=\"center\"><a href='http://www.ip-tracker.org/locator/ip-lookup.php?ip=" . $ip . '\' target=\'_blank\'>' . $ip . "</a></td>\n\t\t\t\t<td class=\"center\">" . $hits . "</td>\n\t\t\t\t<td class=\"center\">" . $file . "</td>\n\t\t\t\t<td class=\"center\">" . $type . "</td>\n\t\t\t\t\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<a class=\"btn btn-danger btn-xs IpBlock\" id=\"" . $id . '" href="' . $this->base . '/Block?NH=1&id=' . $id . '&ip=' . $ip . "\" OnClick=\"return false;\" title='Block'>B</a>\n\t\t\t\t\t<a class=\"btn btn-info btn-xs IpFind\" id=\"" . $id . '" href="' . $this->base . '/Find?NH=1&id=' . $id . '&ip=' . $ip . "\" OnClick=\"return false;\" title='Find'>F</a>\n\t\t\t\t\t<a class=\"btn btn-success btn-xs UnBlock\" id=\"" . $id . '" href="' . $this->base . '/UnBlock?NH=1&id=' . $id . '&ip=' . $ip . "\" OnClick=\"return false;\" title='Unblock'>U</a>\n\t\t\t\t</td>\n\t\t\t\t<td id='ipResultBlock" . $id . "'></td>\n\t\t\t</tr>");
+            echo "\n\t\t\t<tr class=\"" . row_parity_class($i) . ("\">\n\t\t\t\t<td class=\"center\">" . $i . "</td>\n\t\t\t\t<td class=\"center\"><a href='http://www.ip-tracker.org/locator/ip-lookup.php?ip=" . $ip . '\' target=\'_blank\'>' . $ip . "</a></td>\n\t\t\t\t<td class=\"center\">" . $hits . "</td>\n\t\t\t\t<td class=\"center\">" . $file . "</td>\n\t\t\t\t<td class=\"center\">" . $type . "</td>\n\t\t\t\t\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<a class=\"btn btn-danger btn-xs IpBlock\" id=\"" . $id . '" href="' . $this->base . '/Block?NH=1&id=' . $id . '&ip=' . $ip . "\" OnClick=\"return false;\" title='Block'>B</a>\n\t\t\t\t\t<a class=\"btn btn-info btn-xs IpFind\" id=\"" . $id . '" href="' . $this->base . '/Find?NH=1&id=' . $id . '&ip=' . $ip . "\" OnClick=\"return false;\" title='Find'>F</a>\n\t\t\t\t\t<a class=\"btn btn-success btn-xs UnBlock\" id=\"" . $id . '" href="' . $this->base . '/UnBlock?NH=1&id=' . $id . '&ip=' . $ip . "\" OnClick=\"return false;\" title='Unblock'>U</a>\n\t\t\t\t</td>\n\t\t\t\t<td id='ipResultBlock" . $id . "'></td>\n\t\t\t</tr>");
         }
         echo "</tbody>\n\t\t\t</table>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411('<center>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?&order=' . $order, $totalrows, $rows_per_page, $page) . '</center>');
+        echo panel_close('<center>' . render_pagination($this->base . '/index?&order=' . $order, $totalrows, $rows_per_page, $page) . '</center>');
         echo "<script>\n\t\t\$(document).ready(function() {\n\t\t\t\n\t\t\t\n\t\t\t\$('.deldel').click(function(e){\n\t\t\t\te.preventDefaults;\n\t\t\t\t\n\t\t\t\tif(!confirm('Are you sure you want to BlockIP?')) return false;\n\t\t\t\t\n\t\t\t\tvar link_tr = \$(this).closest('tr');\n\t\t\t\t\n\t\t\t\t\$.get( \$(this).attr('href'), function( data ) {\n\t\t\t\t\t\n\t\t\t\t\tlink_tr.fadeOut();\n\t\t\t\t});\n\t\t\t\treturn false;\n\t\t\t});\n\t\t\t\n\t\t\t\$(\".IpBlock,.IpFind\").on(\"click\", function(e) {\n\t\t\t\t\n\t\t\t\te.preventDefault();\n\t\t\t\t\n\t\t\t\tif(!confirm('Are you sure?')) return false;\n\t\t\t\t\n\t\t\t\tvar id = \$(this).attr('id');\n\t\t\t\t\$(\"#ipResultBlock\" + id).html('Loading...');\n\t\t\t\t\$.get( \$(this).attr('href') , function( data ) { \n\t\t\t\t\t\$(\"#ipResultBlock\" + id).html(data);\n\t\t\t\t});\n\t\t\t\t\n\t\t\t\treturn false;\n\t\t\t});\n\t\t\t\n\t\t});\n\t\t</script>";
     }
     public function Block()
@@ -317,7 +317,7 @@ class Firewall_AppAdmin
             $btn['action'] = 'doAdd';
             $qryLoc = ' WHERE type=1 AND `id` NOT IN (SELECT ch_id FROM ' . PREFIX . '_stb_to_iptv) ';
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'primary');
+        echo panel_open('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'primary');
         echo "\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\n\t\t<table class=\"table table-bordered\">\n\t\t\n\t\t<tr>\n\t\t\t<td class=\"success\">Local Channel : </td>\n\t\t\t<td class=\"warning\">STB Channel Name: </td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td class=\"success\">" . $this->ch_local($ch_id, $qryLoc) . ('  ' . $this->error('ch_id') . "</td>\n\t\t\t<td class=\"warning\"><input type=\"text\" name=\"stb_ch_name\"  value=\"" . $stb_ch_name . '" class="form-control">   ' . $this->error('stb_ch_name') . "</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<td colspan=\"3\">\n\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\n\t\t\t\t<input type=\"hidden\" name=\"id\"  value=\"" . $id . "\">\n\t\t\t\t<button type=\"submit\" class=\"btn btn-success\">\n\t\t\t\t<span class=\"" . $btn['img_icon'] . '"></span> ' . $btn['name'] . " \n\t\t\t\t</button>\n\t\t\t\t\n\t\t\t</td>\n\t\t</tr>\n\t\t</table>\n\t\t</form>");
     }
     public function ch_local($ch_id, $qry = '')

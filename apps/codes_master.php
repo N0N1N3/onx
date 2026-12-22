@@ -59,11 +59,11 @@ class Codes_master_AppAdmin
     {
         global $intro;
         global $sess_admin;
-        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . '/index"><icon class="icon-list"> Master Codes </icon> </a>  ');
+        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . '/index"><icon class="icon-list"> Master Codes </icon> </a>  ');
         if( $this->admin['level'] == 1 ) 
         {
-            echo '<a class="btn btn-' . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Form') . (' p_add" href="' . $this->base . '/Form?t=add"><icon class="icon-plus-squared"> Add New Master Code</icon></a> ');
-            echo '<a class="btn btn-' . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('master') . (' p_add" href="' . $this->base . '/master"><icon class="icon-history"> Update</icon></a> ');
+            echo '<a class="btn btn-' . action_button_class('Form') . (' p_add" href="' . $this->base . '/Form?t=add"><icon class="icon-plus-squared"> Add New Master Code</icon></a> ');
+            echo '<a class="btn btn-' . action_button_class('master') . (' p_add" href="' . $this->base . '/master"><icon class="icon-history"> Update</icon></a> ');
         }
         echo "\r\n\t\t</div>";
     }
@@ -74,7 +74,7 @@ class Codes_master_AppAdmin
         $this->nav();
         $sql = $intro->db->query('SELECT *  ,(SELECT count(id) from ' . PREFIX . '_codes WHERE code=master_code) as tot ' . ' from ' . PREFIX . '_codes_master ORDER BY master_by ASC');
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Master Codes (' . $totalrows . ') ', 'info');
+        echo panel_open('Master Codes (' . $totalrows . ') ', 'info');
         echo "\r\n\t\t<table class=\"DataTable table-striped table-bordered table-condensed\" id=\"table_codes\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>#</th>\r\n\t\t\t<th>Master Code</th>\r\n\t\t\t<th>Length</th>\r\n\t\t\t<th>Total</th>\r\n\t\t\t<th>Input By</th>\r\n\t\t\t<th>Options</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($sql) ) 
@@ -103,7 +103,7 @@ class Codes_master_AppAdmin
             echo "\r\n\t\t\t\t\t<a class=\"btn btn-" . $color . '" href="' . $this->base . '/Export/?id=' . $master_code . '&by=' . $master_by . '" title="Export ' . $name . " \"><i class=\"icon-export\"></i></a>\r\n\t\t\t\t\t<a class=\"btn btn-info\" href=\"" . $this->base . '/WrongActivated/?id=' . $master_code . '&by=' . $master_by . "\" title=\"View Wrong Activated\"><i class=\"icon-bug\"></i></a>\r\n\t\t\t\t\t<a class=\"btn btn-primary\" href=\"" . $this->base . '/Report/?id=' . $master_code . '&by=' . $master_by . "\" title=\"Report\"><i class=\"icon-list-alt\"></i></a>\r\n\t\t\t\t\t<a class=\"btn btn-default\" href=\"" . $this->base . '/Form/?id=' . $master_code . '&by=' . $master_by . "&t=edit\" title=\"Report\"><i class=\"icon-edit\"></i></a>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>";
         }
         echo "</tbody>\r\n\t\t\t</table>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function Form($t = '')
     {
@@ -144,9 +144,9 @@ class Codes_master_AppAdmin
             $btn['img_icon'] = 'icon-plus-squared';
             $btn['action'] = 'doAdd';
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'info');
-        echo "\r\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\r\n\t\t\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t<tr>\r\n\t\t\t<td>Master Code :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td><input  type=\"text\" name=\"master_code\" value=\"" . $master_code . '" size="30"> ' . $this->error('master_code') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>For : </td>\r\n\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('master_by', $this->master_by, $master_by) . (' ' . $this->error('master_by') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td>\r\n\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\r\n\t\t\t\t<input type=\"hidden\" name=\"old_code\"  value=\"" . $old_code . "\">\r\n\t\t\t\t<button type=\"submit\">\r\n\t\t\t\t\t<i class=\"" . $btn['img_icon'] . '"></i> ' . $btn['name'] . " \r\n\t\t\t\t</button>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t</form>");
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_open('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'info');
+        echo "\r\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\r\n\t\t\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t<tr>\r\n\t\t\t<td>Master Code :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td><input  type=\"text\" name=\"master_code\" value=\"" . $master_code . '" size="30"> ' . $this->error('master_code') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>For : </td>\r\n\t\t\t<td>" . render_empty_default_select('master_by', $this->master_by, $master_by) . (' ' . $this->error('master_by') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td>\r\n\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\r\n\t\t\t\t<input type=\"hidden\" name=\"old_code\"  value=\"" . $old_code . "\">\r\n\t\t\t\t<button type=\"submit\">\r\n\t\t\t\t\t<i class=\"" . $btn['img_icon'] . '"></i> ' . $btn['name'] . " \r\n\t\t\t\t</button>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t</form>");
+        echo panel_close();
     }
     public function doAdd()
     {
@@ -218,7 +218,7 @@ class Codes_master_AppAdmin
         {
             $name = 'Error: Unknow MAC/Serial';
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22(' <icon class="icon-list-alt"></icon> Report for ' . $name . ' On Master code: ' . $id . ' ', (string)$color);
+        echo panel_open(' <icon class="icon-list-alt"></icon> Report for ' . $name . ' On Master code: ' . $id . ' ', (string)$color);
         echo "<style>td,th{text-align:center;}</style>\r\n\t\t<table align=\"center\" border=\"1\" width=\"100%\" id=\"table1\" cellpadding=\"2\" bordercolor=\"#C0C0C0\" class=\"table table-striped table-hover table-bordered\">\r\n\t\t<thead>\r\n\t\t<tr>\r\n\t\t\t <th>Period</th>\r\n\t\t\t <th>New</th>\r\n\t\t\t <th>Active</th>\r\n\t\t\t <th>Suspended</th>\r\n\t\t\t <th>Deleted</th>\r\n\t\t\t <th>Expired</th>\r\n\t\t\t <th>Sub Total</th>\r\n\t\t </tr>\r\n\t\t </thead>\r\n\t\t <tbody>";
         $tot = [];
         $tot['tot_row'] = 0;
@@ -280,7 +280,7 @@ class Codes_master_AppAdmin
         $qry_online = ',IF(status=1,(select online.activity_id from user_activity_now online   where online.user_id=codes.userid ORDER BY activity_id DESC LIMIT 1),\'\') as activity_id';
         $sql = $intro->db->query_fast('select * ' . $qry_online . ' from ' . PREFIX . '_codes codes ' . (' WHERE `status`=1 AND code=\'' . $id . '\' AND inputBy=' . $master_by . ' ' . $qry . ' order by id asc;'));
         $Total = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Wrong Activated ' . $name . ' Total (' . $Total . ') ', (string)$color);
+        echo panel_open('Wrong Activated ' . $name . ' Total (' . $Total . ') ', (string)$color);
         if( $Total > 0 ) 
         {
             echo "\r\n\t\t\t<a OnClick=\"return confirm('Are you Sure???');\" class=\"btn btn-danger\" href=\"" . $this->base . '/WrongActivated/?id=' . $id . '&by=' . $master_by . "&do=delete\" title=\"Delete ALL codes\"><i class=\"icon-trash\"></i> Delete All</a>\r\n\t\t\t<a OnClick=\"return confirm('Are you Sure???');\" class=\"btn btn-success\" href=\"" . $this->base . '/WrongActivated/?id=' . $id . '&by=' . $master_by . '&do=new" title="set the code back to new status"><i class="icon-checked"></i> Change status to New </a>';
@@ -352,7 +352,7 @@ class Codes_master_AppAdmin
             echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td class='c'>" . $i . "</td>\r\n\t\t\t\t<td class='c'>" . $online . "</td>\r\n\t\t\t\t<td class='c'>" . $array['admins'][$adminid] . ("</td>\r\n\t\t\t\t<td class='c'>" . $code . "</td>\r\n\t\t\t\t<td class='c'><span class='label label-" . $label . '\'>' . $intro->status[$status] . "</span></td>\r\n\t\t\t\t<td class='c'>" . $mac . "</td>\r\n\t\t\t\t<td class='c'>" . $serial . "</td>\r\n\t\t\t\t<td class='c'>" . $date_start . "</td>\r\n\t\t\t\t<td class='c'>" . $date_expire . "</td>\r\n\t\t\t\t\r\n\t\t\t\t<td class='c'></td>\r\n\t\t\t</tr>");
         }
         echo "</tbody>\r\n\t\t\t</table>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function Export()
     {
@@ -376,20 +376,20 @@ class Codes_master_AppAdmin
         $this->nav();
         $sql = $intro->db->query_fast('select DISTINCT(mac) from ' . PREFIX . '_codes ' . (' WHERE code=\'' . $id . '\' AND inputBy=' . $master_by . ' order by id asc;'));
         $Total = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Expoprt ' . $name . ' Total (' . $Total . ') ', (string)$color);
+        echo panel_open('Expoprt ' . $name . ' Total (' . $Total . ') ', (string)$color);
         echo '<textarea style=\'width:100%;height:400px;\'>';
         while( $row = $intro->db->fetch_assoc($sql) ) 
         {
             echo $row['mac'] . "\n";
         }
         echo '</textarea>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function master()
     {
         global $intro;
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Updating Master codes', 'primary');
+        echo panel_open('Updating Master codes', 'primary');
         echo '<ul>';
         $sql = $intro->db->query('SELECT DISTINCT(code) FROM ' . PREFIX . '_codes where inputBy=1;');
         while( $row = $intro->db->fetch_assoc($sql) ) 
@@ -410,6 +410,6 @@ class Codes_master_AppAdmin
             echo '<li>for SN = ' . trim($row['code']) . '</li>';
         }
         echo '</ul>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
 }

@@ -88,7 +88,7 @@ class Logs_sys_AppAdmin
         $result = $intro->db->query('SELECT id,admin_user,dtime,app,ip,action,LEFT(the_log, 210) as the_log2 from ' . PREFIX . ('_logs_sys  ' . $qry . ' order by ' . $order . '  limit ' . $nexlimit . ',' . $rows_per_page));
         $resultnumm = $intro->db->query('SELECT id from ' . PREFIX . ('_logs_sys  ' . $qry));
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-bug"></i> System Logs (' . $totalrows . ')');
+        echo panel_open('<i class="icon-bug"></i> System Logs (' . $totalrows . ')');
         echo "\n\t\t\n\t\t<form action=\"\" method=\"post\" class=''>\n\t\t\tReseller: " . $this->getAdminUser($admin_user) . "\n\t\t\tAction: " . $this->getActions($action) . ("\n\t\t\t<input type=\"text\" name=\"ip\" value=\"" . $ip . "\" size=\"30\" placeholder=\"IP\">\n\t\t\t<input type=\"text\" name=\"thelog\" value=\"" . $thelog . "\" size=\"30\" placeholder=\"Log text\">\n\t\t\t\n\t\t\t<input  name=\"name\" value=\"Search\" type=\"submit\">\n\t\t</form><hr>");
         echo "\n\t\n\t  <table class=\"table table-bordered table-hover table-condensed table-striped\">\n            <tr>\n\t\t\t\t<th>ID</th>\n\t\t\t\t<th>user</th>\n\t\t\t\t<th>Date</th>\n\t\t\t\t<th>App</th>\n\t\t\t\t<th>Action</th>\n\t\t\t\t<th>IP</th>\n\t\t\t\t<th> </th>\n\t\t\t\t<th>Log</th>\n\t    </tr>";
         $i = 0;
@@ -136,8 +136,8 @@ class Logs_sys_AppAdmin
         echo '</table>';
         $order = str_replace(' desc', '_desc', $order);
         $order = str_replace(' asc', '_asc', $order);
-        echo '<center>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?order=' . $order . $params, $totalrows, $rows_per_page, $page) . '</center>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo '<center>' . render_pagination($this->base . '/index?order=' . $order . $params, $totalrows, $rows_per_page, $page) . '</center>';
+        echo panel_close();
     }
     public function LogsDel()
     {
@@ -152,7 +152,7 @@ class Logs_sys_AppAdmin
         $result = $intro->db->query('SELECT * from ' . PREFIX . ('_logs_sys  where id=' . $id));
         $myrow = $intro->db->fetch_assoc($result);
         extract($myrow);
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22();
+        echo panel_open();
         echo "<ul>\n\t\t\t<li>ID : " . $id . "</li>\n\t\t\t<li>Reseller: " . $admin_user . "</li>\n\t\t\t<li>Date: " . $dtime . "</li>\n\t\t\t<li>APP: " . $app . "</li>\n\t\t\t<li>Action: " . $action . "</li>\n\t\t</ul>";
         if( $intro->input->get_post('html') != 'true' ) 
         {
@@ -166,7 +166,7 @@ class Logs_sys_AppAdmin
         {
             echo $the_log;
         }
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function getActions($comp)
     {

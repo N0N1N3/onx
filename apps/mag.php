@@ -62,7 +62,7 @@ class Mag_AppAdmin
         $tot_disabled = intval($myrow['tot_disabled']);
         $tot_expired = intval($myrow['tot_expired']);
         $tot_adm_disabled = intval($myrow['tot_adm_disabled']);
-        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . '/index"><icon class="icon-dektop"></icon> MAG (') . money($all) . ")</a>  \r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Form') . (' p_add" href="' . $this->base . '/Form?t=add"><icon class="icon-plus-squared"></icon> Add MAG</a> ');
+        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . '/index"><icon class="icon-dektop"></icon> MAG (') . money($all) . ")</a>  \r\n\t\t<a class=\"btn btn-" . action_button_class('Form') . (' p_add" href="' . $this->base . '/Form?t=add"><icon class="icon-plus-squared"></icon> Add MAG</a> ');
         if( $this->admin['level'] == 1 ) 
         {
             echo ' <a class="btn btn-success" href="' . $this->base . '/clean"><icon class="icon-bug">Clean MAC</icon></a> ';
@@ -88,15 +88,15 @@ class Mag_AppAdmin
         $view = trim($intro->input->get_post('view'));
         $page = intval($intro->input->get_post('page'));
         $order = trim($intro->input->get_post('order'));
-        $fullname = trim(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('fullname'), ' {ar}'));
+        $fullname = trim(filter_alphanumeric($intro->input->get_post('fullname'), ' {ar}'));
         $period = intval($intro->input->get_post('period'));
         $is_trial = intval($intro->input->get_post('is_trial'));
         $adminid = intval($intro->input->get_post('adminid'));
-        $admin_notes = trim(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('admin_notes'), ' {ar}:.@*'));
-        $reseller_notes = trim(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('reseller_notes'), ' {ar}:.@*'));
-        $mobile = trim(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('mobile'), '\+\-\*'));
-        $mac = trim(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('mac'), '\*:-'));
-        $username = trim(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('username'), '\*:-_.@'));
+        $admin_notes = trim(filter_alphanumeric($intro->input->get_post('admin_notes'), ' {ar}:.@*'));
+        $reseller_notes = trim(filter_alphanumeric($intro->input->get_post('reseller_notes'), ' {ar}:.@*'));
+        $mobile = trim(filter_alphanumeric($intro->input->get_post('mobile'), '\+\-\*'));
+        $mac = trim(filter_alphanumeric($intro->input->get_post('mac'), '\*:-'));
+        $username = trim(filter_alphanumeric($intro->input->get_post('username'), '\*:-_.@'));
         $mac = strtoupper($mac);
         $date_add = $intro->db->escape(trim($intro->db->escape($intro->input->get_post('date_add'))));
         $date_addto = trim($intro->db->escape($intro->input->get_post('date_addto')));
@@ -105,7 +105,7 @@ class Mag_AppAdmin
         $this->nav();
         if( intval($intro->input->get_post('clean')) > 0 ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h3>Total cleaned MAGs: ' . $intro->input->get_post('clean') . '</h3>', 'success');
+            echo render_alert('<h3>Total cleaned MAGs: ' . $intro->input->get_post('clean') . '</h3>', 'success');
         }
         if( $is_trial == 1 ) 
         {
@@ -210,8 +210,8 @@ class Mag_AppAdmin
         $totrows = $intro->db->returned_rows;
         $sql_all_rows = $intro->db->query('SELECT id from `users`  INNER JOIN mag_devices mag ON users.id=mag.user_id  LEFT JOIN ' . PREFIX . '_users_data ud on users.id=ud.userid  ' . (' where users.is_mag=1 ' . $this->qry_admin . ' ' . $qry . ' '));
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Found MAG (' . money($totalrows) . ')', 'primary');
-        echo "\r\n\t\t<form action=\"\" method=\"GET\">\r\n\t\t\t<table class=\"table table-bordered table-condensed\">\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>MAC:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"mac\" value=\"" . $mac . "\" size=\"20\" placeholder='MAC Address' autofocus='' style=\"text-transform:uppercase\"></td>\r\n\t\t\t\t\t<td>Fullname:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"fullname\" value=\"" . $fullname . "\" size=\"15\" placeholder=Fullname></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t</tr>\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Period: </td>\r\n\t\t\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period', _obf_0D322A5B141A102E2824032B03230A35140306272F2F11(), $period, 'All') . "</td>\r\n\t\t\t\t\t<td>Rseller:</td>";
+        echo panel_open('Found MAG (' . money($totalrows) . ')', 'primary');
+        echo "\r\n\t\t<form action=\"\" method=\"GET\">\r\n\t\t\t<table class=\"table table-bordered table-condensed\">\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>MAC:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"mac\" value=\"" . $mac . "\" size=\"20\" placeholder='MAC Address' autofocus='' style=\"text-transform:uppercase\"></td>\r\n\t\t\t\t\t<td>Fullname:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"fullname\" value=\"" . $fullname . "\" size=\"15\" placeholder=Fullname></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t</tr>\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Period: </td>\r\n\t\t\t\t\t<td>" . render_empty_default_select('period', available_periods(), $period, 'All') . "</td>\r\n\t\t\t\t\t<td>Rseller:</td>";
         if( $this->admin['level'] == 1 ) 
         {
             echo "\r\n\t\t\t\t\t<td>" . form_resellers('adminid', $adminid, 'All Resellers') . '</td>';
@@ -230,7 +230,7 @@ class Mag_AppAdmin
             echo "<td>Notes:</td>\r\n\t\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"reseller_notes\" value=\"" . $reseller_notes . '" size="20" placeholder=Notes></td>';
         }
         echo "\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t\t<td><input type=\"submit\" class=\"btn btn-success\" value=\" Search! \" class='btn btn-default'></td>\r\n\t\t\t\t</tr>\r\n\t\t\t</table>\r\n\t\t\t<input type=\"hidden\" name=\"status\" value=\"" . $status . "\">\r\n\t\t</form>";
-        echo "\r\n\t\t" . (($intro->input->get('msg') == 'renew_success' ? _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Code [' . $code . '] Renew Success!', 'success') : '')) . "\r\n\t\t" . (($intro->input->get('msg') == 'renew_fail' ? _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Failed: ' . $intro->input->get('fail'), 'danger') : '')) . "\r\n\t\t<table class=\"DataTable table-striped table-bordered table-condensed\" id=\"table_codes\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>ID " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('id', 'index') . " </th>\r\n\t\t\t<th></th>\r\n\t\t\t<th>Reseller</th>\r\n\t\t\t<th>Fullname</th>\r\n\t\t\t<th>MAC</th>\r\n\t\t\t\r\n\t\t\t<th>Period</th>\r\n\t\t\t<th>Created on</th>\r\n\t\t\t<th>Expire</th>\r\n\t\t\t<th>" . (($this->admin['level'] == 1 ? 'Admin ' : '')) . "Notes</th>\r\n\t\t\t<th>Options</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
+        echo "\r\n\t\t" . (($intro->input->get('msg') == 'renew_success' ? render_alert('Code [' . $code . '] Renew Success!', 'success') : '')) . "\r\n\t\t" . (($intro->input->get('msg') == 'renew_fail' ? render_alert('Failed: ' . $intro->input->get('fail'), 'danger') : '')) . "\r\n\t\t<table class=\"DataTable table-striped table-bordered table-condensed\" id=\"table_codes\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>ID " . render_sort_links('id', 'index') . " </th>\r\n\t\t\t<th></th>\r\n\t\t\t<th>Reseller</th>\r\n\t\t\t<th>Fullname</th>\r\n\t\t\t<th>MAC</th>\r\n\t\t\t\r\n\t\t\t<th>Period</th>\r\n\t\t\t<th>Created on</th>\r\n\t\t\t<th>Expire</th>\r\n\t\t\t<th>" . (($this->admin['level'] == 1 ? 'Admin ' : '')) . "Notes</th>\r\n\t\t\t<th>Options</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
         {
@@ -315,7 +315,7 @@ class Mag_AppAdmin
         }
         echo "</tbody>\r\n\t\t\t</table>";
         $order = str_replace(' ', ':', $order);
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411('<div class=\'text-center\'>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?' . $params, $totalrows, $rows_per_page, $page) . '</div>');
+        echo panel_close('<div class=\'text-center\'>' . render_pagination($this->base . '/index?' . $params, $totalrows, $rows_per_page, $page) . '</div>');
         echo "\t\t<script>\t\r\n\t\t\$(document).ready(function() {\r\n\r\n\t\t\t";
         if( $this->admin['level'] == 1 || $this->admin['level'] == 9 ) 
         {
@@ -371,7 +371,7 @@ class Mag_AppAdmin
         @extract($row);
         if( $username == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("Error: you cannot change this MAG.\r\n\t\t\t\t<li>The MAG may not found.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this MAG.", 'danger');
+            echo render_alert("Error: you cannot change this MAG.\r\n\t\t\t\t<li>The MAG may not found.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this MAG.", 'danger');
             exit();
         }
         $sql = $intro->db->query('SELECT * FROM ' . PREFIX . ('_users_data where userid=' . $user_id . ';'));
@@ -380,14 +380,14 @@ class Mag_AppAdmin
         $mac = base64_decode($mac);
         $date_expire = ($exp_date != '' ? date('Y-m-d H:i', $exp_date) : '-');
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Renew MAG: ' . $mac, 'success');
+        echo panel_open('Renew MAG: ' . $mac, 'success');
         echo "<table class=\"table table-striped table-bordered\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td class='info'>Fullname:</td>\r\n\t\t\t\t<td>" . $fullname . "</td>\r\n\t\t\t\t<td class='info'>Reseller:</td>\r\n\t\t\t\t<td>" . $array['admins'][$member_id] . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\t\t\r\n\t\t\t\t<td class='info'>Period:</td>\r\n\t\t\t\t<td>" . period($period, $free_days) . ("</td>\r\n\t\t\t\t<td class='info'>Date Expire:</td>\r\n\t\t\t\t<td>" . $date_expire . "</td>\t\r\n\t\t\t</tr>\r\n\t\t\t<tr>\t\t\t\t\r\n\t\t\t\t<td class='info'>MAC:</td>\r\n\t\t\t\t<td><strong>" . $mac . "</strong></td>\r\n\t\t\t\t<td class='info'> </td>\r\n\t\t\t\t<td></td>\r\n\t\t\t</tr>\r\n\t\t</table>");
         $new_end = $this->getEndDate($date_expire, $period);
-        echo "\r\n\t\t<form name=\"renew\" id='frmRenew' method=\"post\" action=\"" . $this->base . "/doRenew\">\r\n\t\t<table class=\"table table-striped table-bordered\">\r\n\t\t<tr>\r\n\t\t\t<td class=\"tr_bg2\" width=\"150\"> Period :</td>\r\n\t\t\t<td class=\"tr_bg1\">" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period', _obf_0D322A5B141A102E2824032B03230A35140306272F2F11(), $period) . (' ' . $this->error('period') . "</td>\r\n\t\t</tr>\t\t\r\n\t\t<tr>\r\n\t\t\t<td>New Start Date: </td>\r\n\t\t\t<td><font color=red><b>" . $this->cur_date . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Expire Date: </td>\r\n\t\t\t<td><font color=red><b><span id='calc_div'>" . $new_end . "</span> <span id=\"spin\" class='icon-spin5'></span> </td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Cost: </td>\r\n\t\t\t<td><font color=red><b><span id='cost_cost'>");
+        echo "\r\n\t\t<form name=\"renew\" id='frmRenew' method=\"post\" action=\"" . $this->base . "/doRenew\">\r\n\t\t<table class=\"table table-striped table-bordered\">\r\n\t\t<tr>\r\n\t\t\t<td class=\"tr_bg2\" width=\"150\"> Period :</td>\r\n\t\t\t<td class=\"tr_bg1\">" . render_empty_default_select('period', available_periods(), $period) . (' ' . $this->error('period') . "</td>\r\n\t\t</tr>\t\t\r\n\t\t<tr>\r\n\t\t\t<td>New Start Date: </td>\r\n\t\t\t<td><font color=red><b>" . $this->cur_date . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Expire Date: </td>\r\n\t\t\t<td><font color=red><b><span id='calc_div'>" . $new_end . "</span> <span id=\"spin\" class='icon-spin5'></span> </td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Cost: </td>\r\n\t\t\t<td><font color=red><b><span id='cost_cost'>");
         $this->calcCost($member_id, $period);
         echo "</span> </td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td> </td>\r\n\t\t\t<td> <input type=\"submit\" value=\" Renew Now\" class=\"btn btn-success\" OnClick=\"return confirm('Are you sure?')\" /> </td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t<input type=\"hidden\" name=\"mag_id\" value=\"" . $mag_id . "\" />\r\n\t\t<input type=\"hidden\" name=\"user_id\" value=\"" . $user_id . "\" />\r\n\t\t<input type=\"hidden\" name=\"mac\" value=\"" . $mac . "\" />\r\n\t\t\r\n\t\t</form>";
         echo '<div id=\'result\'>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\r\n\t\t\$('documnet').ready(function(){\r\n\t\t\t\r\n\t\t\t\$(\"#frmRenew\").submit(function(event){\r\n\t\t\t\tevent.preventDefault();\r\n\r\n\t\t\t\t\$.ajax({\r\n\t\t\t\t\turl:'" . $this->base . "/doRenew/?NH=1',\r\n\t\t\t\t\ttype:'POST',\r\n\t\t\t\t\tdata:\$(this).serialize(),\r\n\t\t\t\t\tsuccess:function(result){\r\n\t\t\t\t\t\t\$('#result').html(result);\r\n\t\t\t\t\t}\r\n\r\n\t\t\t\t});\r\n\t\t\t});\r\n\t\t\t\r\n\t\t\t\$(\"select[name=period]\").change(function(){\r\n\t\t\t\tvar val = \$(this).val();\r\n\t\t\t\t\r\n\t\t\t\tif(val == 0){\r\n\t\t\t\t\talert('Error: you can\\'t renew Free.');\r\n\t\t\t\t\treturn false;\r\n\t\t\t\t}\r\n\t\t\t\t\r\n\t\t\t\t\$('#spin').addClass('animate-spin');\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\$.get(\"" . $this->base . '/calc/?cur_date=' . $this->cur_date . "&NH=1&period=\"+val+\"\", function( data ) {\r\n\t\t\t\t\t\$(\"#calc_div\" ).html( data );\r\n\t\t\t\t\t\$('#spin').removeClass('animate-spin');\r\n\t\t\t\t});\r\n\t\t\t\t\r\n\t\t\t\t\$(\"#cost_cost\").load('" . $this->base . '/calcCost/?NH=1&resel=' . $member_id . "&period='+val);\r\n\t\t\t\t\r\n\t\t\t});\r\n\t\t\t\r\n\t\t});\r\n\t\t</script>";
     }
     public function calcCost($adminid = 0, $period = 0)
@@ -412,7 +412,7 @@ class Mag_AppAdmin
         {
             exit( 'Contact admin to set you cost for (' . $period . ') Months.' );
         }
-        $bal = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($adminid);
+        $bal = calculate_admin_balance($adminid);
         if( $bal < $cost ) 
         {
             exit( 'Insufficient balance. Your balance is: ' . $bal . '.' );
@@ -428,16 +428,16 @@ class Mag_AppAdmin
         {
             if( $this->admin['level'] != 1 ) 
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Sorry: you can\'t renew Free Days. It\'s not allowed.', 'danger');
+                echo render_alert('Sorry: you can\'t renew Free Days. It\'s not allowed.', 'danger');
                 exit();
             }
             $days = $period - 100;
-            $new_end = _obf_0D1E0F36162C3B153E080E40155C280D0A052340013701($cur_date, 'day', $days, 'Y-m-d');
+            $new_end = adjust_date($cur_date, 'day', $days, 'Y-m-d');
             echo (string)$new_end;
         }
         else
         {
-            $new_end = _obf_0D1E0F36162C3B153E080E40155C280D0A052340013701($cur_date, 'month', $period, 'Y-m-d');
+            $new_end = adjust_date($cur_date, 'month', $period, 'Y-m-d');
             echo (string)$new_end;
         }
     }
@@ -455,10 +455,10 @@ class Mag_AppAdmin
         if( in_array($period, $this->free) ) 
         {
             $days = $period - 100;
-            $new_end = _obf_0D1E0F36162C3B153E080E40155C280D0A052340013701($this->cur_date, 'day', $days, 'Y-m-d');
+            $new_end = adjust_date($this->cur_date, 'day', $days, 'Y-m-d');
             return $new_end;
         }
-        $new_end = _obf_0D1E0F36162C3B153E080E40155C280D0A052340013701($this->cur_date, 'month', $period, 'Y-m-d');
+        $new_end = adjust_date($this->cur_date, 'month', $period, 'Y-m-d');
         return $new_end;
     }
     public function doRenew()
@@ -483,12 +483,12 @@ class Mag_AppAdmin
         $period = intval($intro->input->post('period'));
         if( $username == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: you can not Renew this MAG: <strong>' . $mac . "</strong>\r\n\t\t\t\t<li>The MAG may not found.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this MAG.", 'danger');
+            echo render_alert('Error: you can not Renew this MAG: <strong>' . $mac . "</strong>\r\n\t\t\t\t<li>The MAG may not found.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this MAG.", 'danger');
             exit();
         }
         if( $period == 0 ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: please choose period.', 'danger');
+            echo render_alert('Error: please choose period.', 'danger');
             exit();
         }
         $date_expire = ($date_expire != '' ? date('Y-m-d', $date_expire) : '-');
@@ -569,7 +569,7 @@ class Mag_AppAdmin
         $row = $intro->db->fetch_assoc($sql);
         if( !is_array($row) ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('MAG is not found or deleted. OR you are not authorized to delete this MAG.', 'danger');
+            echo render_alert('MAG is not found or deleted. OR you are not authorized to delete this MAG.', 'danger');
             exit();
         }
         @extract($row);
@@ -577,12 +577,12 @@ class Mag_AppAdmin
         $date_expire = ($exp_date != '' ? date('Y-m-d H:i:s', $exp_date) : '-');
         $this->nav();
         $mac = base64_decode($mac);
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Delete MAG: ' . $mac, 'danger');
+        echo panel_open('Delete MAG: ' . $mac, 'danger');
         echo "<table class=\"table table-striped table-bordered\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td class='info'>MAC</td>\r\n\t\t\t\t<td>" . $mac . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td class='info'>Fullname:</td>\r\n\t\t\t\t<td>" . $fullname . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\t\t\r\n\t\t\t\t<td class='info'>Reseller:</td>\r\n\t\t\t\t<td>" . $adminid . "</td>\r\n\t\t\t</tr>\r\n\t\t</table>";
         $id = intval($intro->input->get_post('id'));
         echo "<div class=\"btn-group\" role=\"group\" aria-label=\"Basic example\">\r\n\t\t\t\t  \r\n\t\t\t\t  <a class=\"btn btn-danger p_del\" id=\"delete\" href=\"" . $this->base . '/Del?id=' . $mag_id . '&u=' . $user_id . "&NH=1&db=1\">\r\n\t\t\t\t\t<i class=\"icon-cancel-circled2\"></i> Delete MAG From database " . $user_id . "\r\n\t\t\t\t  </a>\r\n\r\n\t\t\t</div>\r\n\t\t\t\t\r\n\t\t\t\t<span id=\"spin\" class='icon-spin5'></span>";
         echo '<div id=\'result\'>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\r\n\t\t\$('documnet').ready(function(){\r\n\t\t\t\$('#delete').click(function(e){\r\n\t\t\t\te.preventDefaults;\r\n\t\t\t\t\r\n\t\t\t\tif(!confirm('Are you sure?')) return false;\r\n\t\t\t\t\r\n\t\t\t\t\$('#spin').addClass('animate-spin');\r\n\t\t\t\t\$.get( \$(this).attr('href'), function( data ) {\r\n\t\t\t\t\t\$( \"#result\" ).html( data );\r\n\t\t\t\t\t\$('#spin').removeClass('animate-spin');\r\n\t\t\t\t});\r\n\t\t\t\treturn false;\r\n\t\t\t});\r\n\t\t});\r\n\t\t</script>";
     }
     public function Form($t = '')
@@ -690,10 +690,10 @@ class Mag_AppAdmin
                 $member_id = intval($intro->input->post('adminid'));
             }
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ') . "\r\n\t\t" . _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911() . (" \r\n\t\t<form method=\"POST\" name=\"form_add\" id='frmUsers' action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\r\n\t\t<table class=\"table table-bordered\">\r\n\t\t<tr>\r\n\t\t\t<td style='width:30%'>") . $intro->lang['codes_fullname'] . (" :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td>\r\n\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"fullname\" value=\"" . $fullname . "\" class=\"form-control\" style='min-width:70%'>\r\n\t\t\t\t\t" . $this->error('fullname') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Mobile : </td>\r\n\t\t\t<td>\r\n\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"mobile\" value=\"" . $mobile . "\" class=\"form-control\"  style='min-width:70%'> \r\n\t\t\t\t\t" . $this->error('mobile') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Device MAC Address : <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td><div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"mac\" value=\"" . $mac . "\" class=\"form-control\" style=\"min-width:300px;text-transform:uppercase\"> \r\n\t\t\t\t\t" . $this->error('mac') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>");
+        echo panel_open('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ') . "\r\n\t\t" . take_flash_message() . (" \r\n\t\t<form method=\"POST\" name=\"form_add\" id='frmUsers' action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\r\n\t\t<table class=\"table table-bordered\">\r\n\t\t<tr>\r\n\t\t\t<td style='width:30%'>") . $intro->lang['codes_fullname'] . (" :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td>\r\n\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"fullname\" value=\"" . $fullname . "\" class=\"form-control\" style='min-width:70%'>\r\n\t\t\t\t\t" . $this->error('fullname') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Mobile : </td>\r\n\t\t\t<td>\r\n\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"mobile\" value=\"" . $mobile . "\" class=\"form-control\"  style='min-width:70%'> \r\n\t\t\t\t\t" . $this->error('mobile') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Device MAC Address : <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td><div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"mac\" value=\"" . $mac . "\" class=\"form-control\" style=\"min-width:300px;text-transform:uppercase\"> \r\n\t\t\t\t\t" . $this->error('mac') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>");
         if( ($this->admin['level'] == 1 || $t == 'add') && $this->adminRow['member_group_id'] == 0 ) 
         {
-            echo "\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Period (days) :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t\t<td><div class=\"form-inline\">\r\n\t\t\t\t\t\t\t" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period', _obf_0D322A5B141A102E2824032B03230A35140306272F2F11(), $period) . (' ' . $this->error('period'));
+            echo "\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Period (days) :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t\t<td><div class=\"form-inline\">\r\n\t\t\t\t\t\t\t" . render_empty_default_select('period', available_periods(), $period) . (' ' . $this->error('period'));
             if( $this->admin['level'] == 1 ) 
             {
                 echo '<span id="span_free_days" style="display:none">Free Extra Days: <input  type="number" name="free_days" value="' . $free_days . '" ' . (($t == 'add' ? 'min="1"' : '')) . ' class="form-control" size="10"></span>';
@@ -711,7 +711,7 @@ class Mag_AppAdmin
         if( $this->admin['level'] == 1 && $t == 'edit' ) 
         {
             $exp_date = date('Y-m-d H:i:s', $exp_date);
-            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>End Date : </td>\r\n\t\t\t\t<td><input type=\"text\" name=\"exp_date\" value=\"" . $exp_date . "\" size=\"25\"></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Is Trial  : </td>\r\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('is_trial', $is_trial, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>";
+            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>End Date : </td>\r\n\t\t\t\t<td><input type=\"text\" name=\"exp_date\" value=\"" . $exp_date . "\" size=\"25\"></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Is Trial  : </td>\r\n\t\t\t\t<td>" . render_checkbox('is_trial', $is_trial, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>";
         }
         if( $this->adminRow['member_group_id'] > 0 && $t == 'add' ) 
         {
@@ -733,15 +733,15 @@ class Mag_AppAdmin
         {
             echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Override General Country Restriction:  </td>\r\n\t\t\t\t<td> " . forced_country($forced_country) . " </td>\r\n\t\t\t</tr>";
         }
-        echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Lock STB Device on Hardware :</td>\r\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('lock_device', $lock_device, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Lock user to his ISP :</td>\r\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('is_isplock', $is_isplock, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>";
+        echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Lock STB Device on Hardware :</td>\r\n\t\t\t\t<td>" . render_checkbox('lock_device', $lock_device, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Lock user to his ISP :</td>\r\n\t\t\t\t<td>" . render_checkbox('is_isplock', $is_isplock, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>";
         echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Allowed IPs :</td>\r\n\t\t\t\t<td>\r\n\t\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t\t<input class=\"form-control\" data-role=\"tagsinput\" type=\"text\" name=\"allowed_ips\" value=\"" . $allowed_ips . '" size="30"> ' . $this->error('allowed_ips') . " \r\n\t\t\t\t\t</div>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>";
         if( $this->admin['level'] == 1 ) 
         {
-            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>" . $intro->lang['codes_adminid'] . " :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td>" . _obf_0D312C22263726180408322D1B0C363E320C351C1B0B32($member_id) . (' ' . $this->error('adminid') . "</td>\r\n\t\t\t</tr>");
+            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>" . $intro->lang['codes_adminid'] . " :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td>" . render_admin_select($member_id) . (' ' . $this->error('adminid') . "</td>\r\n\t\t\t</tr>");
             echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Admin Notes :</td>\r\n\t\t\t\t<td><textarea name=\"admin_notes\" class=\"form-control\" style='width:100%;height:70px;'>" . $admin_notes . '</textarea> ' . $this->error('admin_notes') . "</td>\r\n\t\t\t</tr>";
         }
         echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Reseller Notes :</td>\r\n\t\t\t\t<td><textarea name=\"reseller_notes\" class=\"form-control\" style='width:100%;height:70px;'>" . $reseller_notes . '</textarea> ' . $this->error('reseller_notes') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td class=\"center\" colspan=\"2\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"app_name\"  value=\"" . $this->appname . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"user_id\"  value=\"" . $user_id . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"mag_id\"  value=\"" . $mag_id . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"IF\"  value=\"" . $IF . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"page\"  value=\"" . $page . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"db_mac\"  value=\"" . $db_mac . "\">\r\n\t\t\t\t\t<button type=\"submit\" class=\"btn btn-success\" value=\"" . $btn['action'] . '"><i class="' . $btn['img_icon'] . '"> ' . $btn['name'] . " </i></button>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>\r\n\t\t</table>\r\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\r\n\t\tfunction isValidMac(mystring){\r\n\t\t\tvar regex = /^([0-9A-F]{2}[:-]){5}([0-9A-F]{2})\$/;\r\n\t\t\treturn regex.test(mystring);\r\n\t\t}\r\n\t\t\$(document).ready(function(){\r\n\r\n\t\t\t\$(\"select[name='package']\").change(function () {\r\n\t\t\t\t\r\n\t\t\t\tvar package = \$(this).val();\r\n\t\t\t\t\r\n\t\t\t\t\$.post(\"" . $intro->app_url('renew', 'getBouquets') . "/?NH=1\", \r\n\t\t\t\t\t{package:package}, function(data,status,xhr){\t\r\n\t\t\t\t\t\$(\"#bouquets_result\").html(data);\r\n\t\t\t\t\t/*\$(\"#checkAll\").trigger('click');*/\r\n\t\t\t\t\t\$(\"#UsersBouquets\").find(':checkbox').prop('checked', true);\r\n\t\t\t\t});\r\n\t\t\t\r\n\t\t\t\t\r\n\t\t\t});\r\n\t\t\t\$(\"#checkAll\").change(function () {\r\n\t\t\t\t\$(this).closest('tr').find(':checkbox').prop('checked', \$(this).prop(\"checked\"));\r\n\t\t\t});\r\n\t\t\t\r\n\t\t\t\$(\"select[name=period]\").change(function () {\r\n\t\t\t\t\r\n\t\t\t\tvar groupName = \$(this).val();\r\n\t\t\t\t\r\n\t\t\t\tif(groupName < 100 && groupName >= 1){\r\n\t\t\t\t\t\$('#span_free_days').show();\r\n\t\t\t\t\t\r\n\t\t\t\t}else{\r\n\t\t\t\t\t\$('#span_free_days').hide();\r\n\t\t\t\t}\r\n\t\t\t});\r\n\t\t\t\r\n\t\t\t\$.validator.addMethod(\"macVldt\", function(value) {\r\n\t\t\t\treturn isValidMac(value.toUpperCase());\r\n\t\t\t}, 'Please enter valid MAC Address!');\r\n\t\t\t\r\n\t\t\t\$(\"#frmUsers\").validate({\r\n\t\t\t\tignore: [],\r\n\t\t\t\trules: {\r\n\t\t\t\t\tfullname: \"required\",\r\n\t\t\t\t\tperiod: \"required\",\r\n\t\t\t\t\tadminid: \"required\",\r\n\t\t\t\t\tusername: {\r\n\t\t\t\t\t\trequired: true,\r\n\t\t\t\t\t\tminlength: 5\r\n\t\t\t\t\t},\r\n\t\t\t\t\tmac: 'macVldt',\r\n\t\t\t\t\t'bouquets[]': {\r\n\t\t\t\t\t\trequired: true,\r\n\t\t\t\t\t\tminlength: 1\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\tmessages: {\r\n\t\t\t\t\tfullname: \"Required!\",\r\n\t\t\t\t\tperiod: \"Choose Period!\",\r\n\t\t\t\t\tusername: \"Required!\",\r\n\t\t\t\t\t\r\n\t\t\t\t\t'bouquets[]': \"Choose Bouquets.\"\r\n\t\t\t\t}\r\n\t\t\t});\r\n\t\t\t\r\n\t\t});";
         if( $period >= 1 && $period < 100 ) 
         {
@@ -767,9 +767,9 @@ class Mag_AppAdmin
         global $intro;
         global $error;
         global $array;
-        $fullname = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('fullname'), ' {ar}');
-        $mobile = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('mobile'), '+-');
-        $mac = strtoupper(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('mac'), ':'));
+        $fullname = filter_alphanumeric($intro->input->post('fullname'), ' {ar}');
+        $mobile = filter_alphanumeric($intro->input->post('mobile'), '+-');
+        $mac = strtoupper(filter_alphanumeric($intro->input->post('mac'), ':'));
         $period = intval($intro->input->post('period'));
         $adminid = intval($intro->input->post('adminid'));
         $bypass_ua = intval($intro->input->post('bypass_ua'));
@@ -812,7 +812,7 @@ class Mag_AppAdmin
         $intro->db->query_fast('SELECT mag_id FROM `mag_devices`  where mac LIKE \'' . base64_encode($mac) . '\';');
         if( $intro->db->returned_rows > 0 ) 
         {
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Error: adding MAG.', 'danger');
+            set_flash_message('Error: adding MAG.', 'danger');
             $error['mac'] = '<span class=\'error\'>MAC ' . $mac . ' Already used. Please input new one.</span>';
             $this->Form('add');
             exit();
@@ -825,8 +825,8 @@ class Mag_AppAdmin
         $p = new IntroPerms('CheckCost', $adm, 1, $period, $package);
         if( $p->error != '' ) 
         {
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011($p->error, 'danger');
-            $error['cost_err'] = _obf_0D3D40321528110F062A0B0321102712170C15030F2232($p->error, 'danger');
+            set_flash_message($p->error, 'danger');
+            $error['cost_err'] = render_alert($p->error, 'danger');
             $this->Form('add');
             exit();
         }
@@ -834,11 +834,11 @@ class Mag_AppAdmin
         $time = time();
         $dataUser = [
             'is_mag' => 1, 
-            'exp_date' => _obf_0D1E12391F102F2E2A3E23330537315C320C3910402322($period, $free_days), 
+            'exp_date' => calculate_period_expiry($period, $free_days), 
             'member_id' => $adminid, 
             'created_by' => $adminid, 
             'username' => $username, 
-            'password' => _obf_0D2F32243C12041507380F0603331A24041D1E32150A32(), 
+            'password' => random_alphanumeric(), 
             'is_isplock' => $is_isplock, 
             'admin_notes' => $admin_notes, 
             'allowed_ua' => json_encode([]), 
@@ -846,7 +846,7 @@ class Mag_AppAdmin
             'reseller_notes' => $reseller_notes, 
             'forced_country' => $forced_country, 
             'pkg' => $package, 
-            'allowed_ips' => _obf_0D2A1F0B1D22240D3D103E2A0D32125C5C013F192C3632($allowed_ips, 'save'), 
+            'allowed_ips' => csv_to_json_for_save($allowed_ips, 'save'), 
             'bouquet' => json_encode($bouquets)
         ];
         $dataUser['is_trial'] = (in_array($period, $array['free']) && $period != -1 ? 1 : 0);
@@ -888,7 +888,7 @@ class Mag_AppAdmin
         $mag_id = intval($magRow['mag_id']);
         if( $mag_id == 0 ) 
         {
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Error: adding MAG.', 'danger');
+            set_flash_message('Error: adding MAG.', 'danger');
             $error['mac'] = '<span class=\'error\'>Error: something wrong with adding MAC. can\'t know id.</span>';
             $this->Form('add');
             exit();
@@ -960,11 +960,11 @@ class Mag_AppAdmin
         global $error;
         $userid = intval($intro->input->get_post('user_id'));
         $mag_id = intval($intro->input->get_post('mag_id'));
-        $fullname = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('fullname'), ' {ar}');
-        $mobile = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('mobile'), '\+');
-        $mac = strtoupper(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('mac'), ':'));
-        $username = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('username'));
-        $password = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('password'));
+        $fullname = filter_alphanumeric($intro->input->post('fullname'), ' {ar}');
+        $mobile = filter_alphanumeric($intro->input->post('mobile'), '\+');
+        $mac = strtoupper(filter_alphanumeric($intro->input->post('mac'), ':'));
+        $username = filter_alphanumeric($intro->input->post('username'));
+        $password = filter_alphanumeric($intro->input->post('password'));
         $period = intval($intro->input->post('period'));
         $adminid = intval($intro->input->post('adminid'));
         $bypass_ua = intval($intro->input->post('bypass_ua'));
@@ -987,7 +987,7 @@ class Mag_AppAdmin
             $row_check = $intro->db->fetch_assoc($sql);
             if( intval($row_check['mag_id']) > 0 ) 
             {
-                _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Error: the MAC ' . $mac . ' is already exists.', 'danger');
+                set_flash_message('Error: the MAC ' . $mac . ' is already exists.', 'danger');
                 $error['mac'] = '<span class=\'error\'>your new MAC (' . $mac . ') already used.</span>';
                 $this->Form('edit');
                 exit();
@@ -1015,7 +1015,7 @@ class Mag_AppAdmin
         }
         $data['bouquet'] = '[' . implode(',', $bouquets) . ']';
         $data['forced_country'] = $forced_country;
-        $data['allowed_ips'] = _obf_0D2A1F0B1D22240D3D103E2A0D32125C5C013F192C3632($allowed_ips, 'save');
+        $data['allowed_ips'] = csv_to_json_for_save($allowed_ips, 'save');
         $data['is_isplock'] = $is_isplock;
         $data['reseller_notes'] = $reseller_notes;
         $qry = '';
@@ -1052,7 +1052,7 @@ class Mag_AppAdmin
             $intro->db->query('delete from users WHERE id=' . $user_id . ';');
             $intro->db->query('delete from ' . PREFIX . ('_users_data WHERE userid=' . $user_id . ';'));
             $intro->db->query('delete from mag_devices where user_id not in (select id from users)');
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('MAG deleted form database!', 'success');
+            echo render_alert('MAG deleted form database!', 'success');
             echo "<script>\r\n\t\t\t\$(function () {\r\n\t\t\t   setTimeout(function()\r\n\t\t\t   {\r\n\t\t\t\t\t\$('#m3u-modal').modal('hide');\r\n\t\t\t\t\t\$('#tr_" . $user_id . "').fadeOut();\r\n\t\t\t   }, 1000);\r\n\t\t\t   \r\n\t\t\t});</script>";
         }
         else

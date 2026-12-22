@@ -61,7 +61,7 @@ class Servers_AppAdmin
         global $intro;
         global $sess_admin;
         echo policy($sess_admin['adminid'], $this->appname . '.php');
-        echo "<div class=\"app_nav\">\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-building\">Servers</icon></a> \n\t\t<a class=\"btn btn-") . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Monitoring') . ('" href="' . $this->base . "/Monitoring\"><icon class=\"icon-flash\">Monitoring Servers</icon></a> \n\t\t<a class=\"btn btn-") . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Form') . ('" href="' . $this->base . "/Form?t=add\"><icon class=\"icon-plus-squared\">Add New Server</icon></a> \n\t\t<a class=\"btn btn-") . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('KeyToPass') . ('" href="' . $this->base . "/KeyToPass?t=add\"><icon class=\"icon-key\">Key To Pass</icon></a> \n\t\t<a class=\"btn btn-danger\" href=\"" . $this->base . "/ReloadAll?t=add\" OnClick=\"return confirm('This will Reload ALL LB?');\"><icon class=\"icon-arrows-cw\">Reload LBs</icon></a> \n\t\t<a class=\"btn btn-") . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('MainInstall') . ('" href="' . $this->base . "/MainInstall?t=add\"><icon class=\"icon-cog-alt\">Main Install</icon></a> \n\t\t\n\t\t</div>");
+        echo "<div class=\"app_nav\">\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-building\">Servers</icon></a> \n\t\t<a class=\"btn btn-") . action_button_class('Monitoring') . ('" href="' . $this->base . "/Monitoring\"><icon class=\"icon-flash\">Monitoring Servers</icon></a> \n\t\t<a class=\"btn btn-") . action_button_class('Form') . ('" href="' . $this->base . "/Form?t=add\"><icon class=\"icon-plus-squared\">Add New Server</icon></a> \n\t\t<a class=\"btn btn-") . action_button_class('KeyToPass') . ('" href="' . $this->base . "/KeyToPass?t=add\"><icon class=\"icon-key\">Key To Pass</icon></a> \n\t\t<a class=\"btn btn-danger\" href=\"" . $this->base . "/ReloadAll?t=add\" OnClick=\"return confirm('This will Reload ALL LB?');\"><icon class=\"icon-arrows-cw\">Reload LBs</icon></a> \n\t\t<a class=\"btn btn-") . action_button_class('MainInstall') . ('" href="' . $this->base . "/MainInstall?t=add\"><icon class=\"icon-cog-alt\">Main Install</icon></a> \n\t\t\n\t\t</div>");
     }
     public function index()
     {
@@ -88,21 +88,21 @@ class Servers_AppAdmin
         $order = str_replace(':', ' ', $order);
         $result = $intro->db->query('SELECT *  ,(SELECT count(*) FROM `user_activity_now` WHERE server_id=ss.id) AS online_clients ,(SELECT count(server_id) FROM `streams_sys` WHERE server_id=ss.id) AS total_streams' . (' from streaming_servers ss ' . $qry . ' order by ' . $order));
         $totrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<h4 style=\'display:inline\'><i class="icon-building"></i> Servers (' . $totrows . ') ' . $txt . '</h4>');
-        $sql_root = (isset($intro->option['sql_root']) ? _obf_0D13231A3D06231D2E0915212A173318050804182F1322($intro->option['sql_root']) : '');
-        $sql_lb_user = (isset($intro->option['sql_lb_user']) ? _obf_0D13231A3D06231D2E0915212A173318050804182F1322($intro->option['sql_lb_user']) : '');
-        $sql_lb_pass = (isset($intro->option['sql_root']) ? _obf_0D13231A3D06231D2E0915212A173318050804182F1322($intro->option['sql_lb_pass']) : '');
+        echo panel_open('<h4 style=\'display:inline\'><i class="icon-building"></i> Servers (' . $totrows . ') ' . $txt . '</h4>');
+        $sql_root = (isset($intro->option['sql_root']) ? legacy_decode_server_credential($intro->option['sql_root']) : '');
+        $sql_lb_user = (isset($intro->option['sql_lb_user']) ? legacy_decode_server_credential($intro->option['sql_lb_user']) : '');
+        $sql_lb_pass = (isset($intro->option['sql_root']) ? legacy_decode_server_credential($intro->option['sql_lb_pass']) : '');
         if( $sql_root == '' || $sql_lb_user == '' || $sql_lb_pass == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("<h4>\n\t\t\tStep1: Edit all servers and set SSH port and Passwords.<br/>\n\t\t\tStep2: Choose any LB (not Main Server) AND Read Config File, then take (db_user) , (db_pass)<br/>\n\t\t\tStep3: Edit Main Server and Set (MySQL and LB user & Pass) 1-(MySQL Root Pass) 2-(db_user) , 3-(db_pass).\n\t\t\t</h4>", 'danger');
+            echo render_alert("<h4>\n\t\t\tStep1: Edit all servers and set SSH port and Passwords.<br/>\n\t\t\tStep2: Choose any LB (not Main Server) AND Read Config File, then take (db_user) , (db_pass)<br/>\n\t\t\tStep3: Edit Main Server and Set (MySQL and LB user & Pass) 1-(MySQL Root Pass) 2-(db_user) , 3-(db_pass).\n\t\t\t</h4>", 'danger');
         }
         $is_cheat = false;
         if( $this->limits != 0 && $this->limits < $totrows ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("<h1>\n\t\t\tError: You are cheating LB limit.\n\t\t\t</h1>", 'danger');
+            echo render_alert("<h1>\n\t\t\tError: You are cheating LB limit.\n\t\t\t</h1>", 'danger');
             $is_cheat = true;
         }
-        echo "\n\t\t<div class=\"XXXtable-responsive\">\n\t\t<table class=\"table table-hover table-bordered\" id=\"table_codes\">\n        <thead>\n\t    <tr>\n\t\t\n\t\t\t<th>ID " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('id', 'index') . "</th>\n\t\t\t<th> Status </th>\n\t\t\t<th> Server Name </th>\n\t\t\t<th> Order</th>\n\t\t\t<th> IP/ Domain </th>\n\t\t\t<th>Latency</th>";
+        echo "\n\t\t<div class=\"XXXtable-responsive\">\n\t\t<table class=\"table table-hover table-bordered\" id=\"table_codes\">\n        <thead>\n\t    <tr>\n\t\t\n\t\t\t<th>ID " . render_sort_links('id', 'index') . "</th>\n\t\t\t<th> Status </th>\n\t\t\t<th> Server Name </th>\n\t\t\t<th> Order</th>\n\t\t\t<th> IP/ Domain </th>\n\t\t\t<th>Latency</th>";
         if( $intro->input->get('pwd') == 'false' ) 
         {
             echo '<td> </td>';
@@ -185,7 +185,7 @@ class Servers_AppAdmin
             if( $intro->input->get('pwd') == 'false' ) 
             {
                 echo '<td>' . $ssh_port . '</td>';
-                echo '<td>' . _obf_0D13231A3D06231D2E0915212A173318050804182F1322($ssh_password) . '</td>';
+                echo '<td>' . legacy_decode_server_credential($ssh_password) . '</td>';
             }
             echo "\n\t\t\t\t<td class=\"center\">" . $http_broadcast_port . "<br/>\n\t\t\t\t<a title='Additional'>";
             if( $id == 1 && $http_ports_add != '' ) 
@@ -222,7 +222,7 @@ class Servers_AppAdmin
             echo "<div class=\"text-center\">\n\t\t\t<a href=\"" . $this->base . "/FixOrder\">Fix View Order</a>\n\t\t\t<div id=\"AjaxResult\">.....</div>\n\t\t\t</div>";
         }
         echo "<ul>\n\t\t\t\t<li>LB: is the Load Balancer server.</li>\n\t\t\t\t<li>Reload Server: Will update LB server config files and Nginx Media server ports.</li>\t\n\t\t\t\t<li>Remake Server: This will Install/re-install the Media Server on selectd LB.</li>\t\n\t\t\t</ul>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<style>\n\t\t.ui-state-highlight\n\t\t{\n\t\t\tborder:1px dotted #ccc;\n\t\t\tcursor:move;\n\t\t}\n\t\t</style>\n\t\t<script>\n\t\t/* inline */\n\t\t\$.fn.editable.defaults.mode = 'inline';     \n\t\t\$('.editable').editable({\n\t\t\turl: '" . $this->base . "/EditInPlace?NH=1',\n\t\t\tsuccess: function(response) {\n\t\t\t/*alert(response);*/\n\t\t\t}\n\t\t});\n\t\t</script>";
         echo "<script>\n\t\t/*\$(document).on('click', '.MarkMe', function(e){\n\t\t\t\n\t\t});\t*/\n\t\t</script>";
     }
@@ -332,12 +332,12 @@ class Servers_AppAdmin
             $totrows = $intro->db->dcount('id', 'streaming_servers');
             if( $this->limits != 0 && $this->limits < $totrows ) 
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("<h1>\n\t\t\t\tError: You exceeded your LB limit.\n\t\t\t\t</h1>", 'danger');
+                echo render_alert("<h1>\n\t\t\t\tError: You exceeded your LB limit.\n\t\t\t\t</h1>", 'danger');
                 exit();
             }
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'info');
-        echo "\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\n\t\t<div class=\"table-responsive\">\n\t\t<table class=\"table table-bordered table-hover table-striped\">\n\t\t<!--<tr>\n\t\t\t<td>Media Server :  <span style='color:#ff0000'>*</span></td>\n\t\t\t<td>" . _obf_0D1029270D2B062E351F39253F1B39061037400E130401('server_type', [
+        echo panel_open('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'info');
+        echo "\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\n\t\t<div class=\"table-responsive\">\n\t\t<table class=\"table table-bordered table-hover table-striped\">\n\t\t<!--<tr>\n\t\t\t<td>Media Server :  <span style='color:#ff0000'>*</span></td>\n\t\t\t<td>" . render_searchable_select('server_type', [
             '1' => 'Flussoic', 
             '2' => 'XtreamCodes', 
             '3' => 'VOD/Series Server'
@@ -346,13 +346,13 @@ class Servers_AppAdmin
         {
             echo "\n\t\t<tr>\n\t\t\t<td>Network Interface : </td>\n\t\t\t<td><input  type=\"text\" name=\"network_interface\" value=\"" . $network_interface . '" size="15"> ' . $this->error('network_interface') . "\n\t\t\t<span>if you know network interface name, then put it here.</span></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>System OS : </td>\n\t\t\t<td><input  type=\"text\" name=\"system_os\" value=\"" . $system_os . '" size="30"> ' . $this->error('system_os') . "\n\t\t\t</td>\n\t\t</tr>";
         }
-        echo "\n\t\t<tr>\n\t\t\t<th colspan=\"2\">Perfomance Settings</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Use MySQL Persistent Connections:</td>\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('persistent_connections', $persistent_connections, 'yes') . ("</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Total FastCGI Services : </td>\n\t\t\t<td><input  type=\"text\" name=\"total_services\" value=\"" . $total_services . '" size="30"> ' . $this->error('total_services') . "</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<th colspan=\"2\">GeoIP Load Balancer Settings</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Enable GeoIP Balancing:</td>\n\t\t\t<td>") . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('enable_geoip', $enable_geoip, 'yes') . "</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<td>GeoIP Countries :</td>\n\t\t\t<td>" . _obf_0D192107040A1D2A031C033725325B09190E3D34050511('geoip_countries[]', json_decode($geoip_countries, true)) . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>GeoIP Balancing Type:</td>\n\t\t\t<td>" . _obf_0D1029270D2B062E351F39253F1B39061037400E130401('geoip_type', $array['BalancingType'], $geoip_type, '', '') . "</td>\n\t\t</tr>";
-        echo "\n\t\t<tr>\n\t\t\t<th colspan=\"2\">ISP/Organization Load Balancer Settings</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Enable ISP Balancing:</td>\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('enable_isp', $enable_isp, 'yes') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>ISPs/Organizations :</td>\n\t\t\t<td> __SOON__ </td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>ISP Balancing Type:</td>\n\t\t\t<td>" . _obf_0D1029270D2B062E351F39253F1B39061037400E130401('isp_type', $array['BalancingType'], $isp_type, '', '') . "</td>\n\t\t</tr>";
+        echo "\n\t\t<tr>\n\t\t\t<th colspan=\"2\">Perfomance Settings</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Use MySQL Persistent Connections:</td>\n\t\t\t<td>" . render_binary_radios('persistent_connections', $persistent_connections, 'yes') . ("</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Total FastCGI Services : </td>\n\t\t\t<td><input  type=\"text\" name=\"total_services\" value=\"" . $total_services . '" size="30"> ' . $this->error('total_services') . "</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<th colspan=\"2\">GeoIP Load Balancer Settings</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Enable GeoIP Balancing:</td>\n\t\t\t<td>") . render_binary_radios('enable_geoip', $enable_geoip, 'yes') . "</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<td>GeoIP Countries :</td>\n\t\t\t<td>" . render_stream_picker('geoip_countries[]', json_decode($geoip_countries, true)) . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>GeoIP Balancing Type:</td>\n\t\t\t<td>" . render_searchable_select('geoip_type', $array['BalancingType'], $geoip_type, '', '') . "</td>\n\t\t</tr>";
+        echo "\n\t\t<tr>\n\t\t\t<th colspan=\"2\">ISP/Organization Load Balancer Settings</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Enable ISP Balancing:</td>\n\t\t\t<td>" . render_binary_radios('enable_isp', $enable_isp, 'yes') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>ISPs/Organizations :</td>\n\t\t\t<td> __SOON__ </td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>ISP Balancing Type:</td>\n\t\t\t<td>" . render_searchable_select('isp_type', $array['BalancingType'], $isp_type, '', '') . "</td>\n\t\t</tr>";
         if( $t == 'edit' && $id == 1 && $intro->input->get('set_sql') == 1 ) 
         {
-            $sql_root = (isset($intro->option['sql_root']) ? _obf_0D13231A3D06231D2E0915212A173318050804182F1322($intro->option['sql_root']) : '');
-            $sql_lb_user = (isset($intro->option['sql_lb_user']) ? _obf_0D13231A3D06231D2E0915212A173318050804182F1322($intro->option['sql_lb_user']) : '');
-            $sql_lb_pass = (isset($intro->option['sql_root']) ? _obf_0D13231A3D06231D2E0915212A173318050804182F1322($intro->option['sql_lb_pass']) : '');
+            $sql_root = (isset($intro->option['sql_root']) ? legacy_decode_server_credential($intro->option['sql_root']) : '');
+            $sql_lb_user = (isset($intro->option['sql_lb_user']) ? legacy_decode_server_credential($intro->option['sql_lb_user']) : '');
+            $sql_lb_pass = (isset($intro->option['sql_root']) ? legacy_decode_server_credential($intro->option['sql_lb_pass']) : '');
             if( $intro->input->post('sql_lb_pass') == '' ) 
             {
                 $sql_lb_pass = '';
@@ -363,8 +363,8 @@ class Servers_AppAdmin
             }
             echo "\n\t\t<tr>\n\t\t\t<th colspan=2>MySQL and LB user & Pass</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>1- MySQL Root Pass : </td>\n\t\t\t<td><input type=\"text\" name=\"sql_root\" value=\"" . $sql_root . '" size="50"> ' . $this->error('sql_root') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2- LB mysql username (db_user): </td>\n\t\t\t<td><input type=\"text\" name=\"sql_lb_user\" value=\"" . $sql_lb_user . '" size="30"> ' . $this->error('sql_lb_user') . "\n\t\t\t<br/>This user and pass is used by LB to connect to main server.</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3- LB mysql password (db_pass): </td>\n\t\t\t<td><input type=\"text\" name=\"sql_lb_pass\" value=\"" . $sql_lb_pass . '" size="50"> ' . $this->error('sql_lb_pass') . "\n\t\t\t<br/>When you change user/pass you need to Reload All LB servers</td>\n\t\t</tr>";
         }
-        echo "\n\t\t<tr>\n\t\t\t<td>Enabled? : </td>\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('status', $status) . (' ' . $this->error('status') . " ( choose No to disable server )</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<td>TimeShift Only? : </td>\n\t\t\t<td>") . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('timeshift_only', $timeshift_only) . (' ' . $this->error('timeshift_only') . " \n\t\t\t<span class='red'>(If you choose yes, no stream will work and No user will connect to server.)</span></td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<td></td>\n\t\t\t<td>\n\t\t\t\t<input type=\"hidden\" name=\"app_name\"  value=\"" . $this->appname . "\">\n\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\n\t\t\t\t<input type=\"hidden\" name=\"id\"  value=\"" . $id . "\">\n\t\t\t\t<button type=\"submit\" name=\"app_action\" value=\"" . $btn['action'] . "\">\n\t\t\t\t\t<i class=\"" . $btn['img_icon'] . '"></i> ' . $btn['name'] . " \n\t\t\t\t</button>\n\t\t\t</td>\n\t\t</tr>\n\t\t</table>\n\t\t</div>\n\t\t</form>");
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo "\n\t\t<tr>\n\t\t\t<td>Enabled? : </td>\n\t\t\t<td>" . render_binary_radios('status', $status) . (' ' . $this->error('status') . " ( choose No to disable server )</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<td>TimeShift Only? : </td>\n\t\t\t<td>") . render_binary_radios('timeshift_only', $timeshift_only) . (' ' . $this->error('timeshift_only') . " \n\t\t\t<span class='red'>(If you choose yes, no stream will work and No user will connect to server.)</span></td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<td></td>\n\t\t\t<td>\n\t\t\t\t<input type=\"hidden\" name=\"app_name\"  value=\"" . $this->appname . "\">\n\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\n\t\t\t\t<input type=\"hidden\" name=\"id\"  value=\"" . $id . "\">\n\t\t\t\t<button type=\"submit\" name=\"app_action\" value=\"" . $btn['action'] . "\">\n\t\t\t\t\t<i class=\"" . $btn['img_icon'] . '"></i> ' . $btn['name'] . " \n\t\t\t\t</button>\n\t\t\t</td>\n\t\t</tr>\n\t\t</table>\n\t\t</div>\n\t\t</form>");
+        echo panel_close();
     }
     public function doAdd()
     {
@@ -467,7 +467,7 @@ class Servers_AppAdmin
         {
             if( $ssh_password != '' ) 
             {
-                $data['ssh_password'] = _obf_0D273F082A1A171D2A1A31302D14310D23290B17081F32($ssh_password);
+                $data['ssh_password'] = legacy_encode_server_credential($ssh_password);
             }
             $data['view_order'] = $this->getMaxViewOrder();
             $intro->db->insert('streaming_servers', $data);
@@ -477,7 +477,7 @@ class Servers_AppAdmin
         {
             if( strlen($ssh_password) > 5 ) 
             {
-                $data['ssh_password'] = _obf_0D273F082A1A171D2A1A31302D14310D23290B17081F32($ssh_password);
+                $data['ssh_password'] = legacy_encode_server_credential($ssh_password);
             }
             $id = intval($intro->input->post('id'));
             $intro->db->update('streaming_servers', $data, 'id=' . $id);
@@ -488,17 +488,17 @@ class Servers_AppAdmin
                 $this->OptionsCheckNew('sql_lb_pass');
                 if( strlen($intro->input->post('sql_root')) > 4 ) 
                 {
-                    $sql_root = _obf_0D273F082A1A171D2A1A31302D14310D23290B17081F32(trim($intro->input->post('sql_root')));
+                    $sql_root = legacy_encode_server_credential(trim($intro->input->post('sql_root')));
                     $intro->db->update('' . PREFIX . '_options', ['val' => $sql_root], 'name=\'sql_root\'');
                 }
                 if( strlen($intro->input->post('sql_lb_user')) > 4 ) 
                 {
-                    $sql_lb_user = _obf_0D273F082A1A171D2A1A31302D14310D23290B17081F32(trim($intro->input->post('sql_lb_user')));
+                    $sql_lb_user = legacy_encode_server_credential(trim($intro->input->post('sql_lb_user')));
                     $intro->db->update('' . PREFIX . '_options', ['val' => $sql_lb_user], 'name=\'sql_lb_user\'');
                 }
                 if( strlen($intro->input->post('sql_lb_pass')) > 4 ) 
                 {
-                    $sql_lb_pass = _obf_0D273F082A1A171D2A1A31302D14310D23290B17081F32(trim($intro->input->post('sql_lb_pass')));
+                    $sql_lb_pass = legacy_encode_server_credential(trim($intro->input->post('sql_lb_pass')));
                     $intro->db->update('' . PREFIX . '_options', ['val' => $sql_lb_pass], 'name=\'sql_lb_pass\'');
                 }
             }
@@ -539,7 +539,7 @@ class Servers_AppAdmin
         $totrows = $intro->db->returned_rows;
         if( $refresh == '' ) 
         {
-            echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Monitoring Servers (' . $totrows . ') <div class=\'pull-right\' id=\'cdown_timer\'></div>');
+            echo panel_open('Monitoring Servers (' . $totrows . ') <div class=\'pull-right\' id=\'cdown_timer\'></div>');
             echo '<div class="row" id=\'div_refresh\'>';
         }
         $i = 0;
@@ -556,7 +556,7 @@ class Servers_AppAdmin
         if( $refresh == '' ) 
         {
             echo '</div>';
-            echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+            echo panel_close();
             echo "<script>\n\t\t\t\$(document).ready(function() {\n\t\t\t\tvar counter = 15;\n\t\t\t\tvar interval = setInterval(function() {\n\t\t\t\t\tcounter--;\n\t\t\t\t\tif (counter <= 0) {\n\t\t\t\t\t\tcounter = 16;\n\t\t\t\t\t\treturn;\n\t\t\t\t\t}else{\n\t\t\t\t\t\t\$('#cdown_timer').text(counter);\n\t\t\t\t\t\tif(counter == 1){\n\t\t\t\t\t\t\t\$('#div_refresh').load('" . $this->base . "/Monitoring?NH=1&refresh=ok');\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}, 1000);\n\t\t\t});\n\t\t\t</script>";
         }
     }
@@ -640,13 +640,13 @@ class Servers_AppAdmin
         $server_ip = $row['server_ip'];
         $ssh_port = $row['ssh_port'];
         $http_broadcast_port = $row['http_broadcast_port'];
-        $pwd = _obf_0D13231A3D06231D2E0915212A173318050804182F1322($row['ssh_password']);
+        $pwd = legacy_decode_server_credential($row['ssh_password']);
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Fix no clients connect for server: ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
+        echo panel_open('Fix no clients connect for server: ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
         $ssh = new Net_SSH2($server_ip, $ssh_port);
         if( !$ssh->login('root', $pwd) ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
+            exit( render_alert('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
         }
         $ssh->exec(' wget -t 5 -O /tmp/GeoLite2.mmdb  http://localhost/uploads/GeoLite2.mmdb');
         $size = intval($ssh->exec(' du  /tmp/GeoLite2.mmdb | cut -f1'));
@@ -656,11 +656,11 @@ class Servers_AppAdmin
             $size2 = intval($ssh->exec(' du  ' . $this->path . 'GeoLite2.mmdb | cut -f1'));
             if( $size2 < 3000 ) 
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("<h3>Error: Failed to update GeoLite2.mmdb. Your server is Down Now!!!<br/>\n\t\t\t\tContact us now.</h3>", 'danger');
+                echo render_alert("<h3>Error: Failed to update GeoLite2.mmdb. Your server is Down Now!!!<br/>\n\t\t\t\tContact us now.</h3>", 'danger');
             }
             else
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h3>Problem fixed.</h3>');
+                echo render_alert('<h3>Problem fixed.</h3>');
             }
         }
         else
@@ -668,11 +668,11 @@ class Servers_AppAdmin
             $size = intval($ssh->exec(' du  ' . $this->path . 'GeoLite2.mmdb | cut -f1'));
             if( $size < 3000 ) 
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("<h3>Error: Failed to update GeoLite2.mmdb. Your server is Down Now!!!<br/>\n\t\t\t\tContact us now.</h3>", 'danger');
+                echo render_alert("<h3>Error: Failed to update GeoLite2.mmdb. Your server is Down Now!!!<br/>\n\t\t\t\tContact us now.</h3>", 'danger');
             }
         }
         $ssh->disconnect();
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function IpTables()
     {
@@ -683,19 +683,19 @@ class Servers_AppAdmin
         $server_ip = $row['server_ip'];
         $ssh_port = $row['ssh_port'];
         $http_broadcast_port = $row['http_broadcast_port'];
-        $pwd = _obf_0D13231A3D06231D2E0915212A173318050804182F1322($row['ssh_password']);
+        $pwd = legacy_decode_server_credential($row['ssh_password']);
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Flush Firewall: ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
+        echo panel_open('Flush Firewall: ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
         $ssh = new Net_SSH2($server_ip, $ssh_port);
         if( !$ssh->login('root', $pwd) ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
+            exit( render_alert('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
         }
         $config = $ssh->exec(' csf -tf ');
         $config = $ssh->exec('iptables -F');
         $ssh->disconnect();
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Success. (' . $config . ')</h4>', 'success');
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo render_alert('<h4>Success. (' . $config . ')</h4>', 'success');
+        echo panel_close();
     }
     public function CleanAll()
     {
@@ -706,13 +706,13 @@ class Servers_AppAdmin
         $server_ip = $row['server_ip'];
         $ssh_port = $row['ssh_port'];
         $http_broadcast_port = $row['http_broadcast_port'];
-        $pwd = _obf_0D13231A3D06231D2E0915212A173318050804182F1322($row['ssh_password']);
+        $pwd = legacy_decode_server_credential($row['ssh_password']);
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Clean tmp, logs, streams tmp: ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
+        echo panel_open('Clean tmp, logs, streams tmp: ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
         $ssh = new Net_SSH2($server_ip, $ssh_port);
         if( !$ssh->login('root', $pwd) ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
+            exit( render_alert('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
         }
         $rep = '';
         foreach( $this->FilesToClean as $cms ) 
@@ -720,8 +720,8 @@ class Servers_AppAdmin
             $ssh->exec(' ' . $cms . ' &>/dev/null &');
         }
         $ssh->disconnect();
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Success.</h4>', 'success');
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo render_alert('<h4>Success.</h4>', 'success');
+        echo panel_close();
     }
     public function Youtube()
     {
@@ -732,21 +732,21 @@ class Servers_AppAdmin
         $server_ip = $row['server_ip'];
         $ssh_port = $row['ssh_port'];
         $http_broadcast_port = $row['http_broadcast_port'];
-        $pwd = _obf_0D13231A3D06231D2E0915212A173318050804182F1322($row['ssh_password']);
+        $pwd = legacy_decode_server_credential($row['ssh_password']);
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Update Youtube libraray: ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
+        echo panel_open('Update Youtube libraray: ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
         $ssh = new Net_SSH2($server_ip, $ssh_port);
         if( !$ssh->login('root', $pwd) ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
+            exit( render_alert('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
         }
         $ssh->exec(' sudo apt-get install -y python &>/dev/null &');
         $ssh->exec(' sudo rm -f /home/xtreamcodes/iptv_xtream_codes/bin/youtube &>/dev/null &');
         $ssh->exec(' sudo wget https://yt-dl.org/downloads/latest/youtube-dl -O /home/xtreamcodes/iptv_xtream_codes/bin/youtube &>/dev/null &');
         $ssh->exec(' sudo chmod a+rx /home/xtreamcodes/iptv_xtream_codes/bin/youtube &>/dev/null &');
         $ssh->disconnect();
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Success.</h4>', 'success');
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo render_alert('<h4>Success.</h4>', 'success');
+        echo panel_close();
     }
     public function Reboot()
     {
@@ -757,18 +757,18 @@ class Servers_AppAdmin
         $server_ip = $row['server_ip'];
         $ssh_port = $row['ssh_port'];
         $http_broadcast_port = $row['http_broadcast_port'];
-        $pwd = _obf_0D13231A3D06231D2E0915212A173318050804182F1322($row['ssh_password']);
+        $pwd = legacy_decode_server_credential($row['ssh_password']);
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Reboot server : ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
+        echo panel_open('Reboot server : ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
         $ssh = new Net_SSH2($server_ip, $ssh_port);
         if( !$ssh->login('root', $pwd) ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
+            exit( render_alert('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
         }
         $data = $ssh->exec('reboot &>/dev/null &');
         $ssh->disconnect();
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232(' Reboot Success ');
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo render_alert(' Reboot Success ');
+        echo panel_close();
     }
     public function DiskSpace()
     {
@@ -779,13 +779,13 @@ class Servers_AppAdmin
         $server_ip = $row['server_ip'];
         $ssh_port = $row['ssh_port'];
         $http_broadcast_port = $row['http_broadcast_port'];
-        $pwd = _obf_0D13231A3D06231D2E0915212A173318050804182F1322($row['ssh_password']);
+        $pwd = legacy_decode_server_credential($row['ssh_password']);
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Disk Space for : ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
+        echo panel_open('Disk Space for : ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
         $ssh = new Net_SSH2($server_ip, $ssh_port);
         if( !$ssh->login('root', $pwd) ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
+            exit( render_alert('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
         }
         $data = $ssh->exec(' df -h');
         $ssh->disconnect();
@@ -816,7 +816,7 @@ class Servers_AppAdmin
             }
             echo '</table>';
         }
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function getFreeSpace($data)
     {
@@ -849,17 +849,17 @@ class Servers_AppAdmin
         $server_ip = $row['server_ip'];
         $ssh_port = $row['ssh_port'];
         $http_broadcast_port = $row['http_broadcast_port'];
-        $pwd = _obf_0D13231A3D06231D2E0915212A173318050804182F1322($row['ssh_password']);
+        $pwd = legacy_decode_server_credential($row['ssh_password']);
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Config file for Server Name: ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
+        echo panel_open('Config file for Server Name: ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
         $ssh = new Net_SSH2($server_ip, $ssh_port);
         if( !$ssh->login('root', $pwd) ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
+            exit( render_alert('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
         }
         $config = $ssh->exec(' cat  ' . $this->path . 'config');
         $ssh->disconnect();
-        $config = json_decode(_obf_0D1D2F29402E020A0C4009070E240127221B5B18364032(trim($config)), true);
+        $config = json_decode(legacy_decode_server_config(trim($config)), true);
         if( is_array($config) ) 
         {
             echo '<table class="table table-bordered table-hover" >';
@@ -875,9 +875,9 @@ class Servers_AppAdmin
         }
         else
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Error: config file is unreadable.</h4>', 'danger') );
+            exit( render_alert('<h4>Error: config file is unreadable.</h4>', 'danger') );
         }
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function ReloadAll()
     {
@@ -885,7 +885,7 @@ class Servers_AppAdmin
         $result = $intro->db->query('SELECT * from streaming_servers where id !=1 order by view_order ASC');
         $totrows = $intro->db->returned_rows;
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<h4 style=\'display:inline\'><i class="icon-building"></i>Reload Servers (' . $totrows . ') </h4>');
+        echo panel_open('<h4 style=\'display:inline\'><i class="icon-building"></i>Reload Servers (' . $totrows . ') </h4>');
         echo "\n\t\t<div class=\"table-responsive\">\n\t\t<table class=\"table table-hover table-bordered\" id=\"table_codes\">\n        <thead>\n\t    <tr>\n\t\t\n\t\t\t<th>#</th>\n\t\t\t<th> Server Name </th>\n\t\t\t<th> IP</th>\n\t\t\t<th> Result </th>\n\t    </tr>\n\t\t</thead>\n\t\t<tbody>";
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
@@ -932,16 +932,16 @@ class Servers_AppAdmin
                 $txt_port .= ('listen ' . $newpor . ' ssl;');
             }
         }
-        $pwd = _obf_0D13231A3D06231D2E0915212A173318050804182F1322($row['ssh_password']);
+        $pwd = legacy_decode_server_credential($row['ssh_password']);
         if( !$Bulk ) 
         {
             $this->nav();
-            echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22();
+            echo panel_open();
         }
         $ssh = new Net_SSH2($server_ip, $ssh_port);
         if( !$ssh->login('root', $pwd) ) 
         {
-            $loginRes = _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Error: Login Failed</h4>', 'danger');
+            $loginRes = render_alert('<h4>Error: Login Failed</h4>', 'danger');
             if( !$Bulk ) 
             {
                 exit( $loginRes );
@@ -959,15 +959,15 @@ class Servers_AppAdmin
             $success = false;
             $rep = $ssh->exec(' sudo echo \'' . $string_to_send . '\' > ' . $this->path . 'config && echo \'config:success\';');
             $config = @$ssh->exec(' cat  ' . $this->path . 'config');
-            $config = json_decode(_obf_0D1D2F29402E020A0C4009070E240127221B5B18364032(trim($config)), true);
+            $config = json_decode(legacy_decode_server_config(trim($config)), true);
             if( @count($config) > 8 ) 
             {
                 $success = true;
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('config update success.');
+                echo render_alert('config update success.');
             }
             else
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('config update faild. Check disk space using the command# df -h', 'danger');
+                echo render_alert('config update faild. Check disk space using the command# df -h', 'danger');
             }
         }
         if( $success || $sid == 1 ) 
@@ -988,7 +988,7 @@ class Servers_AppAdmin
                 }
             }
             $restart = $ssh->exec($this->path . 'start_services.sh &>/dev/null &');
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232(' Success ');
+            echo render_alert(' Success ');
             if( !$Bulk ) 
             {
                 echo '<a href="' . $this->base . '/index/?server=' . $sid . '#' . $sid . '" class="btn btn-success">Click here to go Back</a>';
@@ -996,7 +996,7 @@ class Servers_AppAdmin
         }
         if( !$Bulk ) 
         {
-            echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+            echo panel_close();
         }
     }
     public function ReInstall()
@@ -1008,13 +1008,13 @@ class Servers_AppAdmin
         $server_ip = $row['server_ip'];
         $ssh_port = $row['ssh_port'];
         $http_broadcast_port = $row['http_broadcast_port'];
-        $pwd = _obf_0D13231A3D06231D2E0915212A173318050804182F1322($row['ssh_password']);
+        $pwd = legacy_decode_server_credential($row['ssh_password']);
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Install Services for: ' . $row['server_name'] . ' ' . $row['server_ip'], 'warning');
+        echo panel_open('Install Services for: ' . $row['server_name'] . ' ' . $row['server_ip'], 'warning');
         $ssh = new Net_SSH2($server_ip, $ssh_port);
         if( !$ssh->login('root', $pwd) ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Error: SSH Login Failed , please check IP/PORT/Password.</h4>', 'danger') );
+            exit( render_alert('<h4>Error: SSH Login Failed , please check IP/PORT/Password.</h4>', 'danger') );
         }
         else
         {
@@ -1033,15 +1033,15 @@ class Servers_AppAdmin
             $system_os = str_replace('Description:', '', $system_os);
             $system_os = trim($system_os);
             $intro->db->query('UPDATE streaming_servers SET system_os=\'' . $system_os . '\',network_interface=\'' . $network . '\' WHERE id=' . $sid . ';');
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Security mode: legacy auto installer execution is blocked. Please use trusted manual installer.</h4>', 'danger');
-            echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+            echo render_alert('<h4>Security mode: legacy auto installer execution is blocked. Please use trusted manual installer.</h4>', 'danger');
+            echo panel_close();
             return;
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("<h4>Installation started.\n\t\t\t<br/> Please don't refresh page.\n\t\t\t<br/> Please wait .... \n\t\t\t</h4>", 'danger');
+            echo render_alert("<h4>Installation started.\n\t\t\t<br/> Please don't refresh page.\n\t\t\t<br/> Please wait .... \n\t\t\t</h4>", 'danger');
             $prog = 0;
             echo "\n\t\t\t<div id='DIV_prog_Area'>\n\t\t\t\t<div class=\"progress\">\n\t\t\t\t\t<div class=\"progress-bar progress-bar-success\" role=\"progressbar\" aria-valuenow=\"" . $prog . "\"\n\t\t\t\t\t\taria-valuemin=\"0\" aria-valuemax=\"100\" style=\"width:" . $prog . "%\">\n\t\t\t\t\t\t<span id='progress-bar-valper'>" . $prog . "</span>% Complete\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t</div>";
             echo "<script>\n\t\t\t\$(document).ready(function() {\n\t\t\t\tvar auto_refresh = setInterval(\n\t\t\t\tfunction () {\n\t\t\t\t\t\n\t\t\t\t\t\$.get( '" . $this->base . '/Progress?NH=1&id=' . $sid . "', function( result ) {\n\t\t\t\t\t\t\$('.progress-bar').css(\"width\", result + '%');\n\t\t\t\t\t\t\$('#progress-bar-valper').html(result);\n\t\t\t\t\t\tif(result == '100'){\n\t\t\t\t\t\t\twindow.location.href = '" . $this->base . '/Reload?id=' . $sid . "';\n\t\t\t\t\t\t}\n\t\t\t\t\t  \n\t\t\t\t\t});\n\t\t\t\t}, 10000);\n\t\t\t});\n\t\t\t</script>";
         }
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function Progress()
     {
@@ -1052,11 +1052,11 @@ class Servers_AppAdmin
         $server_ip = $row['server_ip'];
         $ssh_port = $row['ssh_port'];
         $http_broadcast_port = $row['http_broadcast_port'];
-        $pwd = _obf_0D13231A3D06231D2E0915212A173318050804182F1322($row['ssh_password']);
+        $pwd = legacy_decode_server_credential($row['ssh_password']);
         $ssh = new Net_SSH2($server_ip, $ssh_port);
         if( !$ssh->login('root', $pwd) ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Error: Login Failed</h4>', 'danger') );
+            exit( render_alert('<h4>Error: Login Failed</h4>', 'danger') );
         }
         $prog = $ssh->exec(' cat /tmp/intro.prog ');
         echo intval($prog);
@@ -1073,8 +1073,8 @@ class Servers_AppAdmin
         $server_ip = trim($row['server_ip']);
         $ssh_port = intval($row['ssh_port']);
         $http_broadcast_port = intval($row['http_broadcast_port']);
-        $sql_lb_user = _obf_0D13231A3D06231D2E0915212A173318050804182F1322($intro->option['sql_lb_user']);
-        $sql_lb_pass = _obf_0D13231A3D06231D2E0915212A173318050804182F1322($intro->option['sql_lb_pass']);
+        $sql_lb_user = legacy_decode_server_credential($intro->option['sql_lb_user']);
+        $sql_lb_pass = legacy_decode_server_credential($intro->option['sql_lb_pass']);
         $data = [];
         $data['host'] = $server_ip;
         $data['db_port'] = 7999;
@@ -1085,7 +1085,7 @@ class Servers_AppAdmin
         $data['server_id'] = $server_id;
         $data['main_server_id'] = 1;
         $data['pconnect'] = '0';
-        return _obf_0D2D0C3E2E35132A0B183B401A3D3B2C2314363E250122(json_encode($data));
+        return legacy_encode_server_config(json_encode($data));
     }
     public function DelForm()
     {
@@ -1101,10 +1101,10 @@ class Servers_AppAdmin
         }
         @extract($row2);
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Delete Server: ' . $server_ip . '  ' . $server_name . ' ', 'danger');
+        echo panel_open('Delete Server: ' . $server_ip . '  ' . $server_name . ' ', 'danger');
         echo "<div class=\"btn-group\" role=\"group\" aria-label=\"Delete\">\n\t\t\t\t  \n\t\t\t\t  <a class=\"btn btn-danger p_del\" id=\"delete\" href=\"" . $this->base . '/Del?id=' . $id . "&NH=1&db=1\">\n\t\t\t\t\t<i class=\"icon-cancel-circled2\"></i> Final: Delete server From database\n\t\t\t\t  </a>\n\t\t\t\t  \n\t\t\t</div>\n\t\t\t\t\n\t\t\t\t<span id=\"spin\" class='icon-spin5'></span>";
         echo '<div id=\'result\'>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\n\t\t\$('documnet').ready(function(){\n\t\t\t\$('#delete').click(function(e){\n\t\t\t\te.preventDefaults;\n\t\t\t\t\n\t\t\t\tif(!confirm('Are you sure? Delete this server?')) return false;\n\t\t\t\t\n\t\t\t\t\$('#spin').addClass('animate-spin');\n\t\t\t\t\$.get( \$(this).attr('href'), function( data ) {\n\t\t\t\t\t\$( \"#result\" ).html( data );\n\t\t\t\t\t\$('#spin').removeClass('animate-spin');\n\t\t\t\t});\n\t\t\t\treturn false;\n\t\t\t});\n\t\t\t\n\t\t});\n\t\t</script>";
     }
     public function Del()
@@ -1121,7 +1121,7 @@ class Servers_AppAdmin
         {
             exit( '<h1>Not authorized!</h1>' );
         }
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("Delete success.  \n\t\t\t <a class=\"btn btn-success\"   href=\"" . $this->base . "/index\">\n\t\t\t\t\t <i class=\"icon-left-big\"></i> Go Back\n\t\t\t\t  </a>\n\t\t");
+        echo render_alert("Delete success.  \n\t\t\t <a class=\"btn btn-success\"   href=\"" . $this->base . "/index\">\n\t\t\t\t\t <i class=\"icon-left-big\"></i> Go Back\n\t\t\t\t  </a>\n\t\t");
     }
     public function RestartStreams()
     {
@@ -1141,9 +1141,9 @@ class Servers_AppAdmin
             $allStreams[] = $myrow['stream_id'];
         }
         $stop = $x->Stop($allStreams);
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Stop Result: ' . $stop . ' ', 'info');
+        echo render_alert('Stop Result: ' . $stop . ' ', 'info');
         $start = $x->Start($allStreams);
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Start Result: ' . $start . ' ', 'info');
+        echo render_alert('Start Result: ' . $start . ' ', 'info');
     }
     public function KillCons()
     {
@@ -1167,7 +1167,7 @@ class Servers_AppAdmin
         {
             $intro->db->query('DELETE FROM `user_activity_now` WHERE server_id=' . $id . ';');
         }
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Kill Result: ' . $res . ' ', 'info');
+        echo render_alert('Kill Result: ' . $res . ' ', 'info');
     }
     public function MainInstall()
     {
@@ -1179,10 +1179,10 @@ class Servers_AppAdmin
         $ssh_password = $intro->input->post('ssh_password');
         $ssh_port = ($ssh_port == '' ? 22 : $ssh_port);
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-cog-alt"></i> Main Server Installer', 'info');
-        echo "\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doMainInstall\" enctype=\"multipart/form-data\">\n\t\t<div class=\"table-responsive\">\n\t\t" . _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Warning! The installation will remove any database on server. Please backup first!!!', 'danger') . ("\n\t\t<table class=\"table table-bordered table-hover table-striped\">\n\t\t<tr>\n\t\t\t<td>Server IPv4 : <span style='color:#ff0000'>*</span></td>\n\t\t\t<td><input  type=\"text\" name=\"server_ip\" value=\"" . $server_ip . '" size="30"> ' . $this->error('server_ip') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Server IPv6 : </td>\n\t\t\t<td><input  type=\"text\" name=\"server_ip6\" value=\"" . $server_ip6 . '" size="40"> ' . $this->error('server_ip6') . "</td>\n\t\t</tr>\n\n\t\t<tr>\n\t\t\t<td class='success'>SSH Port : <span style='color:#ff0000'>*</span></td>\n\t\t\t<td><input  type=\"text\" name=\"ssh_port\" value=\"" . $ssh_port . '" size="10"> ' . $this->error('ssh_port') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td class='success'>SSH Username : <span style='color:#ff0000'>*</span></td>\n\t\t\t<td><input type=\"text\" name=\"ssh_user\" value=\"root\" size=\"20\"> " . $this->error('ssh_user') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td class='success'>SSH Password : <span style='color:#ff0000'>*</span></td>\n\t\t\t<td><input type=\"text\" name=\"ssh_password\" value=\"\" size=\"20\"> " . $this->error('ssh_password') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td class='success'>MySQL root Password : <span style='color:#ff0000'>*</span></td>\n\t\t\t<td><input type=\"text\" name=\"mysql_password\" value=\"\" size=\"20\"> " . $this->error('mysql_password') . "\n\t\t\tPlease remember your Mysql root password carefully.</td>\n\t\t</tr>");
+        echo panel_open('<i class="icon-cog-alt"></i> Main Server Installer', 'info');
+        echo "\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doMainInstall\" enctype=\"multipart/form-data\">\n\t\t<div class=\"table-responsive\">\n\t\t" . render_alert('Warning! The installation will remove any database on server. Please backup first!!!', 'danger') . ("\n\t\t<table class=\"table table-bordered table-hover table-striped\">\n\t\t<tr>\n\t\t\t<td>Server IPv4 : <span style='color:#ff0000'>*</span></td>\n\t\t\t<td><input  type=\"text\" name=\"server_ip\" value=\"" . $server_ip . '" size="30"> ' . $this->error('server_ip') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Server IPv6 : </td>\n\t\t\t<td><input  type=\"text\" name=\"server_ip6\" value=\"" . $server_ip6 . '" size="40"> ' . $this->error('server_ip6') . "</td>\n\t\t</tr>\n\n\t\t<tr>\n\t\t\t<td class='success'>SSH Port : <span style='color:#ff0000'>*</span></td>\n\t\t\t<td><input  type=\"text\" name=\"ssh_port\" value=\"" . $ssh_port . '" size="10"> ' . $this->error('ssh_port') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td class='success'>SSH Username : <span style='color:#ff0000'>*</span></td>\n\t\t\t<td><input type=\"text\" name=\"ssh_user\" value=\"root\" size=\"20\"> " . $this->error('ssh_user') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td class='success'>SSH Password : <span style='color:#ff0000'>*</span></td>\n\t\t\t<td><input type=\"text\" name=\"ssh_password\" value=\"\" size=\"20\"> " . $this->error('ssh_password') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td class='success'>MySQL root Password : <span style='color:#ff0000'>*</span></td>\n\t\t\t<td><input type=\"text\" name=\"mysql_password\" value=\"\" size=\"20\"> " . $this->error('mysql_password') . "\n\t\t\tPlease remember your Mysql root password carefully.</td>\n\t\t</tr>");
         echo "\n\t\t<tr>\n\t\t\t<td></td>\n\t\t\t<td>\n\t\t\t\t<button type=\"submit\">\n\t\t\t\t\t<i class=\"icon-check\"></i> Start Install \n\t\t\t\t</button>\n\t\t\t</td>\n\t\t</tr>\n\t\t</table>\n\t\t</div>\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function doMainInstall()
     {
@@ -1220,15 +1220,15 @@ class Servers_AppAdmin
             exit();
         }
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22(' Start Main Server Installer ', 'success');
+        echo panel_open(' Start Main Server Installer ', 'success');
         $ssh = new Net_SSH2($server_ip, $ssh_port);
         if( !$ssh->login($ssh_user, $ssh_password) ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Error: Login Failed. Please check SSH login info.</h4>', 'danger') );
+            exit( render_alert('<h4>Error: Login Failed. Please check SSH login info.</h4>', 'danger') );
         }
         $ssh->disconnect();
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Success.</h4>', 'success');
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo render_alert('<h4>Success.</h4>', 'success');
+        echo panel_close();
     }
     public function KeyToPass()
     {
@@ -1243,10 +1243,10 @@ class Servers_AppAdmin
         $ssh_key_phrase = $intro->input->post('ssh_key_phrase');
         $ssh_port = ($ssh_port == '' ? 22 : $ssh_port);
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-cog-alt"></i>SSH Key to Password', 'info');
+        echo panel_open('<i class="icon-cog-alt"></i>SSH Key to Password', 'info');
         echo "\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doKeyToPass\" enctype=\"multipart/form-data\">\n\t\t<div class=\"table-responsive\">\n\t\t<table class=\"table table-bordered table-hover table-striped\">\n\t\t<tr>\n\t\t\t<td>Server IPv4 : <span style='color:#ff0000'>*</span></td>\n\t\t\t<td><input  type=\"text\" name=\"server_ip\" value=\"" . $server_ip . '" size="30"> ' . $this->error('server_ip') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Server IPv6 : </td>\n\t\t\t<td><input  type=\"text\" name=\"server_ip6\" value=\"" . $server_ip6 . '" size="40"> ' . $this->error('server_ip6') . "</td>\n\t\t</tr>\n\n\t\t<tr>\n\t\t\t<td class='success'>SSH Port : <span style='color:#ff0000'>*</span></td>\n\t\t\t<td><input  type=\"text\" name=\"ssh_port\" value=\"" . $ssh_port . '" size="10"> ' . $this->error('ssh_port') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td class='success'>SSH Username : <span style='color:#ff0000'>*</span></td>\n\t\t\t<td><input type=\"text\" name=\"ssh_user\" value=\"" . $ssh_user . '" size="20"> ' . $this->error('ssh_user') . "</td>\n\t\t</tr><!--\n\t\t<tr>\n\t\t\t<td class='success'>SSH Username Password : </td>\n\t\t\t<td><input type=\"text\" name=\"ssh_password\" value=\"" . $ssh_password . '" size="20"> ' . $this->error('ssh_password') . "</td>\n\t\t</tr>-->\n\t\t<tr>\n\t\t\t<td class='success'>New root Password : <span style='color:#ff0000'>*</span></td>\n\t\t\t<td><input type=\"text\" name=\"new_root_password\" value=\"" . $new_root_password . '" size="20"> ' . $this->error('new_root_password') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td class='success'>SSH Key : <span style='color:#ff0000'>*</span></td>\n\t\t\t<td><input type=\"file\" name=\"key_file\"/> " . $this->error('key_file') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td class='success'>SSH Key Phrase :</td>\n\t\t\t<td><input type=\"text\" name=\"ssh_key_phrase\" value=\"" . $ssh_key_phrase . '" size="20"> ' . $this->error('ssh_key_phrase') . "</td>\n\t\t</tr>";
         echo "\n\t\t<tr>\n\t\t\t<td></td>\n\t\t\t<td>\n\t\t\t\t<button type=\"submit\">\n\t\t\t\t\t<i class=\"icon-check\"></i> Enable root login\n\t\t\t\t</button>\n\t\t\t</td>\n\t\t</tr>\n\t\t</table>\n\t\t</div>\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function doKeyToPass()
     {
@@ -1263,33 +1263,33 @@ class Servers_AppAdmin
         {
             if( $ssh_port == 0 ) 
             {
-                $error['ssh_port'] = _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Enter SSH Port!', 'danger');
+                $error['ssh_port'] = render_alert('Enter SSH Port!', 'danger');
             }
             if( $ssh_user == '' ) 
             {
-                $error['ssh_user'] = _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Enter SSH User!', 'danger');
+                $error['ssh_user'] = render_alert('Enter SSH User!', 'danger');
             }
             if( $server_ip == '' ) 
             {
-                $error['server_ip'] = _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Enter server IP!', 'danger');
+                $error['server_ip'] = render_alert('Enter server IP!', 'danger');
             }
             if( $new_root_password == '' ) 
             {
-                $error['new_root_password'] = _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Enter New root Password!', 'danger');
+                $error['new_root_password'] = render_alert('Enter New root Password!', 'danger');
             }
             if( strlen($new_root_password) < 8 ) 
             {
-                $error['new_root_password'] = _obf_0D3D40321528110F062A0B0321102712170C15030F2232('New root Password Must be 8 chars or more AND must be Strong Password!', 'danger');
+                $error['new_root_password'] = render_alert('New root Password Must be 8 chars or more AND must be Strong Password!', 'danger');
             }
             if( !is_uploaded_file($_FILES['key_file']['tmp_name']) ) 
             {
-                $error['key_file'] = _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Please Upload SSH Key!', 'danger');
+                $error['key_file'] = render_alert('Please Upload SSH Key!', 'danger');
             }
             $this->KeyToPass();
             exit();
         }
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22(' Set Password for root ', 'success');
+        echo panel_open(' Set Password for root ', 'success');
         $key = new Crypt_RSA();
         if( $ssh_key_phrase != '' ) 
         {
@@ -1299,7 +1299,7 @@ class Servers_AppAdmin
         $ssh = new Net_SSH2($server_ip);
         if( !$ssh->login($ssh_user, $key) ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Error: Key Login Failed. Please check SSH Key/user info.</h4>', 'danger') );
+            exit( render_alert('<h4>Error: Key Login Failed. Please check SSH Key/user info.</h4>', 'danger') );
         }
         $ssh->exec(' echo -e "Y" | apt install -y sudo ');
         $ssh->exec(' sudo  sed -i \'s/#PermitRootLogin prohibit-password*/PermitRootLogin yes/\' /etc/ssh/sshd_config && sudo  sed -i \'s/#PasswordAuthentication yes*/PasswordAuthentication yes/\' /etc/ssh/sshd_config');
@@ -1308,14 +1308,14 @@ class Servers_AppAdmin
         $pwd_change = $ssh->exec(' sudo echo -e "' . $new_root_password . "\n" . $new_root_password . '" | sudo passwd root');
         if( preg_match('/successfully/i', $pwd_change) ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Success. New root Password = ' . $new_root_password . ' </h4>', 'success');
+            echo render_alert('<h4>Success. New root Password = ' . $new_root_password . ' </h4>', 'success');
         }
         else
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Failed.</h4>', 'danger');
+            echo render_alert('<h4>Failed.</h4>', 'danger');
         }
         echo '<textarea style="width:90%;height:100px">' . $pwd_change . '</textarea><hr>';
         $ssh->disconnect();
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
 }

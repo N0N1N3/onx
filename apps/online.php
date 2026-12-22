@@ -10,7 +10,7 @@ class Online_AppAdmin
     public function __construct($appname, $base, $img_path = '')
     {
         global $intro;
-        $for = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('for'));
+        $for = filter_alphanumeric($intro->input->get_post('for'));
         if( $for == 'mag' ) 
         {
             $for = 'user';
@@ -57,18 +57,18 @@ class Online_AppAdmin
         global $intro;
         global $array;
         $id = intval($intro->input->get_post('id'));
-        $for = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('for'));
+        $for = filter_alphanumeric($intro->input->get_post('for'));
         echo "<div dir=ltr>\n";
         if( $id == 0 ) 
         {
             $this->nav();
         }
         $qry = $params = $divergence = $last_ts_read = $last_ts = '';
-        $code = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('code'));
-        $fullname = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('fullname'), '{ar} ');
-        $mac = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('mac'), ':');
-        $serial = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('serial'), '.-_');
-        $order = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('order'), ':. _-');
+        $code = filter_alphanumeric($intro->input->get_post('code'));
+        $fullname = filter_alphanumeric($intro->input->get_post('fullname'), '{ar} ');
+        $mac = filter_alphanumeric($intro->input->get_post('mac'), ':');
+        $serial = filter_alphanumeric($intro->input->get_post('serial'), '.-_');
+        $order = filter_alphanumeric($intro->input->get_post('order'), ':. _-');
         $page = intval($intro->input->get_post('page'));
         $user = intval($intro->input->get_post('user'));
         $username = $intro->db->escape($intro->input->get_post('username'));
@@ -147,7 +147,7 @@ class Online_AppAdmin
             $resultnumm = $intro->db->query($SQL);
         }
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22($text . (' (' . $totalrows . ')'), ($this->was ? 'danger' : 'success'));
+        echo panel_open($text . (' (' . $totalrows . ')'), ($this->was ? 'danger' : 'success'));
         if( $id == 0 ) 
         {
             echo "\n\t\t<form action=\"\" method=\"post\" class=''>\n\t\t\t<input type=\"text\" name=\"code\" value=\"" . $code . "\" size=\"15\" placeholder=\"Code\">\n\t\t\t<input type=\"text\" name=\"serial\" value=\"" . $serial . "\" size=\"20\" placeholder=\"Serial\">\n\t\t\t<input type=\"text\" name=\"mac\" value=\"" . $mac . "\" size=\"20\" placeholder=\"Mac\">\t\t\t\n\t\t\t<input type=\"text\" name=\"user\" value=\"" . $user . "\" size=\"20\" placeholder=\"Username\">\t\t\t\n\t\t\t<input  name=\"name\" value=\"Search\" type=\"submit\" class=\"btn btn-" . (($this->was ? 'danger' : 'success')) . "\">\n\t\t</form><hr/>";
@@ -202,8 +202,8 @@ class Online_AppAdmin
         echo '</table>';
         $order = str_replace(' desc', '_desc', $order);
         $order = str_replace(' asc', '_asc', $order);
-        echo '<center>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?order=' . $order . '&for=' . $for . $params, $totalrows, $rows_per_page, $page) . '</center>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo '<center>' . render_pagination($this->base . '/index?order=' . $order . '&for=' . $for . $params, $totalrows, $rows_per_page, $page) . '</center>';
+        echo panel_close();
     }
     public function WasOnline()
     {
@@ -228,7 +228,7 @@ class Online_AppAdmin
         $servername = trim($intro->db->escape($intro->input->get_post('servername')));
         $useragent = trim($intro->db->escape($intro->input->get_post('useragent')));
         $userip = trim($intro->db->escape($intro->input->get_post('userip')));
-        $order = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('order'), ' -_.:');
+        $order = filter_alphanumeric($intro->input->get_post('order'), ' -_.:');
         $page = intval($intro->input->get_post('page'));
         $stream_id = intval($intro->input->get_post('stream_id'));
         $server_id = intval($intro->input->get_post('server_id'));
@@ -301,7 +301,7 @@ class Online_AppAdmin
         $totrows = $intro->db->returned_rows;
         $resultnumm = $intro->db->query(' select activity_id FROM ' . $table . ' uan ' . ' LEFT JOIN users usr on uan.user_id=usr.id ' . ' LEFT JOIN streams str on uan.stream_id=str.id ' . ' LEFT JOIN streaming_servers srv on uan.server_id=srv.id ' . (' where true ' . $qry . ' ' . $this->qry));
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22((($this->was ? 'Was' : 'All')) . ' Online Users' . ' (' . number_format($totalrows) . ')', ($this->was ? 'danger' : 'success'));
+        echo panel_open((($this->was ? 'Was' : 'All')) . ' Online Users' . ' (' . number_format($totalrows) . ')', ($this->was ? 'danger' : 'success'));
         echo "\n\t\t<form action=\"\" method=\"post\" class=''>\n\t\t\t<input type=\"text\" value=\"" . $user_name . "\" name=\"user_name\" size=\"15\" placeholder=\"User Name\">\n\t\t\t<input type=\"text\" value=\"" . $stream_name . '" name="stream_name" size="20" placeholder="Stream Name">';
         if( $this->admin['level'] == 1 ) 
         {
@@ -310,7 +310,7 @@ class Online_AppAdmin
         echo '<input type="text" value="' . $userip . '" name="userip" size="20" placeholder="User IP">';
         if( $this->admin['level'] == 1 ) 
         {
-            echo _obf_0D25032D2B210E1538102515291B2D08111A1816070622('restream', [
+            echo render_empty_default_select('restream', [
                 '10' => 'Users Only', 
                 '11' => 'Restreamers Only'
             ], $restream, 'All Users');
@@ -321,13 +321,13 @@ class Online_AppAdmin
         {
             echo '<th class=\'c\'>Kill</th>';
         }
-        echo "\n\t\t\t\t<th class='c'></th>\n\t\t\t\t<th class='c'>Stream " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('str.stream_display_name', 'Online', $params) . '</th>';
+        echo "\n\t\t\t\t<th class='c'></th>\n\t\t\t\t<th class='c'>Stream " . render_sort_links('str.stream_display_name', 'Online', $params) . '</th>';
         if( $this->admin['level'] == 1 ) 
         {
-            echo "\n\t\t\t\t<th class='c'>Server " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('srv.server_name', 'Online', $params) . '</th>';
+            echo "\n\t\t\t\t<th class='c'>Server " . render_sort_links('srv.server_name', 'Online', $params) . '</th>';
         }
-        echo "\n\t\t\t\t<th class='c'>UserAgent " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('uan.user_agent', 'Online', $params) . "</th>\n\t\t\t\t<th class='c'>User IP " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('uan.user_ip', 'Online', $params) . "</th>\n\t\t\t\t<th class='c'>Flag</th>\n\t\t\t\t<th class='c'>ISP " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('uan.isp', 'Online', $params) . "</th>\n\t\t\t\t<th class='c'>container " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('uan.container', 'Online', $params) . '</th>';
-        echo "\n\t\t\t\t<th class='c'>Uptime " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('date_start', 'Online', $params) . "</th>\t\n\t\t</tr>";
+        echo "\n\t\t\t\t<th class='c'>UserAgent " . render_sort_links('uan.user_agent', 'Online', $params) . "</th>\n\t\t\t\t<th class='c'>User IP " . render_sort_links('uan.user_ip', 'Online', $params) . "</th>\n\t\t\t\t<th class='c'>Flag</th>\n\t\t\t\t<th class='c'>ISP " . render_sort_links('uan.isp', 'Online', $params) . "</th>\n\t\t\t\t<th class='c'>container " . render_sort_links('uan.container', 'Online', $params) . '</th>';
+        echo "\n\t\t\t\t<th class='c'>Uptime " . render_sort_links('date_start', 'Online', $params) . "</th>\t\n\t\t</tr>";
         $pid = '';
         $now = new DateTime('now');
         $i = 0;
@@ -371,20 +371,20 @@ class Online_AppAdmin
         }
         $order = str_replace(' ', ':', $order);
         echo '</table>';
-        echo '<center>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/' . (($this->was ? 'WasOnline' : 'Online')) . ('?order=' . $order . $params), $totalrows, $rows_per_page, $page) . '</center>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo '<center>' . render_pagination($this->base . '/' . (($this->was ? 'WasOnline' : 'Online')) . ('?order=' . $order . $params), $totalrows, $rows_per_page, $page) . '</center>';
+        echo panel_close();
     }
     public function FindRestreamers($table = 'user_activity')
     {
         global $intro;
         global $array;
         $qry = $params = '';
-        $user_name = _obf_0D162C393D0808073D1A062223322C0919102C28242A11(trim($intro->input->get_post('user_name')), '@.:-_');
-        $stream_name = _obf_0D162C393D0808073D1A062223322C0919102C28242A11(trim($intro->input->get_post('stream_name')), '\]-_:\[');
-        $servername = _obf_0D162C393D0808073D1A062223322C0919102C28242A11(trim($intro->input->get_post('servername')), '-_:');
-        $useragent = _obf_0D162C393D0808073D1A062223322C0919102C28242A11(trim($intro->input->get_post('useragent')), '.');
-        $userip = _obf_0D162C393D0808073D1A062223322C0919102C28242A11(trim($intro->input->get_post('userip')), '.:-');
-        $order = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('order'), '');
+        $user_name = filter_alphanumeric(trim($intro->input->get_post('user_name')), '@.:-_');
+        $stream_name = filter_alphanumeric(trim($intro->input->get_post('stream_name')), '\]-_:\[');
+        $servername = filter_alphanumeric(trim($intro->input->get_post('servername')), '-_:');
+        $useragent = filter_alphanumeric(trim($intro->input->get_post('useragent')), '.');
+        $userip = filter_alphanumeric(trim($intro->input->get_post('userip')), '.:-');
+        $order = filter_alphanumeric($intro->input->get_post('order'), '');
         $page = intval($intro->input->get_post('page'));
         if( $user_name != '' ) 
         {
@@ -417,7 +417,7 @@ class Online_AppAdmin
         $past1day = time() - 86400;
         $result = $intro->db->query(" select GROUP_CONCAT(DISTINCT uan.user_ip),usr.username as user_name \n\t\t,str.stream_display_name as stream_name,srv.server_name,\n\t\tuan.user_agent,uan.user_ip,uan.container,uan.date_start,uan.date_end,uan.geoip_country_code,uan.isp \n\t\tFROM  " . $table . "  uan\n\t\tleft JOIN users usr on uan.user_id=usr.id\n\t\tleft JOIN streams str on uan.stream_id=str.id\n\t\tleft JOIN streaming_servers srv on uan.server_id=srv.id WHERE usr.is_restreamer=0 AND date_start>= '" . $past1day . '\'  ' . $qry . "\n\t\tGROUP BY usr.username \n\t\tHAVING COUNT(DISTINCT uan.user_ip) > 1\n\t\tORDER BY COUNT(DISTINCT uan.user_ip) DESC ");
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Users connected form different IPs in short time (Last 24 hours).' . (' (' . $totalrows . ')'), 'danger');
+        echo panel_open('Users connected form different IPs in short time (Last 24 hours).' . (' (' . $totalrows . ')'), 'danger');
         echo "\n\t\t<form action=\"\" method=\"post\" class=''>\n\t\t\t<input type=\"text\" value=\"" . $user_name . "\" name=\"user_name\" size=\"15\" placeholder=\"User Name\">\n\t\t\t<input type=\"text\" value=\"" . $stream_name . "\" name=\"stream_name\" size=\"20\" placeholder=\"Stream Name\">\n\t\t\t<input type=\"text\" value=\"" . $servername . "\" name=\"servername\" size=\"20\" placeholder=\"Server Name\">\t\t\t\n\t\t\t<input type=\"text\" value=\"" . $useragent . "\" name=\"useragent\" size=\"20\" placeholder=\"User Ggent\">\t\t\t\n\t\t\t<input type=\"text\" value=\"" . $userip . "\" name=\"userip\" size=\"20\" placeholder=\"User IP\">\t\t\t\n\t\t\t<input  name=\"name\" value=\"Search\" type=\"submit\" class=\"btn btn-" . (($this->was ? 'danger' : 'success')) . "\">\n\t\t</form><hr/>";
         echo "\n\t\t<table dir=ltr class=\"table table-bordered table-condensed table-hover\">\n            <tr>\n\t\t\t\t<th class='c'>#</th>\n\t\t\t\t<th class='c'>User</th>\n\t\t\t\t<th class='c'>Stream</th>\n\t\t\t\t<th class='c'>Server</th>\n\t\t\t\t<th class='c'>UserAgent</th>\n\t\t\t\t<th class='c'>User IP</th>\n\t\t\t\t<th class='c'>ISP</th>\n\t\t\t\t<th class='c'>container</th>\n\t\t\t\t<th class='c'>pid</th>\n\t\t\t\t<th class='c'>Start</th>\n\t\t\t\t<th class='c'>End</th>\n\t\t\t\t<th class='c'>Flag</th>\n\t\t\t\t\n\t\t</tr>";
         $pid = '';
@@ -442,7 +442,7 @@ class Online_AppAdmin
             echo "<tr>\n\t\t\t\t\t\t<td class=\"center\">" . $i . "</td>\n\t\t\t\t\t\t<td class=\"center\"><a class=\"AjaxModal\" href=\"" . $this->base . '/Online?user_name=' . $user_name . '">' . $user_name . "</a></td>\n\t\t\t\t\t\t<td class=\"c\">" . $stream_name . "</td>\n\t\t\t\t\t\t<td class=\"c\">" . $server_name . "</th>\n\t\t\t\t\t\t<td class=\"c\"><a title=\"" . $user_agent . '">' . substr($user_agent, 0, 15) . ("</a></th>\n\t\t\t\t\t\t<td class=\"c\"><a href='https://www.ip2location.com/demo/" . $user_ip . '\' target=\'_blank\' title="' . $isp . '">' . $user_ip . "</a> </th>\n\t\t\t\t\t\t<td class=\"c\">" . $isp . "</th>\n\t\t\t\t\t\t<td class=\"c\">" . $container . "</th>\n\t\t\t\t\t\t<td class=\"c\">" . $pid . "</th>\n\t\t\t\t\t\t<td class=\"c\">" . $date_start . "</th>\n\t\t\t\t\t\t<td class=\"c\">" . $ago . "</th>\n\t\t\t\t\t\t<td class=\"c\"><img src=\"") . admin_path . 'style/css/flags/blank.gif" class="flag flag-' . strtolower($geoip_country_code) . "\" /></th>\n\n\t\t\t\t\t</tr>";
         }
         echo '</table>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function UsersConnectSameIP()
     {
@@ -467,7 +467,7 @@ class Online_AppAdmin
         $result = $intro->db->query($SQL . '  order by cnt DESC');
         $resultnumm = $intro->db->query($SQL);
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22(' Abusers with more than one ip (' . $totalrows . ')', 'success');
+        echo panel_open(' Abusers with more than one ip (' . $totalrows . ')', 'success');
         echo "\n\t  <table dir=ltr class=\"table table-bordered table-condensed table-hover\">\n            <tr>\n\t\t\t\t<th class='c'>User</th>\n\t\t\t\t<th class='c'>Count</th>\n\t\t\t\t<th class='c'>Resel</th>\n\t\t\t\t<th class='c'>Stream</th>\n\t\t\t\t<th class='c'>Server</th>\n\t\t\t\t<th class='c'>UserAgent</th>\n\t\t\t\t<th class='c'></th>\n\t\t\t\t<th class='c'>IP</th>\n\t\t\t\t<th class='c'>Container</th>\n\t\t\t\t<th class='c'>Uptime</th>\n\t\t\t\t\n\t\t\t</tr>";
         $i = 0;
         $now = new DateTime('now');
@@ -489,6 +489,6 @@ class Online_AppAdmin
             echo "<tr>\n\t\t\t\t\t<td class=\"center\">" . $username . "</td>\n\t\t\t\t\t<td class=\"center\">" . $cnt . "</td>\n\t\t\t\t\t<td class='c'>" . $admin . "</td>\n\t\t\t\t\t<td class=\"c\">" . $stream_display_name . "</td>\n                     <td class=\"c\">" . $server_id . "</th>\n                     <td class=\"c\"><a title=\"" . $user_agent . '">' . substr($user_agent, 0, 15) . "</a></th>\n\t\t\t\t\t <td class=\"c\"><img src=\"" . admin_path . 'style/css/flags/blank.gif" class="flag flag-' . strtolower($geoip_country_code) . ("\" /></th>\n                     <td class=\"c\"><a href='https://www.ip-tracker.org/locator/ip-lookup.php?ip=" . $user_ip . '\' target=\'_blank\' title="' . $isp . '">' . $user_ip . "</a> </th>\n                     <td class=\"c\">" . $container . "</th>\n                     <td class=\"c\">" . $ago . "</th>\n\t\t </tr>");
         }
         echo '</table>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
 }

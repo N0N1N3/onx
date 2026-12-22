@@ -46,7 +46,7 @@ class Codes_mini_AppAdmin
     {
         global $intro;
         global $sess_admin;
-        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . "/index\">\r\n\t\t\t<icon class=\"icon-list\"> ") . $intro->lang['codes_appname'] . "</icon>\r\n\t\t</a> \r\n\t\t\r\n\t\t</div>";
+        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\">\r\n\t\t\t<icon class=\"icon-list\"> ") . $intro->lang['codes_appname'] . "</icon>\r\n\t\t</a> \r\n\t\t\r\n\t\t</div>";
     }
     public function index()
     {
@@ -147,12 +147,12 @@ class Codes_mini_AppAdmin
         $totrows = $intro->db->returned_rows;
         $sql_all_rows = $intro->db->query('SELECT id from ' . PREFIX . '_codes ' . (' where true ' . $this->qry_admin . ' ' . $qry . ' '));
         $totalrows = $intro->db->returned_rows;
-        echo "\r\n\t\t<fieldset>\r\n\t\t<legend><i class=\"icon-search\"></i>Search</legend>\r\n\t\t<form action=\"\" method=\"GET\">\r\n\t\t\t<table class=\"table table-bordered table-condensed\">\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Code:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"code\" value=\"" . $code . "\" size=\"20\" placeholder='code' autofocus></td>\r\n\t\t\t\t\t<td>Fullname:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"fullname\" value=\"" . $fullname . "\" size=\"15\" placeholder=Fullname></td>\r\n\t\t\t\t\t<td>Input:</td>\r\n\t\t\t\t\t<td>" . _obf_0D3114132D0E1B5C14292309230C3F01222903383B2811('inputBy', $this->inputBy, $inputBy, 'All', '') . "</td>\r\n\t\t\t\t</tr>\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Days: </td>\r\n\t\t\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period', _obf_0D322A5B141A102E2824032B03230A35140306272F2F11(), $period, 'ALL Months') . "</td>\r\n\t\t\t\t\t<td>Rseller:</td>\r\n\t\t\t\t\t<td>" . form_resellers('adminid', $adminid, 'All Resellers') . ("</td>\r\n\t\t\t\t\t<td>TransID</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"transid\" value=\"" . $transid . "\" size=\"15\" placeholder=TransID></td>\r\n\t\t\t\t\t\r\n\t\t\t\t</tr>\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>MAC:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"mac\" value=\"" . $mac . "\" size=\"15\" placeholder=MAC></td>\r\n\t\t\t\t\t<td>Serial:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"serial\" value=\"" . $serial . "\" size=\"15\" placeholder=Serial></td>\r\n\t\t\t\t\t<td>Username:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"username\" value=\"" . $username . "\" size=\"15\" placeholder='Username (use * for wildcards)'></td>\r\n\t\t\t\t\t\r\n\t\t\t\t\t<!--<td>Status:</td>\r\n\t\t\t\t\t<td>") . _obf_0D3114132D0E1B5C14292309230C3F01222903383B2811('status', $intro->status, -1) . ("</td>-->\r\n\t\t\t\t</tr>\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Mobile:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"mobile\" value=\"" . $mobile . "\" size=\"20\" placeholder='Mobile'></td>\r\n\t\t\t\t\t<td>Notes:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"notes\" value=\"" . $notes . "\" size=\"20\" placeholder=Notes></td>\r\n\t\t\t\t\t<td><input type=\"submit\" class=\"btn btn-success\" value=\" Search! \" class='btn btn-default'></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t</tr>\r\n\t\t\t</table>\r\n\t\t\t<input type=\"hidden\" name=\"status\" value=\"" . $status . "\">\r\n\t\t</form>\r\n\t\t</fieldset>");
+        echo "\r\n\t\t<fieldset>\r\n\t\t<legend><i class=\"icon-search\"></i>Search</legend>\r\n\t\t<form action=\"\" method=\"GET\">\r\n\t\t\t<table class=\"table table-bordered table-condensed\">\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Code:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"code\" value=\"" . $code . "\" size=\"20\" placeholder='code' autofocus></td>\r\n\t\t\t\t\t<td>Fullname:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"fullname\" value=\"" . $fullname . "\" size=\"15\" placeholder=Fullname></td>\r\n\t\t\t\t\t<td>Input:</td>\r\n\t\t\t\t\t<td>" . render_array_select('inputBy', $this->inputBy, $inputBy, 'All', '') . "</td>\r\n\t\t\t\t</tr>\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Days: </td>\r\n\t\t\t\t\t<td>" . render_empty_default_select('period', available_periods(), $period, 'ALL Months') . "</td>\r\n\t\t\t\t\t<td>Rseller:</td>\r\n\t\t\t\t\t<td>" . form_resellers('adminid', $adminid, 'All Resellers') . ("</td>\r\n\t\t\t\t\t<td>TransID</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"transid\" value=\"" . $transid . "\" size=\"15\" placeholder=TransID></td>\r\n\t\t\t\t\t\r\n\t\t\t\t</tr>\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>MAC:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"mac\" value=\"" . $mac . "\" size=\"15\" placeholder=MAC></td>\r\n\t\t\t\t\t<td>Serial:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"serial\" value=\"" . $serial . "\" size=\"15\" placeholder=Serial></td>\r\n\t\t\t\t\t<td>Username:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"username\" value=\"" . $username . "\" size=\"15\" placeholder='Username (use * for wildcards)'></td>\r\n\t\t\t\t\t\r\n\t\t\t\t\t<!--<td>Status:</td>\r\n\t\t\t\t\t<td>") . render_array_select('status', $intro->status, -1) . ("</td>-->\r\n\t\t\t\t</tr>\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Mobile:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"mobile\" value=\"" . $mobile . "\" size=\"20\" placeholder='Mobile'></td>\r\n\t\t\t\t\t<td>Notes:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"notes\" value=\"" . $notes . "\" size=\"20\" placeholder=Notes></td>\r\n\t\t\t\t\t<td><input type=\"submit\" class=\"btn btn-success\" value=\" Search! \" class='btn btn-default'></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t</tr>\r\n\t\t\t</table>\r\n\t\t\t<input type=\"hidden\" name=\"status\" value=\"" . $status . "\">\r\n\t\t</form>\r\n\t\t</fieldset>");
         if( $qry == '' ) 
         {
             exit( '' );
         }
-        echo "\r\n\t\t<fieldset><legend><i class=\"icon-list\"></i> " . $intro->lang['codes_cur'] . (' (' . $totalrows . ")</legend>\r\n\t\t") . (($intro->input->get('msg') == 'renew_success' ? _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Code [' . $code . '] Renew Success!', 'success') : '')) . "\r\n\t\t" . (($intro->input->get('msg') == 'renew_fail' ? _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Failed: ' . $intro->input->get('fail'), 'danger') : '')) . "\r\n\t\t<table class=\"DataTable table-striped table-bordered table-condensed\" id=\"table_codes\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>ID " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('id', 'index') . " </th>\r\n\t\t\t<th>" . $intro->lang['codes_fullname'] . ' ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('fullname', 'index') . " </th>\r\n\t\t\t<th> </th>\r\n\t\t\t<th>" . $intro->lang['codes_code'] . '  </th>';
+        echo "\r\n\t\t<fieldset><legend><i class=\"icon-list\"></i> " . $intro->lang['codes_cur'] . (' (' . $totalrows . ")</legend>\r\n\t\t") . (($intro->input->get('msg') == 'renew_success' ? render_alert('Code [' . $code . '] Renew Success!', 'success') : '')) . "\r\n\t\t" . (($intro->input->get('msg') == 'renew_fail' ? render_alert('Failed: ' . $intro->input->get('fail'), 'danger') : '')) . "\r\n\t\t<table class=\"DataTable table-striped table-bordered table-condensed\" id=\"table_codes\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>ID " . render_sort_links('id', 'index') . " </th>\r\n\t\t\t<th>" . $intro->lang['codes_fullname'] . ' ' . render_sort_links('fullname', 'index') . " </th>\r\n\t\t\t<th> </th>\r\n\t\t\t<th>" . $intro->lang['codes_code'] . '  </th>';
         if( $username != '' ) 
         {
             echo '<th>Username</th>';
@@ -243,7 +243,7 @@ class Codes_mini_AppAdmin
         }
         echo "</tbody>\r\n\t\t\t</table>";
         $order = str_replace(' ', ':', $order);
-        echo '<center>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?' . $params, $totalrows, $rows_per_page, $page) . '</center>';
+        echo '<center>' . render_pagination($this->base . '/index?' . $params, $totalrows, $rows_per_page, $page) . '</center>';
         echo '</fieldset>';
         if( $this->admin['level'] == 1 ) 
         {
@@ -404,12 +404,12 @@ class Codes_mini_AppAdmin
         }
         $date_expire = ($date_expire != '' ? date('Y-m-d', $date_expire) : '-');
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Debug code: ' . $code);
+        echo panel_open('Debug code: ' . $code);
         echo "<table class=\"table table-striped table-bordered\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td class='info'>Fullname:</td>\r\n\t\t\t\t<td>" . $fullname . "</td>\r\n\t\t\t\t<td class='info'>Adminid:</td>\r\n\t\t\t\t<td>" . $adminid . "</td>\r\n\t\t\t\t<td class='info'>TransID:</td>\r\n\t\t\t\t<td>" . $transid . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\t\t\r\n\t\t\t\t<td class='info'>Days:</td>\r\n\t\t\t\t<td>" . $days . "</td>\r\n\t\t\t\t<td class='info'>Date Expire</td>\r\n\t\t\t\t<td>" . $date_expire . "</td>\t\r\n\t\t\t\t<td class='info'>Status:</td>\r\n\t\t\t\t<td><span class='label label-" . $label . '\'>' . $intro->status[$status] . ' ' . (($code_replaced != '' ? '<br/>' . $code_replaced : '')) . ("</span></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\t\t\t\t\r\n\t\t\t\t<td class='info'>MAC</td>\r\n\t\t\t\t<td>" . $mac . "</td>\r\n\t\t\t\t<td class='info'>Serial</td>\r\n\t\t\t\t<td>" . $serial . "</td>\r\n\t\t\t\t<td class='info'>Last Update</td>\r\n\t\t\t\t<td>" . $last_update . "</td>\r\n\t\t\t</tr>\r\n\t\t</table>");
         echo "<div class=\"btn-group\" role=\"group\" aria-label=\"Basic example\">\r\n\t\t\t\t  <button id='refresh_bug' type=\"button\" class=\"btn btn-primary\">Refresh Logs</button>\r\n\t\t\t\t</div><span id=\"spin\" class='icon-spin5'></span>";
         $this->getBug($code, $mac, $serial, $inputBy, $userid);
         echo '</div>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\r\n\t\t\$('documnet').ready(function(){\r\n\t\t\t\$('#refresh_bug').click(function(){\r\n\t\t\t\t\$('#spin').addClass('animate-spin');\r\n\t\t\t\t\$.get( \"" . $this->base . '/getBug?NH=1&code=' . $code . '&inputBy=' . $inputBy . '&sn=' . $serial . '&mac=' . $mac . '&userid=' . $userid . "\", function( data ) {\r\n\t\t\t\t\t\$( \"#result\" ).html( data );\r\n\t\t\t\t\t\$('#spin').removeClass('animate-spin');\r\n\t\t\t\t});\r\n\t\t\t});\r\n\t\t\t\r\n\t\t});\r\n\t\t</script>";
     }
     public function getBug($code = '', $mac = '', $sn = '', $inputBy = 0, $userid = 0)
@@ -449,7 +449,7 @@ class Codes_mini_AppAdmin
             $result = $intro->db->query('SELECT * from ' . PREFIX . ('_logs where serial=\'' . $sn . '\' order by id desc'));
         }
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Logs (' . $totalrows . ')');
+        echo panel_open('Logs (' . $totalrows . ')');
         echo "\r\n\t\tB = Block IP\r\n\t\t<table dir=ltr border=\"1\" align=\"center\" width=\"100%\" cellspacing=\"1\" bordercolor=\"#808080\" style=\"border-collapse: collapse\">\r\n            <tr>\r\n\t\t\t\t<th>ID</th>\r\n\t\t\t\t<th>Ver</th>\r\n\t\t\t\t<th>Resel</th>\r\n\t\t\t\t<th>Date</th>\r\n\t\t\t\t<th>Code</th>\r\n\t\t\t\t<th>Serial</th>\r\n\t\t\t\t<th>Mac</th>\r\n\t\t\t\t<th>IP</th>\r\n\t\t\t\t<th>Log</th>\r\n\t\t\t\t<th>UserAgent</th>\r\n\t    </tr>";
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
@@ -472,9 +472,9 @@ class Codes_mini_AppAdmin
             echo '<tr class="' . $BG . "\">\r\n\t\t\t\t\t<td class=\"center\">" . $id . "</td>\r\n\t\t\t\t\t<td class=\"center\">" . $ver . "</td>\r\n\t\t\t\t\t<td class=\"center\">" . $array['admins'][$adminid] . "</td>\r\n                     <td class=\"center\">" . $dtime . "</th>\r\n                     <td class=\"center\">" . $code . "</th>\r\n                     <td class=\"center\">" . $serial . "</th>\r\n                     <td class=\"center\">" . $mac . "</th>\r\n                     <td class=\"center\"><a href='http://ipinfo.io/" . $ip . '\' target=\'_blank\'>' . $ip . "</a></th>\r\n                     <td>" . $thelog . "</th>     \r\n                     <td>" . $uagent . "</th>     \r\n\t\t </tr>";
         }
         echo '</table>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         $sql = $intro->db->query('SELECT * FROM `client_logs` where user_id=' . $userid . ' ' . ' group by client_status order by id desc LIMIT 50');
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<span class=\'icon-list\'></span>Xtream Clients Logs Userid: ' . $userid, 'primary');
+        echo panel_open('<span class=\'icon-list\'></span>Xtream Clients Logs Userid: ' . $userid, 'primary');
         echo "\r\n\t\t<table class=\"table table-condensed table-bordered table-hover\">\r\n\t\t\t<tr>\r\n\t\t\t\t<th>ID</th>\r\n\t\t\t\t<th>Stream</th>\r\n\t\t\t\t\r\n\t\t\t\t<th>Status</th>\r\n\t\t\t\t<th>Query</th>\r\n\t\t\t\t<th>Agent</th>\r\n\t\t\t\t<th>IP</th>\r\n\t\t\t\t<th>Date</th>\r\n\t\t\t\t<th>Count</th>\r\n\t\t\t</tr>";
         $i = 0;
         while( $row = $intro->db->fetch_assoc($sql) ) 
@@ -484,7 +484,7 @@ class Codes_mini_AppAdmin
             echo "<tr>\r\n\t\t\t\t<td class=\"center\">" . $id . "</td>\r\n\t\t\t\t<td class=\"center\">" . $stream_id . "</td>\r\n\t\t\t\t<td class=\"center\">" . $client_status . "</th>\r\n\t\t\t\t<td class=\"center\">" . $query_string . "</th>\r\n\t\t\t\t<td class=\"center\">" . $user_agent . "</th>\r\n\t\t\t\t<td class=\"center\"><a href='https://cmyip.com/search-ip.php?ip=" . $ip . '\' target=\'_blank\'>' . $ip . "</a></th>\r\n\t\t\t\t<td class=\"center\">" . @date('Y-m-d H:i:s', $date) . ("</th>\r\n\t\t\t\t<td>" . $cnt . "</th>     \r\n\t\t\t\t\t\r\n\t\t\t</tr>");
         }
         echo '</table>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function RenewCode()
     {
@@ -528,7 +528,7 @@ class Codes_mini_AppAdmin
         {
             exit( 'Contact admin to set you cost for (' . $period . ') Months.' );
         }
-        $bal = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($adminid);
+        $bal = calculate_admin_balance($adminid);
         if( $bal < $cost ) 
         {
             exit( 'Insufficient balance. Your balance is: ' . $bal . '.' );
@@ -544,16 +544,16 @@ class Codes_mini_AppAdmin
         {
             if( $this->admin['level'] != 1 ) 
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Sorry: you can\'t renew Free Days. It\'s not allowed.', 'danger');
+                echo render_alert('Sorry: you can\'t renew Free Days. It\'s not allowed.', 'danger');
                 exit();
             }
             $days = $period - 100;
-            $new_end = _obf_0D1E0F36162C3B153E080E40155C280D0A052340013701($cur_date, 'day', $days, 'Y-m-d');
+            $new_end = adjust_date($cur_date, 'day', $days, 'Y-m-d');
             echo (string)$new_end;
         }
         else
         {
-            $new_end = _obf_0D1E0F36162C3B153E080E40155C280D0A052340013701($cur_date, 'month', $period, 'Y-m-d');
+            $new_end = adjust_date($cur_date, 'month', $period, 'Y-m-d');
             echo (string)$new_end;
         }
     }
@@ -571,10 +571,10 @@ class Codes_mini_AppAdmin
         if( in_array($period, $this->free) ) 
         {
             $days = $period - 100;
-            $new_end = _obf_0D1E0F36162C3B153E080E40155C280D0A052340013701($this->cur_date, 'day', $days, 'Y-m-d');
+            $new_end = adjust_date($this->cur_date, 'day', $days, 'Y-m-d');
             return $new_end;
         }
-        $new_end = _obf_0D1E0F36162C3B153E080E40155C280D0A052340013701($this->cur_date, 'month', $period, 'Y-m-d');
+        $new_end = adjust_date($this->cur_date, 'month', $period, 'Y-m-d');
         return $new_end;
     }
 }

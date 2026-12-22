@@ -48,7 +48,7 @@ class StreamsEdit
             if( $stream_status == 0 ) 
             {
                 $txt_status = '<icon class=icon-globe style=color:green></icon>';
-                $elapsed_time = _obf_0D10361F073B102D294032060E21400727331210083132($stream_started);
+                $elapsed_time = elapsed_time_label($stream_started);
             }
             else if( $stream_status == 1 ) 
             {
@@ -70,7 +70,7 @@ class StreamsEdit
     {
         global $intro;
         global $array;
-        echo "\n\t\t<table class=\"DataTables table table-bordered table-hover table-striped table-condensed\" id='table-1'>\n        <thead>\n\t    <tr>\n\t\t\t<th>#</th>\n\t\t\t<th> </th>\n\t\t\t<th>ID " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('id', 'index', $params) . "</th>\n\t\t\t<th>Channel Names</th>\n\t\t\t<th>Logo</th>\n\t\t\t<th>Time</th>\n\t\t\t<th>Server</th>\n\t\t\t<th>Cur Source</th>\n\t\t\t<th>Users</th>\n\t\t\t<th> </th>\n\t\t\t<th>Codec</th>\n\t\t\t<th>" . $intro->lang['options'] . "</th>\n\t    </tr>\n\t\t</thead>\n\t\t\n\t\t<tbody>";
+        echo "\n\t\t<table class=\"DataTables table table-bordered table-hover table-striped table-condensed\" id='table-1'>\n        <thead>\n\t    <tr>\n\t\t\t<th>#</th>\n\t\t\t<th> </th>\n\t\t\t<th>ID " . render_sort_links('id', 'index', $params) . "</th>\n\t\t\t<th>Channel Names</th>\n\t\t\t<th>Logo</th>\n\t\t\t<th>Time</th>\n\t\t\t<th>Server</th>\n\t\t\t<th>Cur Source</th>\n\t\t\t<th>Users</th>\n\t\t\t<th> </th>\n\t\t\t<th>Codec</th>\n\t\t\t<th>" . $intro->lang['options'] . "</th>\n\t    </tr>\n\t\t</thead>\n\t\t\n\t\t<tbody>";
     }
     public function getCurSourceNum($stream_source, $cur)
     {
@@ -134,7 +134,7 @@ class StreamsEdit
         if( $stream_status == 0 ) 
         {
             $txt_status = '<icon class="icon-globe" style=\'color:green;\'></icon>';
-            $elapsed_time = ($stream_started != '' ? _obf_0D10361F073B102D294032060E21400727331210083132($stream_started) : '-');
+            $elapsed_time = ($stream_started != '' ? elapsed_time_label($stream_started) : '-');
         }
         else if( $stream_status == 1 && $on_demand == 0 ) 
         {

@@ -30,18 +30,18 @@ class IntroInvoice
         $date = date('Y-m-d H:i:s');
         if( $adminid == 0 ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Unknown Reseller ID.', 'danger');
+            echo render_alert('Error: Unknown Reseller ID.', 'danger');
             exit();
         }
         if( $period == 0 ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: please choose period.', 'danger');
+            echo render_alert('Error: please choose period.', 'danger');
             exit();
         }
         $p = new IntroPerms('CheckCost', $adm, $this->num, $period, $this->package);
         if( $p->error != '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232($p->error, 'danger');
+            echo render_alert($p->error, 'danger');
             exit();
         }
         if( $this->isPackage ) 
@@ -63,7 +63,7 @@ class IntroInvoice
             $data['dateadded'] = $date;
             $data['Notes'] = $this->notes;
             $intro->db->insert(PREFIX . '_trans', $data);
-            _obf_0D2B32145C223B0E151F22302C132E2A0A0539333E3722($adminid, $p->TotalCost, '-');
+            adjust_admin_balance($adminid, $p->TotalCost, '-');
             return $intro->db->insert_id();
         }
         $this->inv_total_cost = $p->TotalCost;

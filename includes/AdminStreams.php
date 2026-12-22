@@ -46,10 +46,10 @@ class AdminStreams
         $et = intval($intro->input->get_post('et'));
         $tvr = intval($intro->input->get_post('tvr'));
         $this->nav();
-        echo _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911();
+        echo take_flash_message();
         if( $intro->input->get('from') == 'edit' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4> Stream id (' . $intro->input->get_post('id') . (") updated successfully. \n\t\t\t\t<a class='btn btn-default RestartStreamSingle' href=\"" . $this->base . '/RestartCycle?NH=1&id=') . intval($intro->input->get_post('id')) . "\" OnCLick='return false;'>Click to Restart Stream</a>  \n\t\t\t\t<span id='span_single_status'></span></h4>", 'success');
+            echo render_alert('<h4> Stream id (' . $intro->input->get_post('id') . (") updated successfully. \n\t\t\t\t<a class='btn btn-default RestartStreamSingle' href=\"" . $this->base . '/RestartCycle?NH=1&id=') . intval($intro->input->get_post('id')) . "\" OnCLick='return false;'>Click to Restart Stream</a>  \n\t\t\t\t<span id='span_single_status'></span></h4>", 'success');
         }
         $qry = ' WHERE s.type=' . $this->type;
         if( $rs == 1 ) 
@@ -153,8 +153,8 @@ class AdminStreams
         $totrows = $intro->db->returned_rows;
         $sql_all_rows = $intro->db->query('SELECT id from streams s' . (' ' . $JOIN . ' `streams_sys` sys ON s.id=sys.stream_id ') . ('  ' . $qry . ' '));
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="' . $this->app_icon . '"></i> ' . $this->app_name . ' (' . $totalrows . ')', $this->app_color);
-        echo "\n\t\t\n\t\t<fieldset>\n\t\t\t<form action=\"\" method=\"post\">\n\t\t\t\tServer:<br/>\n\t\t\t\t" . _obf_0D31033702041D1F0B1015180339183714070C36032811('server[]', $server) . ("\n\t\t\t\t<hr>\n\t\t\t\t<input type=\"text\" name=\"ids\" value=\"" . $ids . "\" placeholder=\"IDs\" size=\"15\">\n\t\t\t\t<input type=\"text\" name=\"stream_display_name\" value=\"" . $stream_display_name . "\" placeholder=\"Stream Name\" size=\"30\">\n\t\t\t\t\n\t\t\t\t") . _obf_0D3114132D0E1B5C14292309230C3F01222903383B2811('stream_status', $this->array_stream_status, $stream_status, 'Stream Status', '') . ("\n\t\t\t\t\n\t\t\t\t<input type=\"text\" name=\"source\" value=\"" . $source . "\" placeholder=\"Stream Source\" size=\"20\">\n\t\t\t\t<input type=\"text\" name=\"stream_icon\" value=\"" . $stream_icon . "\" placeholder=\"Icon\" size=\"20\">\n\t\t\t\t") . _obf_0D311A13371B215B013B112303362D1032353D2E344022('category_id', 'ALL Categories', 'stream_categories', 0, 'id', 'category_name', 'where category_type=\'live\'', 'order by category_name ASC', 'chosen') . "\n\t\t\t\t<input name=\"name\" value=\" Search \" type=\"submit\">\n\t\t\t</form>\n\t\t</fieldset>";
+        echo panel_open('<i class="' . $this->app_icon . '"></i> ' . $this->app_name . ' (' . $totalrows . ')', $this->app_color);
+        echo "\n\t\t\n\t\t<fieldset>\n\t\t\t<form action=\"\" method=\"post\">\n\t\t\t\tServer:<br/>\n\t\t\t\t" . render_server_multiselect('server[]', $server) . ("\n\t\t\t\t<hr>\n\t\t\t\t<input type=\"text\" name=\"ids\" value=\"" . $ids . "\" placeholder=\"IDs\" size=\"15\">\n\t\t\t\t<input type=\"text\" name=\"stream_display_name\" value=\"" . $stream_display_name . "\" placeholder=\"Stream Name\" size=\"30\">\n\t\t\t\t\n\t\t\t\t") . render_array_select('stream_status', $this->array_stream_status, $stream_status, 'Stream Status', '') . ("\n\t\t\t\t\n\t\t\t\t<input type=\"text\" name=\"source\" value=\"" . $source . "\" placeholder=\"Stream Source\" size=\"20\">\n\t\t\t\t<input type=\"text\" name=\"stream_icon\" value=\"" . $stream_icon . "\" placeholder=\"Icon\" size=\"20\">\n\t\t\t\t") . render_database_select('category_id', 'ALL Categories', 'stream_categories', 0, 'id', 'category_name', 'where category_type=\'live\'', 'order by category_name ASC', 'chosen') . "\n\t\t\t\t<input name=\"name\" value=\" Search \" type=\"submit\">\n\t\t\t</form>\n\t\t</fieldset>";
         $edit->TableStart($params);
         $i = 0;
         while( $row = $intro->db->fetch_assoc($result) ) 
@@ -164,8 +164,8 @@ class AdminStreams
         }
         echo "</tbody>\n\t\t</table>\n\t\t</div>";
         $order = str_replace(' ', ':', $order2);
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
-        echo '<center>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?&amp;order=' . $order . $params, $totalrows, $rows_per_page, $page) . '</center>';
+        echo panel_close();
+        echo '<center>' . render_pagination($this->base . '/index?&amp;order=' . $order . $params, $totalrows, $rows_per_page, $page) . '</center>';
         echo '</fieldset>';
         $edit->JavaScript();
         echo "<script>\n\t\t\$(\"#category_id\").addClass('chosen').chosen({search_contains: true});\n\t\t</script>";
@@ -224,7 +224,7 @@ class AdminStreams
         }
         else
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232("<h3>Please set: User/Pass to Play Streams <br/>Go to \n\t\t\t<a href=\"" . $intro->app_url('options', 'index', '#userToPlayStrm') . "\">Tools-> Codes Options</a>\n\t\t\t<br/> First create username from <a href=\"" . $intro->app_url('users', 'Form', '?t=add') . "\">Users</a> with 5 connections for HLS\n\t\t\t<br/> This user will be used to play streams.\n\t\t\t<br>Then set: User/Pass to Play Streams from Streams List</h3>", 'danger') );
+            exit( render_alert("<h3>Please set: User/Pass to Play Streams <br/>Go to \n\t\t\t<a href=\"" . $intro->app_url('options', 'index', '#userToPlayStrm') . "\">Tools-> Codes Options</a>\n\t\t\t<br/> First create username from <a href=\"" . $intro->app_url('users', 'Form', '?t=add') . "\">Users</a> with 5 connections for HLS\n\t\t\t<br/> This user will be used to play streams.\n\t\t\t<br>Then set: User/Pass to Play Streams from Streams List</h3>", 'danger') );
         }
         echo "<html>\n\t\t<head>\n\t\t<script src=\"https://cdn.jsdelivr.net/npm/hls.js@latest\"></script>\n\t\t</head>\n\t\t<body>\n\t\t<video id=\"video\" width=\"100%\" height=\"100%\" controls></video>\n\t\t<script>\n\t\tvar video = document.getElementById('video');\n\t\tif(Hls.isSupported()) {\n\t\t\tvar hls = new Hls();\n\t\t\thls.loadSource('" . $host . "');\n\t\t\thls.attachMedia(video);\n\t\t\thls.on(Hls.Events.MANIFEST_PARSED,function() {video.play();});\n\t\t}\n\t\t</script>\n\t\t</body>\n\t\t</html>";
     }
@@ -334,7 +334,7 @@ class AdminStreams
             $btn['img_icon'] = 'icon-floppy';
             $btn['action'] = 'doEdit';
             $stream_source = json_decode($stream_source, true);
-            $stream_servers = _obf_0D3B0A102B29073D0C153B282D0C1D183D1E3D27320122($id);
+            $stream_servers = stream_server_ids($id);
             $sql2 = $intro->db->query('SELECT on_demand FROM `streams_sys` where stream_id=\'' . $id . '\' LIMIT 1');
             $row2 = $intro->db->fetch_assoc($sql2);
             @extract($row2);
@@ -391,17 +391,17 @@ class AdminStreams
         {
             echo "\n\t\t<script>var base = '" . $intro->app_url('movies', 'brws') . "/'; var type='created';</script>\n\t\t<link rel=\"stylesheet\" href=\"" . admin_path . "style/tree/proton/proton.min.css\">\n\t\t<script src=\"" . admin_path . "style/tree/jstree.min.js\"></script>\n\t\t<script src=\"" . admin_path . 'style/js/vod.js?v=2"></script>';
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="' . $this->app_icon . '"></i> ' . $btn['legend_name'] . ' ', $this->app_color);
+        echo panel_open('<i class="' . $this->app_icon . '"></i> ' . $btn['legend_name'] . ' ', $this->app_color);
         $star = '<span style=\'color:#ff0000\'>*</span>';
-        echo "\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\" >\n\t\t\n\t\t" . _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911() . "\n\t\t<table class=\"table table-bordered table-hover table-striped\" >";
+        echo "\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\" >\n\t\t\n\t\t" . take_flash_message() . "\n\t\t<table class=\"table table-bordered table-hover table-striped\" >";
         if( $t == 'add' && $this->type != 3 ) 
         {
             echo "\n\t\t<tr>\n\t\t\t<td> </td>\n\t\t\t<td>" . $this->single_multi() . ("</td>\n\t\t</tr>\n\t\t<tr id='upload_m3u' style='display:none;'>\n\t\t\t<td>Upload M3U8 File: (Optional)</td>\n\t\t\t<td><input  type=\"file\" name=\"m3u_file\" accept=\".m3u,.m3u8\"> \n\t\t\t" . $this->error('m3u_file') . " \n\t\t\t<!-- <span style='color:red'>(file contents should starts with: #EXTM3U)</span>--> </td>\n\t\t</tr>");
         }
-        echo "\n\t\t<tr>\n\t\t\t<td style='width:20%;'>Category  : " . $star . "</td>\n\t\t\t<td >" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('category_id', 'Choose Category', 'stream_categories', $category_id, 'id', 'category_name', 'where category_type=\'live\'', 'order by category_name ASC') . ($this->error('category_id') . "</td>\n\t\t</tr>");
+        echo "\n\t\t<tr>\n\t\t\t<td style='width:20%;'>Category  : " . $star . "</td>\n\t\t\t<td >" . render_database_select('category_id', 'Choose Category', 'stream_categories', $category_id, 'id', 'category_name', 'where category_type=\'live\'', 'order by category_name ASC') . ($this->error('category_id') . "</td>\n\t\t</tr>");
         if( $this->type == 3 ) 
         {
-            echo "\n\t\t<tr>\n\t\t\t<td>Channel Location:</td>\n\t\t\t<td>\n\t\t\t\t" . _obf_0D12262623113F1D022A011A3E1D1B253D294027090E01('movie_location', $movie_location) . (' ' . $this->error('movie_location') . " \n\t\t\t\t<span id=\"local\">\n\t\t\t\t\t<button type=\"button\" class=\"btn btn-danger\" id=\"PickFile\">Pick Files</button>\n\t\t\t\t</span>\n\t\t\t</td>\n\t\t</tr>");
+            echo "\n\t\t<tr>\n\t\t\t<td>Channel Location:</td>\n\t\t\t<td>\n\t\t\t\t" . render_active_server_select('movie_location', $movie_location) . (' ' . $this->error('movie_location') . " \n\t\t\t\t<span id=\"local\">\n\t\t\t\t\t<button type=\"button\" class=\"btn btn-danger\" id=\"PickFile\">Pick Files</button>\n\t\t\t\t</span>\n\t\t\t</td>\n\t\t</tr>");
         }
         echo "\n\t\t<tr class='singleTR'>\n\t\t\t<td>Stream Display Name :  <span style='color:#ff0000'>*</span></td>\n\t\t\t<td><input  type=\"text\" name=\"stream_display_name\" value=\"" . $stream_display_name . '" class=\'form-control\'> ' . $this->error('stream_display_name') . "</td>\n\t\t</tr>";
         if( $this->type == 3 ) 
@@ -430,18 +430,18 @@ class AdminStreams
         echo "\n\t\t<tr>\n\t\t\t<td>Stream Icon : </td>\n\t\t\t<td><input  type=\"text\" name=\"stream_icon\" value=\"" . $stream_icon . '" class=\'form-control\'> ' . $this->error('stream_icon') . "</td>\n\t\t</tr>";
         if( $this->type == 1 ) 
         {
-            echo "\n\t\t<tr>\n\t\t\t<th colspan='2'>Source Options</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Use Direct Source & don't restream it : </td>\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('direct_source', $direct_source, 'yes') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Redirect Stream : </td>\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('redirect_stream', $redirect_stream, 'yes') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>RTMP Output: </td>\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('rtmp_output', $rtmp_output, 'yes') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Generate New Timestamps: </td>\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('gen_timestamps', $gen_timestamps, 'yes') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Read Input Source in Native Frames: </td>\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('read_native', $read_native, 'yes') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Stream all the codecs found on the video: </td>\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('stream_all', $stream_all, 'yes') . "</td>\n\t\t</tr>";
+            echo "\n\t\t<tr>\n\t\t\t<th colspan='2'>Source Options</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Use Direct Source & don't restream it : </td>\n\t\t\t<td>" . render_binary_radios('direct_source', $direct_source, 'yes') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Redirect Stream : </td>\n\t\t\t<td>" . render_binary_radios('redirect_stream', $redirect_stream, 'yes') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>RTMP Output: </td>\n\t\t\t<td>" . render_binary_radios('rtmp_output', $rtmp_output, 'yes') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Generate New Timestamps: </td>\n\t\t\t<td>" . render_binary_radios('gen_timestamps', $gen_timestamps, 'yes') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Read Input Source in Native Frames: </td>\n\t\t\t<td>" . render_binary_radios('read_native', $read_native, 'yes') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Stream all the codecs found on the video: </td>\n\t\t\t<td>" . render_binary_radios('stream_all', $stream_all, 'yes') . "</td>\n\t\t</tr>";
         }
         echo "\n\t\t<tr>\n\t\t\t<th colspan='2'>Custom Options</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Custom Channel SID : </td>\n\t\t\t<td><input  type=\"text\" name=\"custom_sid\" value=\"" . $custom_sid . '" class=\'form-control\'> ' . $this->error('custom_sid') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Custom FFmpeg command : </td>\n\t\t\t<td><input  type=\"text\" name=\"custom_ffmpeg\" value=\"" . $custom_ffmpeg . '" class=\'form-control\'> ' . $this->error('custom_ffmpeg') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Custom MAP Stream : </td>\n\t\t\t<td><input  type=\"text\" name=\"custom_map\" value=\"" . $custom_map . '" class=\'form-control\'> ' . $this->error('custom_map') . "</td>\n\t\t</tr>";
-        echo "\n\t\t<tr>\n\t\t\t<th colspan='2'>Servers</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>OnDemand/Live:</td>\n\t\t\t<td>" . _obf_0D1029270D2B062E351F39253F1B39061037400E130401('on_demand', [
+        echo "\n\t\t<tr>\n\t\t\t<th colspan='2'>Servers</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>OnDemand/Live:</td>\n\t\t\t<td>" . render_searchable_select('on_demand', [
             'on' => 'OnDemand on selected servers', 
             'off' => 'Live'
         ], $on_demand, 'Don\'t Change') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Load Balance Servers: <span style='color:#ff0000'>*</span> </td>\n\t\t\t<td>";
-        echo _obf_0D31033702041D1F0B1015180339183714070C36032811('server[]', $stream_servers);
+        echo render_server_multiselect('server[]', $stream_servers);
         echo $this->error('server') . "\n\t\t\t</td>\n\t\t</tr>";
         if( $this->type == 1 ) 
         {
-            echo "\t\n\t\t<tr>\n\t\t\t<td>Probesize On-Demand:</td>\n\t\t\t<td><input type=\"text\" name=\"probesize_ondemand\" value=\"" . $probesize_ondemand . "\"> Default: 128000 or 512000</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Delay Stream:</td>\n\t\t\t<td><input type=\"text\" name=\"delay_minutes\" value=\"" . $delay_minutes . "\"> Delay stream to start after X minutes (Only for live streams)</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<th colspan='2'>TV Archive</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Number of Days to keep recording this stream : </td>\n\t\t\t<td><input  type=\"text\" name=\"tv_archive_duration\" value=\"" . $tv_archive_duration . "\"></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Server to Save the Recordings In : </td>\n\t\t\t<td>" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('tv_archive_server_id', 'None', 'streaming_servers', $tv_archive_server_id, 'id', 'server_name', 'bouquet_status', 'where `status`=1', 'order by server_name asc') . "\n\t\t\t<br/> This server must be the same as load balance server. </td>\n\t\t</tr>";
+            echo "\t\n\t\t<tr>\n\t\t\t<td>Probesize On-Demand:</td>\n\t\t\t<td><input type=\"text\" name=\"probesize_ondemand\" value=\"" . $probesize_ondemand . "\"> Default: 128000 or 512000</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Delay Stream:</td>\n\t\t\t<td><input type=\"text\" name=\"delay_minutes\" value=\"" . $delay_minutes . "\"> Delay stream to start after X minutes (Only for live streams)</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<th colspan='2'>TV Archive</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Number of Days to keep recording this stream : </td>\n\t\t\t<td><input  type=\"text\" name=\"tv_archive_duration\" value=\"" . $tv_archive_duration . "\"></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Server to Save the Recordings In : </td>\n\t\t\t<td>" . render_database_select('tv_archive_server_id', 'None', 'streaming_servers', $tv_archive_server_id, 'id', 'server_name', 'bouquet_status', 'where `status`=1', 'order by server_name asc') . "\n\t\t\t<br/> This server must be the same as load balance server. </td>\n\t\t</tr>";
         }
         $arguments = [];
         $arguments[1] = '';
@@ -463,15 +463,15 @@ class AdminStreams
         if( $this->type == 1 ) 
         {
             echo "\n\t\t\n\t\t<tr>\n\t\t\t<th colspan='2'>Fetching Options</th>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<td>User Agent : </td>\n\t\t\t<td><input  type=\"text\" name=\"arguments[1]\" value=\"" . $arguments[1] . "\" class='form-control'></td>\n\t\t</tr>\n\n\t\t<tr>\n\t\t\t<td>HTTP Proxy : </td>\n\t\t\t<td><input  type=\"text\" name=\"arguments[2]\" value=\"" . $arguments[2] . "\" class='form-control' placeholder=\"example: 192.168.1.1:8080\"></td>\n\t\t</tr>\n\n\t\t<tr>\n\t\t\t<td>Cookie : </td>\n\t\t\t<td><input  type=\"text\" name=\"arguments[17]\" value=\"" . $arguments[17] . "\" class='form-control'></td>\n\t\t</tr>";
-            echo "\n\t\t<tr>\n\t\t\t<th colspan='2'>STB Devices (Stalker Portal)</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Assign Stalker Portal Number : </td>\n\t\t\t<td><input  type=\"text\" name=\"number\" value=\"" . $number . "\"></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Allow Recording of The Stream : </td>\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('allow_record', $allow_record, 'yes') . "</td>\n\t\t</tr>";
+            echo "\n\t\t<tr>\n\t\t\t<th colspan='2'>STB Devices (Stalker Portal)</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Assign Stalker Portal Number : </td>\n\t\t\t<td><input  type=\"text\" name=\"number\" value=\"" . $number . "\"></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Allow Recording of The Stream : </td>\n\t\t\t<td>" . render_binary_radios('allow_record', $allow_record, 'yes') . "</td>\n\t\t</tr>";
         }
-        echo "\n\t\t<tr>\n\t\t\t<th colspan='2'>Transcode Stream</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Enable Transcode : </td>\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('enable_transcode', $enable_transcode, 'yes') . "</td>\n\t\t</tr>\n\t\t<tr class='transcode'>\n\t\t\t<td>" . tooltip('tooltip_streams', 'transcode_profile_id') . " Select Transcode Profile (Optional): </td>\n\t\t\t<td>" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('transcode_profile_id', 'No Transcode', 'transcoding_profiles', $transcode_profile_id, 'profile_id', 'profile_name', '', ' order by profile_name ASC') . ("\n\t\t\t\t" . $this->error('transcode_profile_id') . "\n\t\t\t\t<a href=\"") . $intro->app_url('transcode_profiles', 'index') . "\" target=\"_blank\" class=\"btn btn-default\">Manage</a>\n\t\t\t</td>\n\t\t</tr>";
+        echo "\n\t\t<tr>\n\t\t\t<th colspan='2'>Transcode Stream</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Enable Transcode : </td>\n\t\t\t<td>" . render_binary_radios('enable_transcode', $enable_transcode, 'yes') . "</td>\n\t\t</tr>\n\t\t<tr class='transcode'>\n\t\t\t<td>" . tooltip('tooltip_streams', 'transcode_profile_id') . " Select Transcode Profile (Optional): </td>\n\t\t\t<td>" . render_database_select('transcode_profile_id', 'No Transcode', 'transcoding_profiles', $transcode_profile_id, 'profile_id', 'profile_name', '', ' order by profile_name ASC') . ("\n\t\t\t\t" . $this->error('transcode_profile_id') . "\n\t\t\t\t<a href=\"") . $intro->app_url('transcode_profiles', 'index') . "\" target=\"_blank\" class=\"btn btn-default\">Manage</a>\n\t\t\t</td>\n\t\t</tr>";
         if( $t == 'add' ) 
         {
-            echo "\n\t\t<tr>\n\t\t\t\t<td>(Optional) Add to Bouquet: </td>\n\t\t\t\t<td>\n\t\t\t\t" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('bouqet_id', 'Choose bouquet', 'bouquets', 0, 'id', 'bouquet_name', 'bouquet_status', 'where bouquet_status=1', 'order by bouquet_name asc') . "\n\t\t\t\t (This will add streams to selected Bouquet directly.)\n\t\t\t\t</td>\n\t\t</tr>";
+            echo "\n\t\t<tr>\n\t\t\t\t<td>(Optional) Add to Bouquet: </td>\n\t\t\t\t<td>\n\t\t\t\t" . render_database_select('bouqet_id', 'Choose bouquet', 'bouquets', 0, 'id', 'bouquet_name', 'bouquet_status', 'where bouquet_status=1', 'order by bouquet_name asc') . "\n\t\t\t\t (This will add streams to selected Bouquet directly.)\n\t\t\t\t</td>\n\t\t</tr>";
         }
         echo "\n\t\t\n\t\t<tr>\n\t\t\t<td></td>\n\t\t\t<td>\n\t\t\t\t<input type=\"hidden\" name=\"app_name\"  value=\"" . $this->appname . "\">\n\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\n\t\t\t\t<input type=\"hidden\" name=\"id\"  value=\"" . $id . "\">\n\t\t\t\t<input type=\"hidden\" name=\"IF\"  value=\"" . $IF . "\">\n\t\t\t\t<input type=\"hidden\" name=\"page\"  value=\"" . $page . "\">\n\t\t\t\t<button type=\"submit\" class=\"btn btn-success\">\n\t\t\t\t\t<i class=\"" . $btn['img_icon'] . '"></i> ' . $btn['name'] . " \n\t\t\t\t</button>\n\t\t\t</td>\n\t\t</tr>\n\t\t</table>\n\t\t\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         $StreamsEdit->JavaScript();
     }
     public function validate_source($stream_source)
@@ -578,7 +578,7 @@ class AdminStreams
             {
                 $msg .= '<li>Please Choose Server!</li>';
             }
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011($msg, 'danger');
+            set_flash_message($msg, 'danger');
             $this->Form('add');
             exit();
         }
@@ -590,14 +590,14 @@ class AdminStreams
                 {
                     $error['server'] = '<li class=\'error\'>Please Choose only on Server!</li>';
                 }
-                _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Please fix errors' . implode(' ', $error), 'danger');
+                set_flash_message('Please fix errors' . implode(' ', $error), 'danger');
                 $this->Form('add');
                 exit();
             }
             if( $server[0] != intval($movie_location) ) 
             {
                 $error['server'] = '<li class=\'error\'>(Channel Location) and (Load Balance Servers) must be the same server.</li>';
-                _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Please fix errors' . implode(' ', $error), 'danger');
+                set_flash_message('Please fix errors' . implode(' ', $error), 'danger');
                 $this->Form('add');
                 exit();
             }
@@ -615,7 +615,7 @@ class AdminStreams
                 {
                     $msg .= '<li>stream source is required </li>';
                 }
-                _obf_0D103C08311F24242D2F281F0B3E28333032320A031011($msg, 'danger');
+                set_flash_message($msg, 'danger');
                 $this->Form('add');
                 exit();
             }
@@ -691,7 +691,7 @@ class AdminStreams
             $strms = new M3uParse($_FILES['m3u_file']['tmp_name']);
             if( !is_array($strms->found_titles) ) 
             {
-                _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('<li>Error: nothing found in the uploaded m3u file!</li>', 'danger');
+                set_flash_message('<li>Error: nothing found in the uploaded m3u file!</li>', 'danger');
                 $this->Form('add');
                 exit();
             }
@@ -706,7 +706,7 @@ class AdminStreams
                     $intro->db->query('SELECT stream_display_name FROM streams where stream_display_name=\'' . $stream_display_name . '\'');
                     if( $intro->db->returned_rows > 0 ) 
                     {
-                        $msg .= _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Duplicated: ' . $stream_display_name, 'danger');
+                        $msg .= render_alert('Duplicated: ' . $stream_display_name, 'danger');
                         $duplicated_count++;
                     }
                     else
@@ -752,7 +752,7 @@ class AdminStreams
                             $intro->db->insert('streams_sys', $data2);
                         }
                         $success_count++;
-                        $msg .= _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Success: ' . $stream_display_name, 'success');
+                        $msg .= render_alert('Success: ' . $stream_display_name, 'success');
                     }
                 }
             }
@@ -775,9 +775,9 @@ class AdminStreams
         if( $success_count > 0 || $duplicated_count > 0 ) 
         {
             $this->nav();
-            echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('m3u upload results');
+            echo panel_open('m3u upload results');
             echo '<h1>Total added Streams = ' . $success_count . "</h1>\n\t\t\t<h1>Total duplicated Streams = " . $duplicated_count . '</h1>' . $msg;
-            echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+            echo panel_close();
             unset($msg);
             exit();
         }
@@ -786,7 +786,7 @@ class AdminStreams
             $x = new XtreamApi('EmptyFunc');
             $x->Created($stream_id, $data['stream_source']);
         }
-        _obf_0D103C08311F24242D2F281F0B3E28333032320A031011($msg, 'success');
+        set_flash_message($msg, 'success');
         $intro->redirect($this->appname, 'Form', '?t=add');
     }
     public function doEdit()
@@ -816,7 +816,7 @@ class AdminStreams
             {
                 $msg .= '<li>Please Choose Server</li>';
             }
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011($msg, 'danger');
+            set_flash_message($msg, 'danger');
             $this->Form('edit');
             exit();
         }

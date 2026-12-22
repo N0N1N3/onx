@@ -1,7 +1,7 @@
 <?php 
 namespace 
 {
-    function _obf_0D192231031F101D183B5B3E051D5C1F5B011111280E01($html_name, $cat_value, $txt = '')
+    function render_stream_category_select($html_name, $cat_value, $txt = '')
     {
         global $intro;
         $dyn_menu = "\n\t<select name=\"" . $html_name . '" id="' . $html_name . "\" class='searchable' style='min-width:300px'>\n";
@@ -20,7 +20,7 @@ namespace
         $dyn_menu .= "\n\t</select>\n\n ";
         return (string)$dyn_menu;
     }
-    function _obf_0D0C0E0C0D2F36060B143B3B213D100D2D210C5B100501($html_name, $cat_value, $sql_table, $where = '', $sub = '')
+    function render_table_category_select($html_name, $cat_value, $sql_table, $where = '', $sub = '')
     {
         global $intro;
         $dyn_menu = "\n\t<select name=\"" . $html_name . "\" class='form-control searchable'>\n";
@@ -51,7 +51,7 @@ namespace
         }
         return ' ' . $dyn_menu;
     }
-    function _obf_0D312C22263726180408322D1B0C363E320C351C1B0B32($comp = 0, $where = '')
+    function render_admin_select($comp = 0, $where = '')
     {
         global $intro;
         global $error;
@@ -92,7 +92,7 @@ namespace
         $html .= "</select>\n\n\n";
         return $html;
     }
-    function _obf_0D0D2C30250935222A3740360F14123C1703060E1B1011($father, $adminid, $db_modname, $father_name, $view_bal)
+    function render_child_admin_options($father, $adminid, $db_modname, $father_name, $view_bal)
     {
         global $intro;
         global $array;
@@ -109,7 +109,7 @@ namespace
         }
         return $html;
     }
-    function _obf_0D3F250A173507191B5B0B3704142C252A3607262A3101($sel_name, $array, $comp, $txt = 'Choose')
+    function render_listbox($sel_name, $array, $comp, $txt = 'Choose')
     {
         global $intro;
         global $array;
@@ -129,7 +129,7 @@ namespace
         $html .= "</select>\n\n";
         return $html;
     }
-    function _obf_0D311A13371B215B013B112303362D1032353D2E344022($html_name, $html_title, $table, $compair, $the_id, $the_name, $where = '', $order = '', $class = '', $attrib = '')
+    function render_database_select($html_name, $html_title, $table, $compair, $the_id, $the_name, $where = '', $order = '', $class = '', $attrib = '')
     {
         global $db;
         global $prefix;
@@ -170,9 +170,9 @@ namespace
         {
             $array[$day] = $day . ' Days';
         }
-        return '<span id="span_free_days" style="display:none">Free Extra Days: ' . _obf_0D1029270D2B062E351F39253F1B39061037400E130401('free_days', $array, $free_days, 'N/A', 0) . " </span>\n\t<script>\n\t\$(document).ready(function() {\n\t\t\$('#free_days').chosen('destroy');\n\t});\n\t</script>";
+        return '<span id="span_free_days" style="display:none">Free Extra Days: ' . render_searchable_select('free_days', $array, $free_days, 'N/A', 0) . " </span>\n\t<script>\n\t\$(document).ready(function() {\n\t\t\$('#free_days').chosen('destroy');\n\t});\n\t</script>";
     }
-    function _obf_0D042827394002382E07271E152934171C2F1B331B0C11($sel_name, $array, $comp, $txt = '', $first_value = 0)
+    function render_keyed_multiselect($sel_name, $array, $comp, $txt = '', $first_value = 0)
     {
         global $intro;
         $sel = '';
@@ -193,7 +193,7 @@ namespace
         $html .= "</select>\n\n";
         return $html;
     }
-    function _obf_0D182C25111E19341D351701193E051435032F27102311($sel_name, $array, $comp, $txt = '', $first_value = 0)
+    function render_value_multiselect($sel_name, $array, $comp, $txt = '', $first_value = 0)
     {
         global $intro;
         $sel = '';
@@ -214,7 +214,7 @@ namespace
         $html .= "</select>\n\n";
         return $html;
     }
-    function _obf_0D1029270D2B062E351F39253F1B39061037400E130401($sel_name, $array, $comp, $txt = '', $first_value = 0)
+    function render_searchable_select($sel_name, $array, $comp, $txt = '', $first_value = 0)
     {
         global $intro;
         $sel = '';
@@ -234,7 +234,7 @@ namespace
         $html .= "</select>\n\n";
         return $html;
     }
-    function _obf_0D25032D2B210E1538102515291B2D08111A1816070622($sel_name, $array, $comp, $txt = '')
+    function render_empty_default_select($sel_name, $array, $comp, $txt = '')
     {
         global $intro;
         $html = '<select name="' . $sel_name . '" id="' . $sel_name . "\" class='searchable'> \n";
@@ -247,7 +247,7 @@ namespace
         $html .= "</select>\n\n";
         return $html;
     }
-    function _obf_0D282D3708280221011E043117082204131B1A2B400622($fld_name, $array, $comp)
+    function render_radio_group($fld_name, $array, $comp)
     {
         $html = $sel = '';
         if( !is_array($array) ) 
@@ -265,7 +265,7 @@ namespace
         }
         return $html;
     }
-    function _obf_0D0E0C021E271714230F1135191C022F35343836305C01($fld_name, $comp, $val, $txtOn, $txtOff, $onStyle = '', $offStyle = '')
+    function render_checkbox($fld_name, $comp, $val, $txtOn, $txtOff, $onStyle = '', $offStyle = '')
     {
         $html = $sel = '';
         $html .= ('<input type="checkbox" id="' . $fld_name . '" name="' . $fld_name . '" value="' . $val . '" ');
@@ -279,7 +279,7 @@ namespace
         $html .= ' />';
         return $html;
     }
-    function _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22($name, $value, $type = 'yes')
+    function render_binary_radios($name, $value, $type = 'yes')
     {
         $sel1 = $sel2 = '';
         if( $value == 0 || $value == '' ) 
@@ -301,7 +301,7 @@ namespace
             return '<input type="radio" name="' . $name . '" value="1" ' . $sel1 . "> Enabled\n           <input type=\"radio\" name=\"" . $name . '" value="0" ' . $sel2 . '> Disabled ';
         }
     }
-    function _obf_0D40243B224001310E2A340B330829030F123413042811($name, $value)
+    function render_enabled_radios($name, $value)
     {
         global $intro;
         if( $value == 0 || $value == '' ) 
@@ -316,7 +316,7 @@ namespace
         }
         return '<input type="radio" name="' . $name . '" value="1" ' . $sel1 . "> Enabled\n           <input type=\"radio\" name=\"" . $name . '" value="0" ' . $sel2 . '> Disabled ';
     }
-    function _obf_0D192107040A1D2A031C033725325B09190E3D34050511($html_name, $json_array)
+    function render_stream_picker($html_name, $json_array)
     {
         global $intro;
         $html = '<input type="text" placeholder="Search.." id="strmSearch" onkeyup="IntroFilterInput(\'strmSearch\',\'allStreams\');" style="width: 400px;">';
@@ -329,7 +329,7 @@ namespace
         $html .= "\n\t\t<script>\n\t\t\$(document).ready(function() {\n\t\t\t\n\t\t\t\$('#strmCheckALL').on('click', function(){\n\t\t\t\t\t\n\t\t\t\t\$(\"#allStreams input:checkbox\").each(function() {\n\t\t\t\t\tif (\$(this).parent(\"li:visible\").length == 1) {\n \n\t\t\t\t\t\tthis.checked=true;\n\t\t\t\t\t}\n\t\t\t\t});\n\t\t\t});\n\t\t\t\n\t\t\t\$('#strmUnCheckALL').on('click', function(){\n\t\t\t\t\t\n\t\t\t\t\$(\"#allStreams input:checkbox\").each(function() {\n\t\t\t\t\tthis.checked=false;\n\t\t\t\t});\n\t\t\t});\n\n\t\t\t\n\t\t});\n\t\t</script>";
         return $html;
     }
-    function _obf_0D121115021E2F112D152B220538232718040E3D0E3301($html_name, $selected = '')
+    function render_timezone_select($html_name, $selected = '')
     {
         $OptionsArray = [
             'Africa/Abidjan' => 'Africa/Abidjan [GMT  00:00]', 
@@ -760,7 +760,7 @@ namespace
         $select .= '</select>';
         return $select;
     }
-    function _obf_0D303E153F1434130E373D01173C280D3E14021B012832($html_name, $selected = '')
+    function render_language_select($html_name, $selected = '')
     {
         $OptionsArray = [
             'en' => 'English', 

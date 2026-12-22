@@ -47,7 +47,7 @@ class Categories_AppAdmin
         $tot_parent_not_found = $intro->db->returned_rows;
         $sql5 = $intro->db->query('SELECT id from stream_categories where id=parent_id;');
         $tot_parent_same_id = $intro->db->returned_rows;
-        echo "<div class=\"app_nav\">\r\n\t\t\r\n\t\t\t<a class=\"btn btn-success\" href=\"" . $this->base . '/index?category_type=live"><icon class="icon-list"> Live Categories (' . $tot_live . ")</icon></a> \r\n\t\t\t<a class=\"btn btn-warning\" href=\"" . $this->base . '/index?category_type=movie"><icon class="icon-list"> Movie Categories (' . $tot_movie . ")</icon></a> \r\n\t\t\t<a class=\"btn btn-warning\" href=\"" . $this->base . '/index?category_type=series"><icon class="icon-list"> Series Categories (' . $tot_series . ")</icon></a> \r\n\t\t\r\n\t\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Form') . (' p_add" href="' . $this->base . '/Form?t=add&amp;category_type=' . $this->category_type . '"><icon class="icon-plus-squared"> ') . $intro->lang['stream_categories_add'] . "</icon></a>  \t\t \t\t \r\n\t\t\t\t";
+        echo "<div class=\"app_nav\">\r\n\t\t\r\n\t\t\t<a class=\"btn btn-success\" href=\"" . $this->base . '/index?category_type=live"><icon class="icon-list"> Live Categories (' . $tot_live . ")</icon></a> \r\n\t\t\t<a class=\"btn btn-warning\" href=\"" . $this->base . '/index?category_type=movie"><icon class="icon-list"> Movie Categories (' . $tot_movie . ")</icon></a> \r\n\t\t\t<a class=\"btn btn-warning\" href=\"" . $this->base . '/index?category_type=series"><icon class="icon-list"> Series Categories (' . $tot_series . ")</icon></a> \r\n\t\t\r\n\t\t\t<a class=\"btn btn-" . action_button_class('Form') . (' p_add" href="' . $this->base . '/Form?t=add&amp;category_type=' . $this->category_type . '"><icon class="icon-plus-squared"> ') . $intro->lang['stream_categories_add'] . "</icon></a>  \t\t \t\t \r\n\t\t\t\t";
         if( $tot_parent_not_found > 0 ) 
         {
             echo '<a class="btn btn-danger btn-lg" href="' . $this->base . '/index?fix=1"><icon class="icon-list"> Error: Categories that parents Are Deleted (' . $tot_parent_not_found . ' ).</icon></a>';
@@ -111,19 +111,19 @@ class Categories_AppAdmin
             $sql_all_rows = $intro->db->query('SELECT id from stream_categories where parent_id=0 AND category_type=\'' . $category_type . '\' ' . $qry . ' ');
         }
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22(' [ ' . $category_type . ' ] ' . $intro->lang['stream_categories_cur'] . (' (' . $totalrows . ')'), ($category_type == 'live' ? 'success' : 'warning'));
-        echo "\r\n\t\t\r\n\t\t<form action=\"\" method=\"post\">\r\n\t\t" . $intro->lang['search_form'] . (': <input type="text" name="search_txt" value="' . $search_txt . "\" size=\"10\">\r\n\t\t<input type=\"hidden\" name=\"maa\" value=\"Main\">\r\n\t\t<input name=\"name\" value=\"") . $intro->lang['search'] . "\" type=\"submit\">\r\n\t\t</form>\r\n\t\t<!--<div class='pull-right'>Categories Icon Must be: width=214px height=118px</div>-->\r\n\t\t<table class=\"DataTable table-striped table-bordered\" id=\"table-1\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t\r\n\t\t\t<th>ID " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('id', 'index') . "</th>\r\n\t\t\t<th>" . $intro->lang['stream_categories_category_type'] . ' ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('category_type', 'index', $params) . " </th>\r\n\t\t\t<th>" . $intro->lang['stream_categories_category_name'] . ' ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('category_name', 'index', $params) . " </th>\r\n\t\t\t<th>Child Cat. " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('tot_child', 'index', $params) . ' </th>';
+        echo panel_open(' [ ' . $category_type . ' ] ' . $intro->lang['stream_categories_cur'] . (' (' . $totalrows . ')'), ($category_type == 'live' ? 'success' : 'warning'));
+        echo "\r\n\t\t\r\n\t\t<form action=\"\" method=\"post\">\r\n\t\t" . $intro->lang['search_form'] . (': <input type="text" name="search_txt" value="' . $search_txt . "\" size=\"10\">\r\n\t\t<input type=\"hidden\" name=\"maa\" value=\"Main\">\r\n\t\t<input name=\"name\" value=\"") . $intro->lang['search'] . "\" type=\"submit\">\r\n\t\t</form>\r\n\t\t<!--<div class='pull-right'>Categories Icon Must be: width=214px height=118px</div>-->\r\n\t\t<table class=\"DataTable table-striped table-bordered\" id=\"table-1\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t\r\n\t\t\t<th>ID " . render_sort_links('id', 'index') . "</th>\r\n\t\t\t<th>" . $intro->lang['stream_categories_category_type'] . ' ' . render_sort_links('category_type', 'index', $params) . " </th>\r\n\t\t\t<th>" . $intro->lang['stream_categories_category_name'] . ' ' . render_sort_links('category_name', 'index', $params) . " </th>\r\n\t\t\t<th>Child Cat. " . render_sort_links('tot_child', 'index', $params) . ' </th>';
         if( isset($options['opt_cat_for']) && $options['opt_cat_for'] == 'yes' ) 
         {
-            echo '<th>For ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('cat_for', 'index', $params) . '</th>';
+            echo '<th>For ' . render_sort_links('cat_for', 'index', $params) . '</th>';
         }
-        echo "\r\n\t\t\t<th>" . $intro->lang['stream_categories_view_order'] . ' ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('cat_order', 'index', $params) . " </th>\r\n\t\t\t<th>" . $intro->lang['stream_categories_category_icon'] . ' ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('category_icon', 'index', $params) . " </th>\r\n\t\t\t<th>" . $cat_type_txt[$category_type] . "</th>\r\n\t\t\t<th>" . $intro->lang['options'] . "</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
+        echo "\r\n\t\t\t<th>" . $intro->lang['stream_categories_view_order'] . ' ' . render_sort_links('cat_order', 'index', $params) . " </th>\r\n\t\t\t<th>" . $intro->lang['stream_categories_category_icon'] . ' ' . render_sort_links('category_icon', 'index', $params) . " </th>\r\n\t\t\t<th>" . $cat_type_txt[$category_type] . "</th>\r\n\t\t\t<th>" . $intro->lang['options'] . "</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
         $i = $tot_child = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
         {
             @extract($myrow);
             $i++;
-            echo "\r\n\t\t\t<tr id=\"" . $id . '" class="' . _obf_0D0E3B292A301E3D17315C402B08361326052C04400E22($i) . ("\">\r\n\t\t\t\t\r\n\t\t\t\t<td class=\"dragHandle center\">" . $id . "</td>\r\n\t\t\t\t<td class='center'><span class=\"label label-") . (($category_type == 'live' ? 'success' : 'warning')) . ('">' . $category_type . "</span> </td>\r\n\t\t\t\t<td class=\"dragHandle\">") . $this->get_parent($parent_id) . (' ' . $category_name . "</td>\r\n\t\t\t\t<td class=\"center\">") . (($tot_child > 0 ? '<a class=\'btn btn-default\' href="' . $this->base . '/index?category_type=' . $category_type . '&parent_id=' . $id . '">Manage Child (' . $tot_child . ')</a>' : '')) . '</td>';
+            echo "\r\n\t\t\t<tr id=\"" . $id . '" class="' . row_parity_class($i) . ("\">\r\n\t\t\t\t\r\n\t\t\t\t<td class=\"dragHandle center\">" . $id . "</td>\r\n\t\t\t\t<td class='center'><span class=\"label label-") . (($category_type == 'live' ? 'success' : 'warning')) . ('">' . $category_type . "</span> </td>\r\n\t\t\t\t<td class=\"dragHandle\">") . $this->get_parent($parent_id) . (' ' . $category_name . "</td>\r\n\t\t\t\t<td class=\"center\">") . (($tot_child > 0 ? '<a class=\'btn btn-default\' href="' . $this->base . '/index?category_type=' . $category_type . '&parent_id=' . $id . '">Manage Child (' . $tot_child . ')</a>' : '')) . '</td>';
             if( isset($options['opt_cat_for']) && $options['opt_cat_for'] == 'yes' ) 
             {
                 echo '<td>' . $array['cat_for'][$cat_for] . '</td>';
@@ -145,9 +145,9 @@ class Categories_AppAdmin
         }
         echo "</tbody>\r\n\t\t\t</table>";
         $order = str_replace(' ', ':', $order);
-        echo '<center>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?search_txt=' . $search_txt . '&amp;order=' . $order . '&category_type=' . $category_type, $totalrows, $rows_per_page, $page) . '</center>';
+        echo '<center>' . render_pagination($this->base . '/index?search_txt=' . $search_txt . '&amp;order=' . $order . '&category_type=' . $category_type, $totalrows, $rows_per_page, $page) . '</center>';
         echo "<div class=center>\r\n\t\t\t<a href=\"" . $this->base . '/FixOrder?category_type=' . $category_type . "\">Fix View Order</a>\r\n\t\t\t<div id=\"AjaxResult\"></div>\r\n\t\t</div>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "\t\t<script>\r\n\t\t\$('#table-1').tableDnD({\r\n            hierarchyLevel: 4,\r\n            onDragStart: function(table, row) {\r\n                \$('#AjaxResult').html('');\r\n            },\r\n            onDrop: function(table, row) {\r\n\t\t\t\t\$('#AjaxResult').load(\"";
         echo $this->base;
         echo '/doSort?category_type=';
@@ -238,14 +238,14 @@ class Categories_AppAdmin
             $btn['copy'] = '';
             $category_type = ($category_type == '' ? $intro->input->get_post('category_type') : $category_type);
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'info');
-        echo $this->error . "\r\n\t\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\r\n\t\t\t<table class=\"DataTable table-striped table-bordered table-condensed\" id=\"table_codes\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Stream Type :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td>" . _obf_0D3114132D0E1B5C14292309230C3F01222903383B2811('category_type', $this->array_category_type, $category_type, $txt = '') . (' ' . $this->error('category_type') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>") . $intro->lang['stream_categories_parent'] . " : </td>\r\n\t\t\t\t<td>" . $this->form_parent($parent_id, $category_type) . ($this->error('parent_id') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>") . $intro->lang['stream_categories_category_name'] . (" :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td><input class='form-control' type=\"text\" name=\"category_name\" value=\"" . $category_name . '"> ' . $this->error('category_name') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>") . $intro->lang['stream_categories_view_order'] . (" : </td>\r\n\t\t\t\t<td><input  type=\"text\" name=\"cat_order\" value=\"" . $cat_order . '" size="5"> ' . $this->error('cat_order') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t\r\n\t\t\t<tr>\r\n\t\t\t\t<td>") . $intro->lang['stream_categories_category_icon'] . (" : </td>\r\n\t\t\t\t<td style=\"position:relative;\"><input class='form-control' type=\"text\" name=\"category_icon\" value=\"" . $category_icon . '"> ' . $this->error('category_icon') . ' ' . $icon . "</td>\r\n\t\t\t</tr>");
+        echo panel_open('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'info');
+        echo $this->error . "\r\n\t\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\r\n\t\t\t<table class=\"DataTable table-striped table-bordered table-condensed\" id=\"table_codes\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Stream Type :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td>" . render_array_select('category_type', $this->array_category_type, $category_type, $txt = '') . (' ' . $this->error('category_type') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>") . $intro->lang['stream_categories_parent'] . " : </td>\r\n\t\t\t\t<td>" . $this->form_parent($parent_id, $category_type) . ($this->error('parent_id') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>") . $intro->lang['stream_categories_category_name'] . (" :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td><input class='form-control' type=\"text\" name=\"category_name\" value=\"" . $category_name . '"> ' . $this->error('category_name') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>") . $intro->lang['stream_categories_view_order'] . (" : </td>\r\n\t\t\t\t<td><input  type=\"text\" name=\"cat_order\" value=\"" . $cat_order . '" size="5"> ' . $this->error('cat_order') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t\r\n\t\t\t<tr>\r\n\t\t\t\t<td>") . $intro->lang['stream_categories_category_icon'] . (" : </td>\r\n\t\t\t\t<td style=\"position:relative;\"><input class='form-control' type=\"text\" name=\"category_icon\" value=\"" . $category_icon . '"> ' . $this->error('category_icon') . ' ' . $icon . "</td>\r\n\t\t\t</tr>");
         if( isset($options['opt_cat_for']) && $options['opt_cat_for'] == 'yes' ) 
         {
-            echo "\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>For : </td>\r\n\t\t\t\t\t<td>" . _obf_0D1029270D2B062E351F39253F1B39061037400E130401('cat_for', $array['cat_for'], $cat_for, '', 0) . (' ' . $this->error('cat_for') . "</td>\r\n\t\t\t\t</tr>");
+            echo "\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>For : </td>\r\n\t\t\t\t\t<td>" . render_searchable_select('cat_for', $array['cat_for'], $cat_for, '', 0) . (' ' . $this->error('cat_for') . "</td>\r\n\t\t\t\t</tr>");
         }
         echo "<tr>\r\n\t\t\t\t<td class=\"center\" colspan=\"2\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"app_name\"  value=\"" . $this->appname . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"id\"  value=\"" . $id . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"IF\"  value=\"" . $IF . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"get_category_type\"  value=\"" . trim($intro->input->get_post('category_type')) . ("\">\r\n\t\t\t\t\t<button class=\"btn btn-success\" type=\"submit\" name=\"app_action\" value=\"" . $btn['action'] . "\">\r\n\t\t\t\t\t<i class=\"" . $btn['img_icon'] . '"></i> ' . $btn['name'] . " </button>\r\n\t\t\t\t\t\r\n\t\t\t\t</td>\r\n\t\t\t</tr>\r\n\t\t\t</table>\r\n\t\t\t</form>");
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "\r\n\t\t<script>\r\n\t\t\r\n\t\t\$(document).ready(function () {\r\n\r\n\t\t\t\$(\"#data_type\").change(function(){\r\n\t\t\t\tvar val = \$(this).val();\r\n\t\t\t});\r\n\t\t});\r\n\t\t</script>";
     }
     public function form_parent($comp = 0, $category_type)
@@ -347,7 +347,7 @@ class Categories_AppAdmin
         $id = intval($intro->input->post('id'));
         if( intval($intro->input->post('id')) == intval($intro->input->post('parent_id')) ) 
         {
-            $this->error = _obf_0D3D40321528110F062A0B0321102712170C15030F2232('error: category cannot be parent of itself.', 'danger');
+            $this->error = render_alert('error: category cannot be parent of itself.', 'danger');
             $this->Form('edit');
             exit();
         }
@@ -372,8 +372,8 @@ class Categories_AppAdmin
         $this->nav();
         $result = $intro->db->query('SELECT * from series where category_id=' . $category_id . ' order by id asc;');
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22(' Series for category id (' . $category_id . ') (' . $totalrows . ')', 'info');
-        echo "\r\n\t\t<table class=\"table table-hover table-striped table-bordered\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t\r\n\t\t\t<th>ID " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('id', 'index') . "</th>\r\n\t\t\t<th>Title " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('title', 'index') . "</th>\r\n\t\t\t<th>Cover</th>\r\n\t\t\t\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
+        echo panel_open(' Series for category id (' . $category_id . ') (' . $totalrows . ')', 'info');
+        echo "\r\n\t\t<table class=\"table table-hover table-striped table-bordered\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t\r\n\t\t\t<th>ID " . render_sort_links('id', 'index') . "</th>\r\n\t\t\t<th>Title " . render_sort_links('title', 'index') . "</th>\r\n\t\t\t<th>Cover</th>\r\n\t\t\t\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
         $i = $tot_child = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
         {

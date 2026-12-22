@@ -10,8 +10,8 @@ while( $row = $db->fetch_assoc($sql) )
 $page = $intro->input->get('page');
 if( $page == 'm3u' ) 
 {
-    $user = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get('user'), '_');
-    $pass = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get('pass'), '_');
+    $user = filter_alphanumeric($intro->input->get('user'), '_');
+    $pass = filter_alphanumeric($intro->input->get('pass'), '_');
     $sql = $intro->db->query('SELECT bouquet FROM users where ' . (' username=\'' . $user . '\' AND password=\'' . $pass . '\';'));
     $row = $intro->db->fetch_assoc($sql);
     if( !$row ) 

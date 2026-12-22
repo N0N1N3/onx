@@ -30,7 +30,7 @@ class Sat2iptv_AppAdmin
         global $intro;
         global $sess_admin;
         echo policy($sess_admin['adminid'], $this->appname . '.php');
-        echo "\n\t\t<div class=\"app_nav\">\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . "/index\">\n\t\t\t<icon class=\"icon-list\">STB to IPTV</icon>\n\t\t</a>\n\t\t<a class=\"btn btn-success\" href=\"" . $this->base . "/Form?t=add\">Add New Channel</a>\n\t\t\n\t\t<a class=\"btn btn-") . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Groups') . (' icon-list" href="' . $this->base . "/Groups?t=add\">STB/SAT Groups </a> &nbsp;&nbsp; \t\t \t\t \n\t\t\n\t\t</div>");
+        echo "\n\t\t<div class=\"app_nav\">\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\">\n\t\t\t<icon class=\"icon-list\">STB to IPTV</icon>\n\t\t</a>\n\t\t<a class=\"btn btn-success\" href=\"" . $this->base . "/Form?t=add\">Add New Channel</a>\n\t\t\n\t\t<a class=\"btn btn-") . action_button_class('Groups') . (' icon-list" href="' . $this->base . "/Groups?t=add\">STB/SAT Groups </a> &nbsp;&nbsp; \t\t \t\t \n\t\t\n\t\t</div>");
     }
     public function index()
     {
@@ -39,19 +39,19 @@ class Sat2iptv_AppAdmin
         $this->nav();
         $result = $intro->db->query('SELECT *, (SELECT stream_display_name from `streams` WHERE streams.id=stb.ch_id) as stream_name,  (SELECT stb_gname from `' . PREFIX . '_stb_groups` WHERE stb_gid=stb.stb_group) as stb_group_name ' . ' FROM ' . PREFIX . '_stb_to_iptv stb ORDER BY stb_group_name ASC, stream_name ASC ;');
         $totrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Current STB to IPTV Channels (' . $totrows . ')');
+        echo panel_open('Current STB to IPTV Channels (' . $totrows . ')');
         echo "\n\t\t<table class=\"DataTable table-striped table-bordered table-hover\" id=\"table_codes\">\n        <thead>\n\t    <tr>\n\t\t\n\t\t\t<th class='c'>#</th>\n\t\t\t<th class='c'>ID</th>\n\t\t\t<th class='c'> STB/SAT Group </th>\n\t\t\t<th class='c'> Local Channel </th>\n\t\t\t<th class='c'> STB Channel Name </th>\n\t\t\t<th class='c'> Angle </th>\n\t\t\t<th class='c'> Pol. H/V </th>\n\t\t\t<th class='c'> Transponder </th>\n\t\t\t<th class='c'> SID </th>\n\t\t\n\t\t\t<th class='c'> Options </th>\n\t\t\t\n\t    </tr>\n\t\t</thead>\n\t\t\n\t\t<tbody>";
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
         {
             @extract($myrow);
             $i++;
-            echo "\n\t\t\t<tr class=\"" . _obf_0D0E3B292A301E3D17315C402B08361326052C04400E22($i) . ("\">\n\t\t\t\t<td class=\"center\">" . $i . "</td>\n\t\t\t\t<td class=\"center\">" . $id . "</td>\n\t\t\t\t<td class=\"center\"><span class=\"editableSTBgroup\" data-type=\"select\" data-pk=\"" . $id . '" data-name="stb_group">' . $stb_group_name . "</span></td>\n\t\t\t\t<td class=\"center\">" . $stream_name . "</td>\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<span class=\"editInPlace\" data-type=\"text\" data-pk=\"" . $id . "\" data-name=\"stb_ch_name\">\n\t\t\t\t\t" . $stb_ch_name . "\n\t\t\t\t\t</span>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<span class=\"editInPlace\" data-type=\"text\" data-pk=\"" . $id . "\" data-name=\"angle\">\n\t\t\t\t\t" . $angle . "\n\t\t\t\t\t</span>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<span class=\"editInPlace\" data-type=\"text\" data-pk=\"" . $id . "\" data-name=\"pol\">\n\t\t\t\t\t" . $pol . "\n\t\t\t\t\t</span>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<span class=\"editInPlace\" data-type=\"text\" data-pk=\"" . $id . "\" data-name=\"tp\">\n\t\t\t\t\t" . $tp . "\n\t\t\t\t\t</span>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<span class=\"editInPlace\" data-type=\"text\" data-pk=\"" . $id . "\" data-name=\"sid\">\n\t\t\t\t\t" . $sid . "\n\t\t\t\t\t</span>\n\t\t\t\t</td>\n\t\t\t\t\n\t\t\t\t<td class=\"center\">");
+            echo "\n\t\t\t<tr class=\"" . row_parity_class($i) . ("\">\n\t\t\t\t<td class=\"center\">" . $i . "</td>\n\t\t\t\t<td class=\"center\">" . $id . "</td>\n\t\t\t\t<td class=\"center\"><span class=\"editableSTBgroup\" data-type=\"select\" data-pk=\"" . $id . '" data-name="stb_group">' . $stb_group_name . "</span></td>\n\t\t\t\t<td class=\"center\">" . $stream_name . "</td>\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<span class=\"editInPlace\" data-type=\"text\" data-pk=\"" . $id . "\" data-name=\"stb_ch_name\">\n\t\t\t\t\t" . $stb_ch_name . "\n\t\t\t\t\t</span>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<span class=\"editInPlace\" data-type=\"text\" data-pk=\"" . $id . "\" data-name=\"angle\">\n\t\t\t\t\t" . $angle . "\n\t\t\t\t\t</span>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<span class=\"editInPlace\" data-type=\"text\" data-pk=\"" . $id . "\" data-name=\"pol\">\n\t\t\t\t\t" . $pol . "\n\t\t\t\t\t</span>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<span class=\"editInPlace\" data-type=\"text\" data-pk=\"" . $id . "\" data-name=\"tp\">\n\t\t\t\t\t" . $tp . "\n\t\t\t\t\t</span>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"center\">\n\t\t\t\t\t<span class=\"editInPlace\" data-type=\"text\" data-pk=\"" . $id . "\" data-name=\"sid\">\n\t\t\t\t\t" . $sid . "\n\t\t\t\t\t</span>\n\t\t\t\t</td>\n\t\t\t\t\n\t\t\t\t<td class=\"center\">");
             echo "\n\t\t\t\t\t<a class=\"btn btn-info p_edit\" href=\"" . $this->base . '/Form?t=edit&amp;id=' . $id . '" title="' . $intro->lang['edit'] . ("\"><i class=\"icon-edit\"></i></a>\n\t\t\t\t\t\n\t\t\t\t\t<a class=\"btn btn-danger StbDel\" id=\"" . $id . '" href="' . $this->base . '/Del?NH=1&id=' . $id . "\" OnClick=\"return false;\">\n\t\t\t\t\t<icon class=\"icon-trash\"></icon>\n\t\t\t\t\t</a>");
             echo "\n\t\t\t\t</td>\n\t\t\t</tr>";
         }
         echo "</tbody>\n\t\t\t</table>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\n\t\t\$(document).ready(function() {\n\t\t\t\n\t\t\t\n\t\t\t\$('.StbDel').click(function(e){\n\t\t\t\te.preventDefaults;\n\t\t\t\t\n\t\t\t\tif(!confirm('Are you sure you want to Delete?')) return false;\n\t\t\t\t\n\t\t\t\tvar link_tr = \$(this).closest('tr');\n\t\t\t\t\n\t\t\t\t\$.get( \$(this).attr('href'), function( data ) {\n\t\t\t\t\t\n\t\t\t\t\tlink_tr.fadeOut();\n\t\t\t\t});\n\t\t\t\treturn false;\n\t\t\t});\n\t\t\t\n\t\t\t\$(\".FixAll\").on(\"click\", function(e) {\n\t\t\t\t\n\t\t\t\te.preventDefault();\n\t\t\t\tvar id = \$(this).attr('id');\n\n\t\t\t\t\$.get( \$(this).attr('href') , function( data ) { \n\t\t\t\t\t\$(\"#RES\" + id).html(data);\n\t\t\t\t});\n\t\t\t\t\n\t\t\t\treturn false;\n\t\t\t});\n\t\t\t\n\t\t});\n\t\t</script>";
         if( $this->admin['level'] == 1 ) 
         {
@@ -133,7 +133,7 @@ class Sat2iptv_AppAdmin
             $btn['action'] = 'doAdd';
             $qryLoc = ' WHERE type=1 AND `id` NOT IN (SELECT ch_id FROM ' . PREFIX . '_stb_to_iptv) ';
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'primary');
+        echo panel_open('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'primary');
         echo "\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\n\t\t<table class=\"table table-bordered\">\n\t\t\n\t\t<tr>\n\t\t\t<td class=\"success\">Local Channel : </td>\n\t\t\t<td class=\"warning\">STB Channel Name: </td>\n\t\t\t<td class=\"warning\">STB Group: </td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td class=\"success\">" . $this->ch_local($ch_id, $qryLoc) . ('  ' . $this->error('ch_id') . "</td>\n\t\t\t<td class=\"warning\"><input type=\"text\" name=\"stb_ch_name\"  value=\"" . $stb_ch_name . '" class="form-control">   ' . $this->error('stb_ch_name') . "</td>\n\t\t\t<td class=\"warning\"> ") . $this->selGroup($stb_group) . ('   ' . $this->error('stb_group') . "</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<td colspan=\"3\">\n\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\n\t\t\t\t<input type=\"hidden\" name=\"id\"  value=\"" . $id . "\">\n\t\t\t\t<button type=\"submit\" class=\"btn btn-success\">\n\t\t\t\t<span class=\"" . $btn['img_icon'] . '"></span> ' . $btn['name'] . " \n\t\t\t\t</button>\n\t\t\t\t\n\t\t\t</td>\n\t\t</tr>\n\t\t</table>\n\t\t</form>");
     }
     public function ch_local($ch_id, $qry = '')
@@ -260,12 +260,12 @@ class Sat2iptv_AppAdmin
         {
             extract($myrow);
             $i++;
-            echo "\n\t\t\t<tr class=\"" . _obf_0D0E3B292A301E3D17315C402B08361326052C04400E22($i) . ("\">\n\t\t\t\t<td class=\"c\">" . $stb_gid . "</td>\n\t\t\t\t<td><span class=\"editableGroup\" data-type=\"text\" data-pk=\"" . $stb_gid . '" data-name="stb_gname">') . $stb_gname . ("</span></th>\n\n\t\t\t\t<td class=\"center\"> \n\t\t\t\t\n\t\t\t\t<!--\n\t\t\t\t\t<a class=\"btn btn-danger p_del intro_ui_del\" href=\"" . $this->base . '/Del?stb_gid=' . $stb_gid . '"  title="') . $intro->lang['del'] . "\"><i class=\"icon-cancel-circled2\"></i></a>\n\t\t\t\t-->\n\t\t\t\t</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr class=\"" . row_parity_class($i) . ("\">\n\t\t\t\t<td class=\"c\">" . $stb_gid . "</td>\n\t\t\t\t<td><span class=\"editableGroup\" data-type=\"text\" data-pk=\"" . $stb_gid . '" data-name="stb_gname">') . $stb_gname . ("</span></th>\n\n\t\t\t\t<td class=\"center\"> \n\t\t\t\t\n\t\t\t\t<!--\n\t\t\t\t\t<a class=\"btn btn-danger p_del intro_ui_del\" href=\"" . $this->base . '/Del?stb_gid=' . $stb_gid . '"  title="') . $intro->lang['del'] . "\"><i class=\"icon-cancel-circled2\"></i></a>\n\t\t\t\t-->\n\t\t\t\t</td>\n\t\t\t</tr>";
         }
         echo "\n\t\t</tbody>\n\t\t</table>";
         $order = str_replace(' desc', '_desc', $order);
         $order = str_replace(' asc', '_asc', $order);
-        echo '<center>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?search_txt=' . $search_txt . '&order=' . $order, $totalrows, $rows_per_page, $page) . '</center>';
+        echo '<center>' . render_pagination($this->base . '/index?search_txt=' . $search_txt . '&order=' . $order, $totalrows, $rows_per_page, $page) . '</center>';
         echo '</fieldset>';
         echo "<script>\n\t\t\$.fn.editable.defaults.mode = 'inline';     \n\t\t\$('.editableGroup').editable({\n\t\t\turl: '" . $this->base . "/EditInPlaceGroup?NH=1',\n\t\t\tsuccess: function(response) {\n\t\t\talert(response);\n\t\t\t}\n\t\t});\n\t\t</script>";
     }

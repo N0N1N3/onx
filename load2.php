@@ -16,12 +16,12 @@ namespace
     require(dirname(__FILE__) . '/includes/functions_forms.php');
     require(dirname(__FILE__) . '/includes/PanelLogger.php');
     require(dirname(__FILE__) . '/load.php');
-    _obf_0D35291A282418300B3D0F0B3424260A020E3E37012E22();
+    check_php_mysql_requirements();
     @ini_set('magic_quotes_runtime', 0);
     @ini_set('magic_quotes_sybase', 0);
     wp_unregister_globals();
-    _obf_0D2B251B122F1A2823301B2230125B243B043403093422();
-    _obf_0D0E362213290F163F013D2F2C0F3B3001023F322B3B32();
+    normalize_server_variables();
+    handle_favicon_request();
     timer_start();
     if( isset($config['panel']) && $config['panel'] == 'creed' ) 
     {
@@ -238,7 +238,7 @@ namespace
             return $pass;
         }
     }
-    function _obf_0D1D0D3E131403283E0110300F230D3D195B38065B3711($mem_group = null)
+    function packages_by_member_group($mem_group = null)
     {
         global $intro;
         $return = [];
@@ -252,7 +252,7 @@ namespace
         }
         return $return;
     }
-    function _obf_0D31033702041D1F0B1015180339183714070C36032811($htmlname, $values = [])
+    function render_server_multiselect($htmlname, $values = [])
     {
         global $intro;
         if( !is_array($values) ) 
@@ -268,7 +268,7 @@ namespace
         $html .= '</select>';
         return $html;
     }
-    function _obf_0D3B0A102B29073D0C153B282D0C1D183D1E3D27320122($stream_id)
+    function stream_server_ids($stream_id)
     {
         global $intro;
         $ar = [];
@@ -290,7 +290,7 @@ namespace
         $html .= '</select>';
         return $html;
     }
-    function _obf_0D013F08222413321E283D40402B3E082C2B3F29103432($id, $failed, $return)
+    function admin_scope_sql($id, $failed, $return)
     {
         global $intro;
         global $array;
@@ -339,7 +339,7 @@ namespace
         }
         return $pp;
     }
-    function _obf_0D381B16302D3B293D133D2821143C143322063F341001()
+    function active_streaming_servers()
     {
         global $intro;
         $ar = [];
@@ -350,7 +350,7 @@ namespace
         }
         return $ar;
     }
-    function _obf_0D3F5B5B312E2F352234142C1C1F3C1B0C06231A292732($return = '')
+    function main_server_endpoint($return = '')
     {
         global $intro;
         global $array;
@@ -426,7 +426,7 @@ namespace
             return 'http://' . $domain_name . ':' . $http_broadcast_port . '/';
         }
     }
-    function _obf_0D16342C3B25040E30351911133C313C1B1D23050B1B11($field = '')
+    function read_panel_settings($field = '')
     {
         global $intro;
         global $array;
@@ -446,7 +446,7 @@ namespace
             return $row;
         }
     }
-    function _obf_0D322A5B141A102E2824032B03230A35140306272F2F11($page = '')
+    function available_periods($page = '')
     {
         global $intro;
         global $array;
@@ -523,13 +523,13 @@ namespace
         }
         return $array['period'];
     }
-    function _obf_0D2B32145C223B0E151F22302C132E2A0A0539333E3722($adminid, $amount, $add_sub)
+    function adjust_admin_balance($adminid, $amount, $add_sub)
     {
         global $intro;
         $adminid = intval($adminid);
         $intro->db->query('UPDATE ' . PREFIX . ('_admin set balance=balance' . $add_sub . $amount . ' WHERE adminid=' . $adminid . ';'));
     }
-    function _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($adminid)
+    function calculate_admin_balance($adminid)
     {
         global $intro;
         $adminid = intval($adminid);
@@ -538,14 +538,14 @@ namespace
         $bal = floatval($row['bal']);
         return $bal;
     }
-    function _obf_0D1A103E0E3F192D062A303301251B141F191A0D390432($adminid)
+    function refresh_admin_balance($adminid)
     {
         global $intro;
         $adminid = intval($adminid);
-        $bal = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($adminid);
+        $bal = calculate_admin_balance($adminid);
         $intro->db->query('UPDATE ' . PREFIX . '_admin set balance=' . floatval($bal) . (' WHERE adminid=' . $adminid . ';'));
     }
-    function _obf_0D3F5B193D1C173D1A38222C36313C19262B1734343932($id, $calc_expire = '', $old_date = 0, $OverPackages = '')
+    function package_with_expiry($id, $calc_expire = '', $old_date = 0, $OverPackages = '')
     {
         global $intro;
         global $error;
@@ -734,7 +734,7 @@ namespace
         }
         return $ip;
     }
-    function _obf_0D0D330C0B172A3C08290D16362D1A5C131A1A22091222($app, $act, $the_log, $admin = '')
+    function log_admin_action($app, $act, $the_log, $admin = '')
     {
         global $intro;
         global $error;
@@ -764,7 +764,7 @@ namespace
         $data['the_log'] = $data_log;
         $intro->db->insert(PREFIX . '_logs_sys', $data);
     }
-    function _obf_0D162C393D0808073D1A062223322C0919102C28242A11($str, $reg = '')
+    function filter_alphanumeric($str, $reg = '')
     {
         $ar = 'اأإء-ي';
         if( $reg != '' ) 
@@ -773,7 +773,7 @@ namespace
         }
         return preg_replace('/[^a-zA-Z0-9' . $reg . ']/ui', '', $str);
     }
-    function _obf_0D1E12391F102F2E2A3E23330537315C320C3910402322($period, $free_days = 0)
+    function calculate_period_expiry($period, $free_days = 0)
     {
         global $intro;
         global $array;
@@ -806,7 +806,7 @@ namespace
         global $array;
         return "\n\t\t<span class=\"d-inline-block\" tabindex=\"0\" data-toggle=\"tooltip\" title=\"" . $array[$arr_name][$index] . "\" style='color:blue;'>\n\t\t\t<span class=\"glyphicon glyphicon-question-sign\" aria-hidden=\"true\"></span>\n\t\t</span>";
     }
-    function _obf_0D12262623113F1D022A011A3E1D1B253D294027090E01($htmlname, $comp)
+    function render_active_server_select($htmlname, $comp)
     {
         global $intro;
         $result = $intro->db->query('SELECT * FROM `streaming_servers` WHERE `status`=1 ORDER BY id ASC');
@@ -821,7 +821,7 @@ namespace
         $html .= '</select>';
         return $html;
     }
-    function _obf_0D1E2701171B3D1C36152B2D2512305C1003175B1E3E11($stream_source, $stream_id)
+    function stream_source_and_servers($stream_source, $stream_id)
     {
         global $intro;
         $stream_id = intval($stream_id);
@@ -863,7 +863,7 @@ namespace
             'load_balancer_servers' => $load_balancer_servers
         ];
     }
-    function _obf_0D3015381834391534383C26052A360C113F3E3D383B32($vars = [])
+    function send_stream_server_request($vars = [])
     {
         global $intro;
         $server_id = intval($vars['server_id']);
@@ -871,7 +871,7 @@ namespace
         $row = $intro->db->fetch_assoc($sql);
         $cmd = '';
         $cmd_data = [];
-        $cmd_data['password'] = urlencode(_obf_0D16342C3B25040E30351911133C313C1B1D23050B1B11('live_streaming_pass'));
+        $cmd_data['password'] = urlencode(read_panel_settings('live_streaming_pass'));
         if( $vars['for'] == 'viewDir' ) 
         {
             $cmd_data['action'] = 'viewDir';
@@ -921,11 +921,11 @@ namespace
             {
                 $api = 'api.php';
             }
-            $cmd = 'http://' . $row['server_ip'] . ':' . $row['http_broadcast_port'] . '/system_api.php?password=' . urlencode(_obf_0D16342C3B25040E30351911133C313C1B1D23050B1B11('live_streaming_pass')) . ('&action=' . $vars['for'] . '&function=' . $vars['function'] . '&') . http_build_query(['stream_ids' => $vars['stream_ids']]);
+            $cmd = 'http://' . $row['server_ip'] . ':' . $row['http_broadcast_port'] . '/system_api.php?password=' . urlencode(read_panel_settings('live_streaming_pass')) . ('&action=' . $vars['for'] . '&function=' . $vars['function'] . '&') . http_build_query(['stream_ids' => $vars['stream_ids']]);
         }
         if( $vars['for'] == 'view_log' ) 
         {
-            $cmd = 'http://' . $row['server_ip'] . ':' . $row['http_broadcast_port'] . '/system_api.php?password=' . urlencode(_obf_0D16342C3B25040E30351911133C313C1B1D23050B1B11('live_streaming_pass')) . ('&action=view_log&stream_id=' . $vars['stream_ids']);
+            $cmd = 'http://' . $row['server_ip'] . ':' . $row['http_broadcast_port'] . '/system_api.php?password=' . urlencode(read_panel_settings('live_streaming_pass')) . ('&action=view_log&stream_id=' . $vars['stream_ids']);
         }
         if( $vars['for'] == 'stats' ) 
         {
@@ -947,7 +947,7 @@ namespace
             $cmd_data['action'] = 'runCMD';
             $cmd_data['command'] = $command;
         }
-        $main_url = _obf_0D3F5B5B312E2F352234142C1C1F3C1B0C06231A292732('cmd');
+        $main_url = main_server_endpoint('cmd');
         $cmd_url = 'http://' . $row['server_ip'] . ':' . $row['http_broadcast_port'] . '/system_api.php';
         $post_data = [
             'cmd_url' => base64_encode($cmd_url), 
@@ -965,7 +965,7 @@ namespace
         $error = error_get_last();
         if( isset($error['message']) && $error['message'] != '' ) 
         {
-            _obf_0D0D330C0B172A3C08290D16362D1A5C131A1A22091222('remote-cmd', 'cmd-error', $error['message'] . ('<br/> ' . $main_url), '');
+            log_admin_action('remote-cmd', 'cmd-error', $error['message'] . ('<br/> ' . $main_url), '');
             return 'err:sys:log';
         }
         if( $vars['for'] == 'reload_epg' ) 
@@ -978,7 +978,7 @@ namespace
         }
         if( $data == '' ) 
         {
-            _obf_0D0D330C0B172A3C08290D16362D1A5C131A1A22091222('api-conn', 'failed-' . $vars['for'], 'null reply', '');
+            log_admin_action('api-conn', 'failed-' . $vars['for'], 'null reply', '');
             return 'err:null:reply';
         }
         if( $data != '' ) 
@@ -995,12 +995,12 @@ namespace
         }
         else
         {
-            _obf_0D0D330C0B172A3C08290D16362D1A5C131A1A22091222('api-conn', 'failed-' . $vars['for'], 'reply = ' . $data, '');
+            log_admin_action('api-conn', 'failed-' . $vars['for'], 'reply = ' . $data, '');
             return 'failed';
         }
         return 'unknow:err';
     }
-    function _obf_0D01250828283822072939021F5B09051E1F2B2A073411($stream_id, $row)
+    function render_vod_encoding_status($stream_id, $row)
     {
         global $intro;
         $stream_id = intval($stream_id);
@@ -1050,7 +1050,7 @@ namespace
         }
         return 'UNKNOWN';
     }
-    function _obf_0D152E0528111E401A021F33243837101D0A2D23141711($t, $stream_id, $server_id, $direct_source)
+    function sync_vod_servers($t, $stream_id, $server_id, $direct_source)
     {
         global $intro;
         if( $t == 'add' && $direct_source == 1 ) 
@@ -1093,7 +1093,7 @@ namespace
             }
         }
     }
-    function _obf_0D131A5B0C3F26380F370F1A2B22021B0F1B1C3B112232()
+    function refresh_all_admin_balances()
     {
         global $intro;
         global $sess_admin;
@@ -1101,10 +1101,10 @@ namespace
         $sql = $intro->db->query('SELECT adminid FROM ' . PREFIX . '_admin ');
         while( $row = $intro->db->fetch_assoc($sql) ) 
         {
-            $intro->db->query_fast('UPDATE ' . PREFIX . '_admin set balance=' . floatval(_obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901(intval($row['adminid']))) . ' WHERE adminid=' . intval($row['adminid']) . ';');
+            $intro->db->query_fast('UPDATE ' . PREFIX . '_admin set balance=' . floatval(calculate_admin_balance(intval($row['adminid']))) . ' WHERE adminid=' . intval($row['adminid']) . ';');
         }
     }
-    function _obf_0D32120E092719172E3B07383704171F252C3C5B172C22()
+    function rebuild_admin_hierarchy()
     {
         global $intro;
         global $sess_admin;

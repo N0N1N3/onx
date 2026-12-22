@@ -37,10 +37,10 @@ class Streams_created_AppAdmin extends AdminStreams
         global $sess_admin;
         echo policy($sess_admin['adminid'], $this->appname . '.php');
         $missing = $intro->db->dcount('id', 'streams', 'type=3 AND id NOT IN (select stream_id from streams_sys)');
-        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . '/index"><icon class="icon-list"></icon>' . $this->app_name . '</a> ');
+        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . '/index"><icon class="icon-list"></icon>' . $this->app_name . '</a> ');
         if( $this->admin['level'] == 1 ) 
         {
-            echo '<a class="btn btn-' . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Form') . (' p_add" href="' . $this->base . '/Form?t=add"><icon class="icon-plus-squared"></icon>' . $this->app_add . '</a>');
+            echo '<a class="btn btn-' . action_button_class('Form') . (' p_add" href="' . $this->base . '/Form?t=add"><icon class="icon-plus-squared"></icon>' . $this->app_add . '</a>');
         }
         if( $missing > 0 ) 
         {

@@ -26,7 +26,7 @@ class Codes_import_AppAdmin
         global $intro;
         global $sess_admin;
         global $config;
-        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-list\"> Import </icon> </a> \r\n\t\t</div>");
+        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-list\"> Import </icon> </a> \r\n\t\t</div>");
     }
     public function index()
     {
@@ -45,7 +45,7 @@ class Codes_import_AppAdmin
         {
             @extract($_POST);
         }
-        echo "\r\n\t\t<div class=\"forms\">\t\r\n\t\t\t<fieldset>\r\n\t\t\t\t<legend>\r\n\t\t\t\t\t<i class=\"icon-up\"></i> Import Codes\r\n\t\t\t\t</legend><span style='color:red'>\r\n\t\t\tNote: this form will add to database at once. and will ignore duplicated codes. <br/>\r\n\t\t\t </span>\r\n\t\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doAdd\" enctype=\"multipart/form-data\">\r\n\t\t\t<table class=\"table table-bordered\">\r\n\t\t\t\r\n\t\t\t<tr>\r\n\t\t\t\t<td style=\"width:250px\">Paste Codes:</td>\r\n\t\t\t\t<td><textarea style=\"width:100%;height:200px;\" name=\"allcodes\" id=\"allcodes\">" . $allcodes . "</textarea></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Trans Name :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td><input  type=\"text\" name=\"fullname\" value=\"" . $fullname . '" size="30"> ' . $this->error('fullname') . "\r\n\t\t\t\t <span dir=rtl> <br/>\r\n\t\t\t\t  </span></td>\r\n\t\t\t</tr>\r\n\t\t\t<!--\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Username Prefix: <font color=red>*</font> </td>\r\n\t\t\t\t<td><input type=\"text\" name=\"username_prefix\" value=\"" . $username_prefix . '" size="20" maxlength="15" />  ' . $this->error('username_prefix') . "\r\n\t\t\t\t\t<br> username prefix: like dummy , mag250, gold200tn .. etc \r\n\t\t\t\t\t<br>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>-->\r\n\t\t\t<tr>\r\n\t\t\t\t<td>" . $intro->lang['codes_days'] . " :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period', _obf_0D322A5B141A102E2824032B03230A35140306272F2F11(), $period) . (' ' . $this->error('period') . "</td>\r\n\t\t\t</tr>\t\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Override General Country Restriction:  </td>\r\n\t\t\t\t<td> ") . forced_country($forced_country) . (" </td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Bouquets:  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td> " . $this->error('bouquets') . ' ') . bouquets($bouquets) . "</td>\r\n\t\t\t</tr>";
+        echo "\r\n\t\t<div class=\"forms\">\t\r\n\t\t\t<fieldset>\r\n\t\t\t\t<legend>\r\n\t\t\t\t\t<i class=\"icon-up\"></i> Import Codes\r\n\t\t\t\t</legend><span style='color:red'>\r\n\t\t\tNote: this form will add to database at once. and will ignore duplicated codes. <br/>\r\n\t\t\t </span>\r\n\t\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doAdd\" enctype=\"multipart/form-data\">\r\n\t\t\t<table class=\"table table-bordered\">\r\n\t\t\t\r\n\t\t\t<tr>\r\n\t\t\t\t<td style=\"width:250px\">Paste Codes:</td>\r\n\t\t\t\t<td><textarea style=\"width:100%;height:200px;\" name=\"allcodes\" id=\"allcodes\">" . $allcodes . "</textarea></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Trans Name :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td><input  type=\"text\" name=\"fullname\" value=\"" . $fullname . '" size="30"> ' . $this->error('fullname') . "\r\n\t\t\t\t <span dir=rtl> <br/>\r\n\t\t\t\t  </span></td>\r\n\t\t\t</tr>\r\n\t\t\t<!--\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Username Prefix: <font color=red>*</font> </td>\r\n\t\t\t\t<td><input type=\"text\" name=\"username_prefix\" value=\"" . $username_prefix . '" size="20" maxlength="15" />  ' . $this->error('username_prefix') . "\r\n\t\t\t\t\t<br> username prefix: like dummy , mag250, gold200tn .. etc \r\n\t\t\t\t\t<br>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>-->\r\n\t\t\t<tr>\r\n\t\t\t\t<td>" . $intro->lang['codes_days'] . " :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td>" . render_empty_default_select('period', available_periods(), $period) . (' ' . $this->error('period') . "</td>\r\n\t\t\t</tr>\t\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Override General Country Restriction:  </td>\r\n\t\t\t\t<td> ") . forced_country($forced_country) . (" </td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Bouquets:  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td> " . $this->error('bouquets') . ' ') . bouquets($bouquets) . "</td>\r\n\t\t\t</tr>";
         if( $this->admin['level'] == 1 ) 
         {
             echo "\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Allowed User Agent :</td>\r\n\t\t\t\t\t<td><input  type=\"text\" name=\"allowed_uagent\" value=\"" . $allowed_uagent . '" size="30"> ' . $this->error('allowed_uagent') . " <i>(Allowed User Agents to use this account [Default all allowed])</i></td>\r\n\t\t\t\t</tr>";
@@ -97,15 +97,15 @@ class Codes_import_AppAdmin
             $cost = floatval($adm['cost_' . $period]);
             if( $cost <= 0 ) 
             {
-                _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Error: unable to get total cost, please contact system admin.', 'danger');
+                set_flash_message('Error: unable to get total cost, please contact system admin.', 'danger');
                 $this->Form('add');
                 exit();
             }
             $totalinvoices = $cost * $num;
-            $adminbalanc = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($this->admin['adminid']);
+            $adminbalanc = calculate_admin_balance($this->admin['adminid']);
             if( $adminbalanc < $totalinvoices ) 
             {
-                _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Insufficient balance ... Please charge your account or contact sysytem admin ', 'danger');
+                set_flash_message('Insufficient balance ... Please charge your account or contact sysytem admin ', 'danger');
                 $this->Form('add');
                 exit();
             }

@@ -20,7 +20,7 @@ class Model_AppAdmin
     public function nav()
     {
         global $cur_file;
-        echo "<div class=\"app_nav\">\t \t\t \n\t\t<a href=\"" . $this->base . '/index" class="btn btn-' . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . (" icon-list-alt\">STB Models</a> &nbsp;&nbsp;\n\t\t<a href=\"" . $this->base . "/Protocols\" class=\"btn btn-primary icon-list-alt\">By Protocol</a> &nbsp;&nbsp; \n\t\t\n\t\t\n\t\t</div>");
+        echo "<div class=\"app_nav\">\t \t\t \n\t\t<a href=\"" . $this->base . '/index" class="btn btn-' . action_button_class('index') . (" icon-list-alt\">STB Models</a> &nbsp;&nbsp;\n\t\t<a href=\"" . $this->base . "/Protocols\" class=\"btn btn-primary icon-list-alt\">By Protocol</a> &nbsp;&nbsp; \n\t\t\n\t\t\n\t\t</div>");
     }
     public function index()
     {
@@ -59,7 +59,7 @@ class Model_AppAdmin
         $result = $intro->db->query('SELECT *  ,(SELECT code from ' . PREFIX . '_codes where id=codeid) as code ' . 'from ' . PREFIX . ('_model  ' . $qry . ' order by ' . $order . '  limit ' . $nexlimit . ',' . $rows_per_page));
         $resultnumm = $intro->db->query('SELECT m_id from ' . PREFIX . ('_model  ' . $qry));
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<span class=\'icon-list\'></span> STB Models (' . $totalrows . ')', 'primary');
+        echo panel_open('<span class=\'icon-list\'></span> STB Models (' . $totalrows . ')', 'primary');
         echo "\n\t\t<form action=\"\" method=\"post\" class=''>\n\t\t\t<input type=\"text\" name=\"m_name\" value=\"" . $m_name . "\" size=\"25\" placeholder=\"Model Name\">\n\t\t\t<input type=\"text\" name=\"m_ver\" value=\"" . $m_ver . "\" size=\"25\" placeholder=\"Version\">\n\t\t\t\n\t\t\t<input  name=\"name\" value=\" Search \" type=\"submit\">\n\t\t</form><hr>";
         echo "\n\t  <table class=\"table table-condensed table-bordered table-hover\">\n            <tr>\n\t\t\t\t<th>ID</th>\n\t\t\t\t<th>Model</th>\n\t\t\t\t<th>Version</th>\n\t\t\t\t<th>Code</th>\n\t\t\t\t<th>Hits</th>\n\t\t\t\t<th>Login Date</th>\n\t\t\t\t<th>Options</th>\n\t\t\t\t\n\t    </tr>";
         $i = 0;
@@ -72,7 +72,7 @@ class Model_AppAdmin
         echo '</table>';
         $order = str_replace(' desc', '_desc', $order);
         $order = str_replace(' asc', '_asc', $order);
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411(_obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?order=' . $order, $totalrows, $rows_per_page, $page));
+        echo panel_close(render_pagination($this->base . '/index?order=' . $order, $totalrows, $rows_per_page, $page));
     }
     public function Protocols()
     {
@@ -83,9 +83,9 @@ class Model_AppAdmin
         if( $reset != 0 ) 
         {
             $sql = $intro->db->query('UPDATE ' . PREFIX . '_codes ' . (' SET mac2=\'\',mac=\'reset_me\',serial=\'reset_me\' WHERE protocol=' . $reset . ' AND inputBy=0 AND is_mag=0;'));
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("<h3>Reset Success. Don't reset again. \n\t\t\t\tTotal reset codes (" . $intro->db->affected_rows . ')</h3>', 'success');
+            echo render_alert("<h3>Reset Success. Don't reset again. \n\t\t\t\tTotal reset codes (" . $intro->db->affected_rows . ')</h3>', 'success');
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<span class=\'icon-list\'></span> By Protocols', 'primary');
+        echo panel_open('<span class=\'icon-list\'></span> By Protocols', 'primary');
         echo "\n\t\t<table class=\"table table-condensed table-bordered table-hover\">\n\t\t<tr>\n\t\t\t<th>#</th>\n\t\t\t<th>Protocol</th>\n\t\t\t<th>Active Devices</th>\n\t\t\t<th>Options</th>\n\t\t</tr>";
         $i = 0;
         foreach( $intro->protocol as $protocolID => $name ) 
@@ -116,6 +116,6 @@ class Model_AppAdmin
             echo "\n\t\t\t<tr>\n\t\t\t\t<td class=\"center\">" . $i . "</td>\n\t\t\t\t<td class=\"center\">Protocol: V" . substr($protocolID, 0, 1) . (' ' . $name . "</td>\n\t\t\t\t<td class=\"center\">" . $totalrows . "</td>\n\t\t\t\t<td>" . $link . "</td>     \n\t\t\t</tr>");
         }
         echo '</table>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
 }

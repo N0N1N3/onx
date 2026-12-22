@@ -37,7 +37,7 @@ class Myaccount_AppAdmin
     public function nav()
     {
         global $intro;
-        echo "<div class=\"app_nav\">\n\t\t <a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . (' icon-info" href="' . $this->base . "/index\">My Account</a> \n\t\t \n\t\t</div>");
+        echo "<div class=\"app_nav\">\n\t\t <a class=\"btn btn-" . action_button_class('index') . (' icon-info" href="' . $this->base . "/index\">My Account</a> \n\t\t \n\t\t</div>");
     }
     public function yesNo($str)
     {
@@ -60,7 +60,7 @@ class Myaccount_AppAdmin
         global $array;
         global $options;
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('My Account Details', 'info');
+        echo panel_open('My Account Details', 'info');
         $row = $this->adminRow;
         extract($row);
         echo "\n\t\t <table align=\"center\" border=\"1\" width=\"100%\" id=\"table1\" cellpadding=\"2\" bordercolor=\"#C0C0C0\" class=\"table table-striped table-hover table-bordered\">\n\t\t\t\t";
@@ -133,17 +133,17 @@ class Myaccount_AppAdmin
         echo "\n\t\t\t<tr>\n\t\t\t\t<td>Packages (Bouquets):</td>\n\t\t\t\t<td><!--" . $resel_bouquets . "--> --soon--</td>\n\t\t\t</tr>";
         echo "\n\t\t\t<tr>\n\t\t\t\t<td>Group: </td>\n\t\t\t\t<td>" . (($group_id == 0 ? 'ALL' : 'You are on group id: ' . $group_id)) . "</td>\n\t\t\t</tr>";
         echo "\n\t\t\t<tr>\n\t\t\t\t<td>Allowed IPs :</td>\n\t\t\t\t<td>" . $allowed_ips . "</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Message:</td>\n\t\t\t\t<td>" . $msg_welcome . "</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Notes :</td>\n\t\t\t\t<td>" . $notes . "</td>\n\t\t\t</tr>\n\t\t</table>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function ChangePassword()
     {
         global $intro;
         global $error;
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Change My Password ');
+        echo panel_open('Change My Password ');
         echo "<style>\n\t\tmeter {\n\t\t\t/* Reset the default appearance */\n\t\t\t-webkit-appearance: none;\n\t\t\t   -moz-appearance: none;\n\t\t\t\t\tappearance: none;\n\t\t\tmargin: 0 auto 1em;\n\t\t\twidth: 100%;\n\t\t\theight: .5em;\n\t\t\t\n\t\t\t/* Applicable only to Firefox */\n\t\t\tbackground: none;\n\t\t\tbackground-color: rgba(0,0,0,0.1);\n\t\t}\n\t\tmeter::-webkit-meter-bar {\n\t\t\tbackground: none;\n\t\t\tbackground-color: rgba(0,0,0,0.1);\n\t\t}\n\t\tmeter[value=\"1\"]::-webkit-meter-optimum-value { background: red; }\n\t\tmeter[value=\"2\"]::-webkit-meter-optimum-value { background: yellow; }\n\t\tmeter[value=\"3\"]::-webkit-meter-optimum-value { background: orange; }\n\t\tmeter[value=\"4\"]::-webkit-meter-optimum-value { background: green; }\n\n\t\tmeter[value=\"1\"]::-moz-meter-bar { background: red; }\n\t\tmeter[value=\"2\"]::-moz-meter-bar { background: yellow; }\n\t\tmeter[value=\"3\"]::-moz-meter-bar { background: orange; }\n\t\tmeter[value=\"4\"]::-moz-meter-bar { background: green; }\n\n\t\t</style>";
         echo '<form method="POST" name="form_add" id=\'frmResetPWD\' action="' . $this->base . "/doPWD/?NH=1\">\n\t\t<div style='color:#ff9999'>Once you change password you will logout.</div>\n\t\t<table class=\"table table-bordered\">\n\t\t\n\t\t\t<tr>\n\t\t\t\t<td>Old Password :</td>\n\t\t\t\t<td>\n\t\t\t\t\t<div class=\"form-inline\">\n\t\t\t\t\t\t<input class=\"form-control\" type=\"password\" name=\"old_pass\" value=\"\" required=\"\"> " . $this->error('old_pass') . " \n\t\t\t\t\t</div>\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t\t\n\t\t\t<tr>\n\t\t\t\t<td>New Password :</td>\n\t\t\t\t<td>\n\t\t\t\t\t<div class=\"form-inline\">\n\t\t\t\t\t\t<input class=\"form-control\" type=\"password\" name=\"new_pwd\" value=\"\" id=\"password\" required=\"\" oninput=\"setPasswordConfirmValidity();\"> " . $this->error('new_pwd') . " \n\t\t\t\t\t\t<meter max=\"4\" id=\"password-strength-meter\"></meter>\n\t\t\t\t\t\t<p id=\"password-strength-text\"></p>\n\t\t\t\t\t</div>\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Confirm Password:</td>\n\t\t\t\t<td>\n\t\t\t\t\t<div class=\"form-inline\">\n\t\t\t\t\t\t<input class=\"form-control\" type=\"password\" name=\"new_pwd2\"  id=\"password2\" value=\"\" required=\"\" oninput=\"setPasswordConfirmValidity();\"> " . $this->error('new_pwd2') . " \n\t\t\t\t\t\t<span id=\"must_match\"></span>\n\t\t\t\t\t</div>\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t\t\n\t\t\t<tr>\n\t\t\t\t<td class=\"center\" colspan=\"2\">\n\t\t\t\t<div style='color:#ff9999'>Once you change password you will logout.</div>\n\t\t\t\t\t<button type=\"submit\" class=\"btn btn-success\">Change Password</button>\n\t\t\t\t\t<span id='spanSpin' class='icon-spin5' style='display:none'></span> \n\t\t\t\t\t<div id='result'></div>\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t</table>\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\n\t\tfunction setPasswordConfirmValidity(str) {\n\t\t\tvar password1 = document.getElementById('password');\n\t\t\tvar password2 = document.getElementById('password2');\n\t\t\tvar must_match = \$('#must_match');\n\n\t\t\tif (password1.value === password2.value) {\n\t\t\t\t must_match.html('');\n\t\t\t} else {\n\t\t\t\tmust_match.html('<span class=\"label label-danger\">Passwords must match</span>');\n\t\t\t}\n\t\t}\n\t\t\$(document).ready(function(){\n\t\t\tvar strength = {\n\t\t\t\t0: \"Worst ☹\",\n\t\t\t\t1: \"Bad ☹\",\n\t\t\t\t2: \"Weak ☹\",\n\t\t\t\t3: \"Good ☺\",\n\t\t\t\t4: \"Strong ☻\" \n\t\t\t};\n\n\t\t\tvar password = document.getElementById('password');\n\t\t\tvar meter = document.getElementById('password-strength-meter');\n\t\t\tvar text = document.getElementById('password-strength-text');\n\n\t\t\tpassword.addEventListener('input', function ()\n\t\t\t{\n\t\t\t\tvar val = password.value;\n\t\t\t\tvar result = zxcvbn(val);\n\n\t\t\t\t// Update the password strength meter\n\t\t\t\tmeter.value = result.score;\n\n\t\t\t\t// Update the text indicator\n\t\t\t\tif (val !== \"\") {\n\t\t\t\t\ttext.innerHTML = \"Strength: \" \n\t\t\t\t\t+ \"<strong>\" + strength[result.score] + \"</strong>\" \n\t\t\t\t\t+ \"<span class='feedback'>\" + result.feedback.warning + \" \" + result.feedback.suggestions + \"</span\";\n\t\t\t\t} else\n\t\t\t\t{\n\t\t\t\ttext.innerHTML = '';\n\t\t\t\t}\n\t\t\t});\n\t\t\t\n\t\t\t\n\t\t\t\$(\"#frmResetPWD\").submit(function(event){\n\t\t\t\tevent.preventDefault();\n\t\t\t\tvar act = \$(this).attr('action');\n\t\t\t\t\t\t\t\n\t\t\t\t\$('#spanSpin').show().addClass('animate-spin');\n\t\t\t\t\n\t\t\t\t\$.ajax({\n\t\t\t\t\turl: act,\n\t\t\t\t\ttype:'POST',\n\t\t\t\t\tdata:\$(this).serialize(),\n\t\t\t\t\tsuccess:function(result){\n\t\t\t\t\t\t\$('#result').html(result);\n\t\t\t\t\t\t\$('#spanSpin').removeClass('animate-spin').hide();\n\t\t\t\t\t}\n\n\t\t\t\t});\n\t\t\t});\n\t\t\t\n\t\t});\n\t\t</script>";
     }
     public function doPWD()
@@ -156,20 +156,20 @@ class Myaccount_AppAdmin
         $new_pwd_hash = $intro->pwd($new_pwd);
         if( $this->adminRow['adm_password'] != $old_pass_hash ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: your old password is wrong!.', 'danger') );
+            exit( render_alert('Error: your old password is wrong!.', 'danger') );
         }
         if( $this->adminRow['adm_password'] == $new_pwd_hash ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: your old password is the same as the new password! Please choose a new strong password.', 'danger') );
+            exit( render_alert('Error: your old password is the same as the new password! Please choose a new strong password.', 'danger') );
         }
         if( $new_pwd != $new_pwd2 ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: your new password is not mtaching!. Please make sure both password are the same.', 'danger') );
+            exit( render_alert('Error: your new password is not mtaching!. Please make sure both password are the same.', 'danger') );
         }
         $adminid = intval($this->adminRow['adminid']);
         $data = [];
         $data['adm_password'] = $new_pwd_hash;
         $intro->db->update(PREFIX . '_admin', $data, 'adminid=\'' . $adminid . '\'');
-        exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Success! Your new Password is: ' . $new_pwd . '<br/><br/> You need to login again.', 'success') );
+        exit( render_alert('Success! Your new Password is: ' . $new_pwd . '<br/><br/> You need to login again.', 'success') );
     }
 }

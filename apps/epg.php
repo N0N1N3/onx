@@ -40,7 +40,7 @@ class Epg_AppAdmin
         global $intro;
         global $sess_admin;
         echo policy($sess_admin['adminid'], $this->appname . '.php');
-        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . '/index"><icon class="icon-list"></icon>') . $intro->lang['epg_appname'] . "</a> \r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Form') . (' p_add" href="' . $this->base . '/Form?t=add"><icon class="icon-plus-squared"></icon>') . $intro->lang['epg_add'] . "</a>  \t\t \t\t \r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Set_Streams') . (' p_add" href="' . $this->base . "/Set_Streams\"><icon class=\"icon-podcast\"></icon>Set EPG for Streams</a>  \t\r\n\t\t<a class=\"btn btn-danger p_add\" href=\"" . $this->base . "/index/?action=Flush\" OnClick=\"return confirm('This will delete all EPG Data. You must do Reload EPG to update all sources.');\"><icon class=\"icon-X\"></icon>Flush EPG</a>  \t\t \t\t \t\t\r\n\t\t<a class=\"btn btn-danger p_add\" href=\"" . $this->base . "/index/?action=Reload\"><icon class=\"icon-X\"></icon>Reload EPG</a>  \t\t \t\t \t\t\r\n\t\t</div>");
+        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . '/index"><icon class="icon-list"></icon>') . $intro->lang['epg_appname'] . "</a> \r\n\t\t<a class=\"btn btn-" . action_button_class('Form') . (' p_add" href="' . $this->base . '/Form?t=add"><icon class="icon-plus-squared"></icon>') . $intro->lang['epg_add'] . "</a>  \t\t \t\t \r\n\t\t<a class=\"btn btn-" . action_button_class('Set_Streams') . (' p_add" href="' . $this->base . "/Set_Streams\"><icon class=\"icon-podcast\"></icon>Set EPG for Streams</a>  \t\r\n\t\t<a class=\"btn btn-danger p_add\" href=\"" . $this->base . "/index/?action=Flush\" OnClick=\"return confirm('This will delete all EPG Data. You must do Reload EPG to update all sources.');\"><icon class=\"icon-X\"></icon>Flush EPG</a>  \t\t \t\t \t\t\r\n\t\t<a class=\"btn btn-danger p_add\" href=\"" . $this->base . "/index/?action=Reload\"><icon class=\"icon-X\"></icon>Reload EPG</a>  \t\t \t\t \t\t\r\n\t\t</div>");
     }
     public function gz_get_contents($path)
     {
@@ -67,23 +67,23 @@ class Epg_AppAdmin
         if( $action == 'Flush' ) 
         {
             $intro->db->query('TRUNCATE `epg_data`;');
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('All EPG Data has been deleted. You must do Reload EPG to update all sources.');
+            echo render_alert('All EPG Data has been deleted. You must do Reload EPG to update all sources.');
         }
         if( $action == 'Reload' ) 
         {
-            $rep = _obf_0D3015381834391534383C26052A360C113F3E3D383B32([
+            $rep = send_stream_server_request([
                 'for' => 'reload_epg', 
                 'server_id' => 1
             ]);
             if( $rep == 'success' ) 
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Reload success. Please wait for 10 minutes for new data to update.');
+                echo render_alert('Reload success. Please wait for 10 minutes for new data to update.');
             }
             else
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: ' . $rep, 'danger');
+                echo render_alert('Error: ' . $rep, 'danger');
             }
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("If Reload not working properly you can login to Main server ssh and run this command:\r\n\t\t\t\t<pre>/home/xtreamcodes/iptv_xtream_codes/php/bin/php /home/xtreamcodes/iptv_xtream_codes/crons/epg.php</pre>", 'info');
+            echo render_alert("If Reload not working properly you can login to Main server ssh and run this command:\r\n\t\t\t\t<pre>/home/xtreamcodes/iptv_xtream_codes/php/bin/php /home/xtreamcodes/iptv_xtream_codes/crons/epg.php</pre>", 'info');
         }
         if( $search_txt != '' ) 
         {
@@ -104,23 +104,23 @@ class Epg_AppAdmin
         $totrows = $intro->db->returned_rows;
         $sql_all_rows = $intro->db->query('SELECT id from epg ' . $qry . ' ');
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-list"></i> ' . $intro->lang['epg_cur'] . (' (' . $totalrows . ')'), 'info');
-        echo "\r\n\t\t\r\n\t\t<fieldset>\r\n\t\t\t<form action=\"\" method=\"post\">\r\n\t\t\t\t<input type=\"text\" name=\"search_txt\" value=\"" . $search_txt . '" placeholder="' . $intro->lang['search_form'] . "\" size=\"20\">\r\n\t\t\t\t<input name=\"name\" value=\"" . $intro->lang['search'] . "\" type=\"submit\">\r\n\t\t\t</form>\r\n\t\t</fieldset>\r\n\t\t\r\n\t\t<div class=\"table-responsive\">\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>#</th>\r\n\t\t\t<th>" . $intro->lang['epg_id'] . ' ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('id', 'index') . " </th>\r\n\t\t\t<th>" . $intro->lang['epg_epg_name'] . ' ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('epg_name', 'index') . " </th>\r\n\t\t\t<th>" . $intro->lang['epg_epg_file'] . ' ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('epg_file', 'index') . " </th>\r\n\t\t\t<th> </th>\r\n\t\t\t<th>" . $intro->lang['epg_last_updated'] . ' ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('last_updated', 'index') . " </th>\r\n\t\t\t<th>Days " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('days_keep', 'index') . " </th>\r\n\t\t\t<th>" . $intro->lang['options'] . "</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
+        echo panel_open('<i class="icon-list"></i> ' . $intro->lang['epg_cur'] . (' (' . $totalrows . ')'), 'info');
+        echo "\r\n\t\t\r\n\t\t<fieldset>\r\n\t\t\t<form action=\"\" method=\"post\">\r\n\t\t\t\t<input type=\"text\" name=\"search_txt\" value=\"" . $search_txt . '" placeholder="' . $intro->lang['search_form'] . "\" size=\"20\">\r\n\t\t\t\t<input name=\"name\" value=\"" . $intro->lang['search'] . "\" type=\"submit\">\r\n\t\t\t</form>\r\n\t\t</fieldset>\r\n\t\t\r\n\t\t<div class=\"table-responsive\">\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>#</th>\r\n\t\t\t<th>" . $intro->lang['epg_id'] . ' ' . render_sort_links('id', 'index') . " </th>\r\n\t\t\t<th>" . $intro->lang['epg_epg_name'] . ' ' . render_sort_links('epg_name', 'index') . " </th>\r\n\t\t\t<th>" . $intro->lang['epg_epg_file'] . ' ' . render_sort_links('epg_file', 'index') . " </th>\r\n\t\t\t<th> </th>\r\n\t\t\t<th>" . $intro->lang['epg_last_updated'] . ' ' . render_sort_links('last_updated', 'index') . " </th>\r\n\t\t\t<th>Days " . render_sort_links('days_keep', 'index') . " </th>\r\n\t\t\t<th>" . $intro->lang['options'] . "</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
         {
             @extract($myrow);
             $i++;
-            echo "\r\n\t\t\t<tr class=\"" . _obf_0D0E3B292A301E3D17315C402B08361326052C04400E22($i) . ("\">\r\n\t\t\t\t<td class=\"center\">" . $i . "</td>\r\n\t\t\t\t<td class=\"center\">" . $id . "</td>\r\n\t\t\t\t<td>" . $epg_name . "</td>\r\n\t\t\t\t<td style='font-size:11px;'>" . $epg_file . "</td>\r\n\t\t\t\t<td>");
+            echo "\r\n\t\t\t<tr class=\"" . row_parity_class($i) . ("\">\r\n\t\t\t\t<td class=\"center\">" . $i . "</td>\r\n\t\t\t\t<td class=\"center\">" . $id . "</td>\r\n\t\t\t\t<td>" . $epg_name . "</td>\r\n\t\t\t\t<td style='font-size:11px;'>" . $epg_file . "</td>\r\n\t\t\t\t<td>");
             if( $action == 'ReloadXX' ) 
             {
                 $this->EpgReload($id, $epg_file);
             }
-            echo "</td>\r\n\t\t\t\t<td>" . (($last_updated != '' ? _obf_0D10361F073B102D294032060E21400727331210083132($last_updated) : 'Never')) . ("</td>\r\n\t\t\t\t<td>" . $days_keep . "</td>\r\n\t\t\t\t<td class=\"center\"> \r\n\t\t\t\t\t<a class=\"btn btn-info p_edit\" href=\"" . $this->base . '/Form?t=edit&amp;id=' . $id . '" title="') . $intro->lang['edit'] . ("\"><i class=\"icon-edit\"></i></a>\r\n\t\t\t\t\t<a class=\"btn btn-danger p_del intro_ui_del\" href=\"" . $this->base . '/Del?id=' . $id . '" OnClick="return false;" title="') . $intro->lang['del'] . "\"><i class=\"icon-cancel-circled2\"></i></a>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>";
+            echo "</td>\r\n\t\t\t\t<td>" . (($last_updated != '' ? elapsed_time_label($last_updated) : 'Never')) . ("</td>\r\n\t\t\t\t<td>" . $days_keep . "</td>\r\n\t\t\t\t<td class=\"center\"> \r\n\t\t\t\t\t<a class=\"btn btn-info p_edit\" href=\"" . $this->base . '/Form?t=edit&amp;id=' . $id . '" title="') . $intro->lang['edit'] . ("\"><i class=\"icon-edit\"></i></a>\r\n\t\t\t\t\t<a class=\"btn btn-danger p_del intro_ui_del\" href=\"" . $this->base . '/Del?id=' . $id . '" OnClick="return false;" title="') . $intro->lang['del'] . "\"><i class=\"icon-cancel-circled2\"></i></a>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>";
         }
         echo "</tbody>\r\n\t\t</table>\r\n\t\t</div>";
         $order = str_replace(' ', ':', $order);
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411('<div class=\'text-center\'>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?search_txt=' . $search_txt . '&amp;order=' . $order, $totalrows, $rows_per_page, $page) . '</div>');
+        echo panel_close('<div class=\'text-center\'>' . render_pagination($this->base . '/index?search_txt=' . $search_txt . '&amp;order=' . $order, $totalrows, $rows_per_page, $page) . '</div>');
     }
     public function EpgReload($epg_id, $url)
     {
@@ -205,9 +205,9 @@ class Epg_AppAdmin
             $btn['img_icon'] = 'icon-plus-squared';
             $btn['action'] = 'doAdd';
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'info');
+        echo panel_open('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'info');
         echo "\r\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\r\n\t\t<div class=\"table-responsive\">\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t\r\n\t\t<tr>\r\n\t\t\t<td>" . $intro->lang['epg_epg_name'] . (" : </td>\r\n\t\t\t<td><input  type=\"text\" name=\"epg_name\" class='form-control' value=\"" . $epg_name . '" size="30"> ' . $this->error('epg_name') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>") . $intro->lang['epg_epg_file'] . (" : </td>\r\n\t\t\t<td><input  type=\"text\" name=\"epg_file\" class='form-control' value=\"" . $epg_file . '" size="30" placeholder="Example: http://epg-site.com/the-epg-source.xml"> ' . $this->error('epg_file') . "</td>\r\n\t\t</tr>\r\n\t\t\r\n\t\t<tr>\r\n\t\t\t<td>") . $intro->lang['epg_days_keep'] . (" : </td>\r\n\t\t\t<td><input type=\"number\" min='0' max='7' name=\"days_keep\" class='form-control' value=\"" . $days_keep . '" size="30"> ' . $this->error('days_keep') . "</td>\r\n\t\t</tr>\r\n\t\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td>\r\n\t\t\t\t<input type=\"hidden\" name=\"app_name\"  value=\"" . $this->appname . "\">\r\n\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\r\n\t\t\t\t<input type=\"hidden\" name=\"id\"  value=\"" . $id . "\">\r\n\t\t\t\t<button type=\"submit\" name=\"app_action\" value=\"" . $btn['action'] . "\">\r\n\t\t\t\t\t<i class=\"" . $btn['img_icon'] . '"></i> ' . $btn['name'] . " \r\n\t\t\t\t</button>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t</div>\r\n\t\t</form>");
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function doAdd()
     {
@@ -316,8 +316,8 @@ class Epg_AppAdmin
         $totrows = $intro->db->returned_rows;
         $sql_all_rows = $intro->db->query('SELECT id from streams where type=1 ' . $qry . ' ');
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-list"></i> ' . $intro->lang['epg_cur'] . (' (' . $totalrows . ')'), 'info');
-        echo "\r\n\t\t\r\n\t\t\t<form action=\"\" method=\"post\" class=\"form-row align-items-center\">\r\n\t\t\t\t <div class=\"col-sm-3 my-1\">\r\n\t\t\t\t  <input type=\"text\" name=\"stream_display_name\" class=\"form-control\"  value=\"" . $stream_display_name . "\" placeholder=\"Type Text\">\r\n\t\t\t\t</div>\r\n\t\t\t\t <div class=\"col-sm-3 my-1\">\r\n\t\t\t\t" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('cat_id', 'All Categories', 'stream_categories', $cat_id, 'id', 'category_name', 'WHERE category_type=\'live\'', $order = '') . "\r\n\t\t\t\t</div>\r\n\t\t\t <div class=\"col-auto my-1\">\r\n\t\t\t <input class=\"btn btn-primary\" name=\"name\" value=\"" . $intro->lang['search'] . "\" type=\"submit\">\r\n\t\t\t \r\n\t\t\t</div>\r\n\t\t\t\r\n\t\t\t</form>\r\n\t\r\n\t\t\r\n\t\t<div class=\"table-responsive\">\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>ID</th>\r\n\t\t\t<th>Category</th>\r\n\t\t\t<th>Streams</th>\r\n\t\t\t<th>EPG Source</th>\r\n\t\t\t<th>Channel ID</th>\r\n\t\t\t<th>Lang</th>\r\n\t\t\r\n\t\t\t<th>" . $intro->lang['options'] . "</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
+        echo panel_open('<i class="icon-list"></i> ' . $intro->lang['epg_cur'] . (' (' . $totalrows . ')'), 'info');
+        echo "\r\n\t\t\r\n\t\t\t<form action=\"\" method=\"post\" class=\"form-row align-items-center\">\r\n\t\t\t\t <div class=\"col-sm-3 my-1\">\r\n\t\t\t\t  <input type=\"text\" name=\"stream_display_name\" class=\"form-control\"  value=\"" . $stream_display_name . "\" placeholder=\"Type Text\">\r\n\t\t\t\t</div>\r\n\t\t\t\t <div class=\"col-sm-3 my-1\">\r\n\t\t\t\t" . render_database_select('cat_id', 'All Categories', 'stream_categories', $cat_id, 'id', 'category_name', 'WHERE category_type=\'live\'', $order = '') . "\r\n\t\t\t\t</div>\r\n\t\t\t <div class=\"col-auto my-1\">\r\n\t\t\t <input class=\"btn btn-primary\" name=\"name\" value=\"" . $intro->lang['search'] . "\" type=\"submit\">\r\n\t\t\t \r\n\t\t\t</div>\r\n\t\t\t\r\n\t\t\t</form>\r\n\t\r\n\t\t\r\n\t\t<div class=\"table-responsive\">\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>ID</th>\r\n\t\t\t<th>Category</th>\r\n\t\t\t<th>Streams</th>\r\n\t\t\t<th>EPG Source</th>\r\n\t\t\t<th>Channel ID</th>\r\n\t\t\t<th>Lang</th>\r\n\t\t\r\n\t\t\t<th>" . $intro->lang['options'] . "</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
         $i = 0;
         $cur_host = [];
         $cur_host['host'] = '-';
@@ -328,10 +328,10 @@ class Epg_AppAdmin
         {
             @extract($row);
             $i++;
-            echo "\r\n\t\t\t<tr class=\"" . _obf_0D0E3B292A301E3D17315C402B08361326052C04400E22($i) . ('" id="ChannelDataRow' . $id . "\">\r\n\t\t\t\t<td class=\"center\">" . $id . "</td>\r\n\t\t\t\t<td>") . $array['stream_categories'][$category_id] . ("</td>\r\n\t\t\t\t<td id='StrmName_" . $id . '\'>' . $stream_display_name . "</td>\r\n\t\t\t\t<td class=\"center\" id=\"epgnameX_" . $id . '">' . $epgname . "</td>\r\n\t\t\t\t<td class=\"center\" id=\"channelX_" . $id . '">' . $channel_id . "</td>\r\n\t\t\t\t<td class=\"center\" id=\"epg_langX_" . $id . '">' . $epg_lang . "</td>\r\n\t\t\t\t<td class=\"center\"> \r\n\t\t\t\t\t<a class=\"btn btn-info EditStreamRow\"  href=\"" . $this->base . '/EditStream?NH=1&id=' . $id . '" data-id="' . $id . '" title="') . $intro->lang['edit'] . ("\"><i class=\"icon-edit\"></i></a>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td colspan=\"5\" id='chRow" . $id . "'></td>\r\n\t\t\t</tr>\r\n\t\t\t");
+            echo "\r\n\t\t\t<tr class=\"" . row_parity_class($i) . ('" id="ChannelDataRow' . $id . "\">\r\n\t\t\t\t<td class=\"center\">" . $id . "</td>\r\n\t\t\t\t<td>") . $array['stream_categories'][$category_id] . ("</td>\r\n\t\t\t\t<td id='StrmName_" . $id . '\'>' . $stream_display_name . "</td>\r\n\t\t\t\t<td class=\"center\" id=\"epgnameX_" . $id . '">' . $epgname . "</td>\r\n\t\t\t\t<td class=\"center\" id=\"channelX_" . $id . '">' . $channel_id . "</td>\r\n\t\t\t\t<td class=\"center\" id=\"epg_langX_" . $id . '">' . $epg_lang . "</td>\r\n\t\t\t\t<td class=\"center\"> \r\n\t\t\t\t\t<a class=\"btn btn-info EditStreamRow\"  href=\"" . $this->base . '/EditStream?NH=1&id=' . $id . '" data-id="' . $id . '" title="') . $intro->lang['edit'] . ("\"><i class=\"icon-edit\"></i></a>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td colspan=\"5\" id='chRow" . $id . "'></td>\r\n\t\t\t</tr>\r\n\t\t\t");
         }
         echo "</tbody>\r\n\t\t</table>\r\n\t\t</div>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411('<div class=\'text-center\'>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/Set_Streams?' . $params, $totalrows, $rows_per_page, $page) . '</div>');
+        echo panel_close('<div class=\'text-center\'>' . render_pagination($this->base . '/Set_Streams?' . $params, $totalrows, $rows_per_page, $page) . '</div>');
         echo "\t\t<script>\r\n\t\tvar spin = \"<span class='icon-spin5 animate-spin'></span>\";\r\n\t\t\$(document).on('click', '.EditStreamRow', function(e){\r\n            e.preventDefault();\r\n\t\t\t\r\n\t\t\t\r\n\t\t\tvar id = \$(this).data('id');\r\n\t\t\tvar url = \$(this).attr('href');\r\n\t\t\tvar resultDiv = \$(\"#chRow\" + id);\r\n\t\t\t\r\n\t\t\tresultDiv.html(spin);\r\n\t\t\t\$.get( url + \"&_dd=\" + \$.now(), function( data ) {\r\n\t\t\t\t\r\n\t\t\t\tresultDiv.html(data);\r\n\t\t\t});\r\n\t\t\r\n        });\r\n\t\t\r\n\t\t\$(document).on('click', '.btnCloseFrmChEdit', function(e){\r\n\t\t\t\$(\"#\"+\$(this).data('id')).html('');\r\n\t\t});\r\n\t\t\r\n\t\t\$(document).on(\"submit\", \".frmSaveStream\", function (e) {\r\n\t\t\t\r\n\t\t\tvar chID = \$(this).data('id');\r\n\t\t\t//alert(\$(this).data('id') +' '+ \$(this).attr('action'));\r\n\t\t\t\r\n\t\t\tvar chName = \$(\"#stream_name_\" + chID).val();\r\n\t\t\tif(chName != \"\"){\r\n\t\t\t\t\$(\"#StrmName_\" + chID).html(chName);\r\n\t\t\t}\r\n\t\t\tvar spnResult = \$(\"#frmSpanResult\" + chID);\r\n\t\t\tspnResult.html(spin);\r\n\t\t\t\$.post( \$(this).attr('action')  ,\$(this).serialize(),\r\n\t\t\t\tfunction(data){\r\n\t\t\t\t\tspnResult.html(data);\r\n\t\t\t\t\t//\$(this).style(\"background-color: #5cb85c;border-color: #4cae4c;\");\r\n\t\t\t\t\t\r\n\t\t\t\t\t\t\$(\"#epgnameX_\"+ chID).html(\$(\"#dropdown_epg_id\" + chID + \" option:selected\").text());\r\n\t\t\t\t\t\t\$(\"#channelX_\"+ chID).html(\$(\"#dropdown_epg_chanel\" + chID + \" option:selected\").text());\r\n\t\t\t\t\t\t\$(\"#epg_langX_\"+ chID).html(\$(\"#dropdown_epg_lang\" + chID + \" option:selected\").text());\r\n\t\t\t\t\t\r\n\t\t\t\t\t\$(\"#ChannelDataRow\" + chID).css(\"background-color\", \"#5cb85c\");\r\n\t\t\t\t}\r\n\t\t\t);\r\n\t\t\treturn false;\r\n\t\t});\r\n\t\t\r\n\t\t\$(document).on('change', '.select_epg_source', function(e){\r\n            e.preventDefault();\r\n\t\t\tvar epgval=\$(this).val();\r\n\t\t\tvar stream_id=\$(this).data('stream_id');\r\n\t\t\t\r\n\t\t\t//alert(epgval);\r\n\t\t\tvar url = '";
         echo $this->base;
         echo "/get_chanel/?_=' + new Date().getTime() + '&NH=1&streamid='+stream_id+'&epg_id='+epgval;\r\n\t\t\tvar resultDiv = \$(\"#result_epg_channel_\" + stream_id);\r\n\t\t\tresultDiv.html(spin);\r\n\t\t\t\$.get( url, function( data ) {\r\n\t\t\t\tresultDiv.html(data);\t\r\n\t\t\t});\r\n\r\n\t\t\t\r\n        });\r\n\t\t\r\n\t\t\$(document).on('change', '.select_epg_chanel', function(e){\r\n            e.preventDefault();\r\n\t\t\tvar channel_id = \$(this).val();\r\n\t\t\tvar stream_id = \$(this).data('stream_id');\r\n\t\t\tvar epg_id = \$('#dropdown_epg_id'+stream_id).val();\r\n\r\n\t\t\tvar url = '";

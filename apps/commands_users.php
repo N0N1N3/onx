@@ -21,7 +21,7 @@ class Commands_users_AppAdmin
         $this->admin = $intro->auth->sess_admin();
         if( $this->admin['level'] != 1 ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Sorry: no access!!!', 'danger') );
+            exit( render_alert('Sorry: no access!!!', 'danger') );
         }
     }
     public function error($index = '')
@@ -33,7 +33,7 @@ class Commands_users_AppAdmin
     {
         global $intro;
         global $sess_admin;
-        echo "\n\t\t<div class=\"app_nav\">\n\t\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $intro->app_url('commands_users', 'index') . "\">\n\t\t\t\t<icon class=\"icon-code\"></icon>\n\t\t\t\tBulk Commands for Users\n\t\t\t</a>\n\t\t\t\n\t\t\t<a class=\"btn btn-default\" href=\"" . $intro->app_url('commands', 'index') . "\">\n\t\t\t\t<icon class=\"icon-list\"></icon>\n\t\t\t\tBulk Commands for Codes\n\t\t\t</a>\n\t\t</div>");
+        echo "\n\t\t<div class=\"app_nav\">\n\t\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $intro->app_url('commands_users', 'index') . "\">\n\t\t\t\t<icon class=\"icon-code\"></icon>\n\t\t\t\tBulk Commands for Users\n\t\t\t</a>\n\t\t\t\n\t\t\t<a class=\"btn btn-default\" href=\"" . $intro->app_url('commands', 'index') . "\">\n\t\t\t\t<icon class=\"icon-list\"></icon>\n\t\t\t\tBulk Commands for Codes\n\t\t\t</a>\n\t\t</div>");
     }
     public function index()
     {
@@ -87,9 +87,9 @@ class Commands_users_AppAdmin
         }
         $is_mag = $is_e2 = 0;
         $this->max_input_vars = $max_input_vars;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Users Oprations', 'danger');
-        echo "\n\t\t<form id=\"form_add\" action=\"\" method=\"post\">\n\t\tThis will search for all users (User/MAG/E2) Except: Restreamers\n\t\t<table class='table table-bordered' style='max-width:600px'>\n\t\t<tr>\n\t\t\t\t<td>IS MAG:</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('is_mag', $is_mag, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td>IS Enigma2:</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('is_e2', $is_e2, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t</tr>\n\n\t\t<tr>\n\t\t\t\t<td>Bulk Users</td>\n\t\t\t\t<td><input type='hidden' name='bulk_users_op' value='='></td>\n\t\t\t\t<td><textarea style=\"width:500px;height:50px\" name=\"bulk_users\" value=\"\" id=\"bulk_users\"></textarea>\n\t\t\t\t<br/>Put each user in separate line.\n\t\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td>Username</td>\n\t\t\t\t<td>Use * for wildcards <input type='hidden' name='username_op' value='LIKE'></td>\n\t\t\t\t<td><input type=\"text\" name=\"username\" value=\"\" id=\"username\" /> Put * to list all users</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td>Fullname</td>\n\t\t\t\t<td>Use * for wildcards <input type='hidden' name='fullname_op' value='LIKE'></td>\n\t\t\t\t<td><input type=\"text\" name=\"fullname\" value=\"\" id=\"fullname\" /> exaple: jhon* or *hon* </td>\n\t\t</tr> \n\n\t\t<tr>\n\t\t\t\t<td>Reseller:</td>\n\t\t\t\t<td>" . $this->operator('member_id') . "</td>\n\t\t\t\t<td>" . $this->form_resellers('member_id', 'ALL ...') . "</td>\n\t\t</tr> \n\t\t<tr>\n\t\t\t\t<td>Days (Months)</td>\n\t\t\t\t<td>" . $this->operator('period') . "</td>\n\t\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period', $array['period'], '', 'ALL ...') . "</td>\n\t\t</tr> \n\t\t\n\t\t<!--\n\t\t<tr>\n\t\t\t\t<td>Status</td>\n\t\t\t\t<td>" . $this->operator('status') . "</td>\n\t\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('status', $intro->status, '', 'ALL ...') . ("</td>\n\t\t</tr>\n\t\t-->\n\t\t\n\t\t<tr>\n\t\t\t\t<td>Row Limit : " . $max_input_vars . "</td>\n\t\t\t\t<td> Example:</td>\n\t\t\t\t<td><input type=\"text\" name=\"limit\" value=\"0\" id=\"limit\" size=\"10\" /> 0= unlimited\n\t\t\t\t<ul><li>0,1000 this will list first 1000 records</li>\n\t\t\t\t<li>1000,1000 this will skip 1000 records first and list the next 1000  </li>\n\t\t\t\t<li>2000,1000 this will skip 2000 records first and list the next 1000</li>\n\t\t\t\t\n\t\t\t\t</ul>\n\t\t\t\tUse the limit to update large data.\n\t\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td> </td>\n\t\t\t\t<td> </td>\n\t\t\t\t<td><input name=\"name\" value=\" Search Users\" type=\"submit\"></td>\n\t\t</tr>\t\t\n\t\t</table>\n\t\t<input type=\"hidden\" name=\"max_input_vars\" value=\"" . $max_input_vars . "\" />\n\t\t</form>");
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_open('Users Oprations', 'danger');
+        echo "\n\t\t<form id=\"form_add\" action=\"\" method=\"post\">\n\t\tThis will search for all users (User/MAG/E2) Except: Restreamers\n\t\t<table class='table table-bordered' style='max-width:600px'>\n\t\t<tr>\n\t\t\t\t<td>IS MAG:</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>" . render_checkbox('is_mag', $is_mag, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td>IS Enigma2:</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>" . render_checkbox('is_e2', $is_e2, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t</tr>\n\n\t\t<tr>\n\t\t\t\t<td>Bulk Users</td>\n\t\t\t\t<td><input type='hidden' name='bulk_users_op' value='='></td>\n\t\t\t\t<td><textarea style=\"width:500px;height:50px\" name=\"bulk_users\" value=\"\" id=\"bulk_users\"></textarea>\n\t\t\t\t<br/>Put each user in separate line.\n\t\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td>Username</td>\n\t\t\t\t<td>Use * for wildcards <input type='hidden' name='username_op' value='LIKE'></td>\n\t\t\t\t<td><input type=\"text\" name=\"username\" value=\"\" id=\"username\" /> Put * to list all users</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td>Fullname</td>\n\t\t\t\t<td>Use * for wildcards <input type='hidden' name='fullname_op' value='LIKE'></td>\n\t\t\t\t<td><input type=\"text\" name=\"fullname\" value=\"\" id=\"fullname\" /> exaple: jhon* or *hon* </td>\n\t\t</tr> \n\n\t\t<tr>\n\t\t\t\t<td>Reseller:</td>\n\t\t\t\t<td>" . $this->operator('member_id') . "</td>\n\t\t\t\t<td>" . $this->form_resellers('member_id', 'ALL ...') . "</td>\n\t\t</tr> \n\t\t<tr>\n\t\t\t\t<td>Days (Months)</td>\n\t\t\t\t<td>" . $this->operator('period') . "</td>\n\t\t\t\t<td>" . render_empty_default_select('period', $array['period'], '', 'ALL ...') . "</td>\n\t\t</tr> \n\t\t\n\t\t<!--\n\t\t<tr>\n\t\t\t\t<td>Status</td>\n\t\t\t\t<td>" . $this->operator('status') . "</td>\n\t\t\t\t<td>" . render_empty_default_select('status', $intro->status, '', 'ALL ...') . ("</td>\n\t\t</tr>\n\t\t-->\n\t\t\n\t\t<tr>\n\t\t\t\t<td>Row Limit : " . $max_input_vars . "</td>\n\t\t\t\t<td> Example:</td>\n\t\t\t\t<td><input type=\"text\" name=\"limit\" value=\"0\" id=\"limit\" size=\"10\" /> 0= unlimited\n\t\t\t\t<ul><li>0,1000 this will list first 1000 records</li>\n\t\t\t\t<li>1000,1000 this will skip 1000 records first and list the next 1000  </li>\n\t\t\t\t<li>2000,1000 this will skip 2000 records first and list the next 1000</li>\n\t\t\t\t\n\t\t\t\t</ul>\n\t\t\t\tUse the limit to update large data.\n\t\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td> </td>\n\t\t\t\t<td> </td>\n\t\t\t\t<td><input name=\"name\" value=\" Search Users\" type=\"submit\"></td>\n\t\t</tr>\t\t\n\t\t</table>\n\t\t<input type=\"hidden\" name=\"max_input_vars\" value=\"" . $max_input_vars . "\" />\n\t\t</form>");
+        echo panel_close();
         echo "\t\t<script type=\"text/javascript\">\n\t\t\$(document).ready(function(){\n\t\t\t\$(\"#form_add\").submit( function () {   \n\t\t\t\t\$('#result').html('loading...');\n\t\t\t\t\$.post('";
         echo $this->base;
         echo "/doSearch?NH=1',\$(this).serialize(),function(data){\n\t\t\t\t\t\$(\"#result\").html(data)\n\t\t\t\t}\n\t\t\t  );\n\t\t\t  return false;   \n\t\t\t});   \n\t\t});\n\t\t</script>\n\t\t<div id=\"result\"></div>\n\t\t";
@@ -185,7 +185,7 @@ class Commands_users_AppAdmin
     {
         global $intro;
         global $array;
-        $limit = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('limit'), ',');
+        $limit = filter_alphanumeric($intro->input->post('limit'), ',');
         $max_input_vars = intval($intro->input->post('max_input_vars'));
         if( $limit != 0 ) 
         {
@@ -206,20 +206,20 @@ class Commands_users_AppAdmin
         $totalrows = $intro->db->returned_rows;
         if( $max_input_vars < $totalrows ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>We found: ' . number_format($totalrows) . (" Users.\n\t\t\t<br/>Users are more than " . $max_input_vars . ", please narrow your search.<br/>\n\t\t\tYou can run the following commands on the (") . number_format($totalrows) . ' rows) at once.</h4>', 'info');
+            echo render_alert('<h4>We found: ' . number_format($totalrows) . (" Users.\n\t\t\t<br/>Users are more than " . $max_input_vars . ", please narrow your search.<br/>\n\t\t\tYou can run the following commands on the (") . number_format($totalrows) . ' rows) at once.</h4>', 'info');
             $this->sqlCMD($qry, $totalrows);
             exit();
         }
         if( $totalrows > 0 ) 
         {
             echo '<form action="' . $this->base . '/doCMD" method="post" name="fieldsForm"  id="fieldsForm">';
-            echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Found Users (' . $totalrows . ') ', 'info');
-            echo "\n\t\t\t<table class=\"DataTable table-striped table-bordered table-condensed\" id=\"CodesTable\">\n\t\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>ID " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('id', 'index') . " </th>\n\t\t\t\t<th></th>\n\t\t\t\t<th>Reseller</th>\n\t\t\t\t<th>Fullname</th>";
+            echo panel_open('Found Users (' . $totalrows . ') ', 'info');
+            echo "\n\t\t\t<table class=\"DataTable table-striped table-bordered table-condensed\" id=\"CodesTable\">\n\t\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>ID " . render_sort_links('id', 'index') . " </th>\n\t\t\t\t<th></th>\n\t\t\t\t<th>Reseller</th>\n\t\t\t\t<th>Fullname</th>";
             if( intval($intro->input->post('is_mag')) == 1 ) 
             {
                 echo '<th>MAC</th>';
             }
-            echo '<th>Username ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('username', 'index') . " </th>\n\t\t\t\t<th>Password</th>\n\t\t\t\t<th>Period</th>\n\t\t\t\t\n\t\t\t\t<th>Expire</th>\n\t\t\t\t<th>" . (($this->admin['level'] == 1 ? 'Admin ' : '')) . "Notes</th>\n\t\t\t\t<th>MAX Conn.</th>\n\t\t\t\t<th> </th>\n\t\t\t\t<th>Options</th>\n\t\t\t</tr>\n\t\t\t</thead>\n\t\t\t\n\t\t\t<tbody>";
+            echo '<th>Username ' . render_sort_links('username', 'index') . " </th>\n\t\t\t\t<th>Password</th>\n\t\t\t\t<th>Period</th>\n\t\t\t\t\n\t\t\t\t<th>Expire</th>\n\t\t\t\t<th>" . (($this->admin['level'] == 1 ? 'Admin ' : '')) . "Notes</th>\n\t\t\t\t<th>MAX Conn.</th>\n\t\t\t\t<th> </th>\n\t\t\t\t<th>Options</th>\n\t\t\t</tr>\n\t\t\t</thead>\n\t\t\t\n\t\t\t<tbody>";
             $i = 0;
             while( $myrow = $intro->db->fetch_assoc($result) ) 
             {
@@ -258,7 +258,7 @@ class Commands_users_AppAdmin
             echo "</tbody>\n\t\t\t</table>";
             $this->optionCMD();
             echo '</fieldset>';
-            echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+            echo panel_close();
             echo "\n\t\t\t<input type='hidden' name='totalrows' value='" . $totalrows . "'>\n\t\t\t</form>";
             echo '<div id="resultCMD"></div>';
             echo $this->base;
@@ -266,7 +266,7 @@ class Commands_users_AppAdmin
         }
         else
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Nothing found.', 'danger');
+            echo render_alert('Nothing found.', 'danger');
         }
     }
     public function doCMD()
@@ -276,7 +276,7 @@ class Commands_users_AppAdmin
         $totalrows = intval($intro->input->post('totalrows'));
         if( !is_array($selected_fld) || count($selected_fld) <= 0 ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Please select Users', 'danger') );
+            exit( render_alert('Error: Please select Users', 'danger') );
         }
         $IDs = implode(',', $selected_fld);
         $qry = ' WHERE id IN (' . $IDs . ')';
@@ -289,9 +289,9 @@ class Commands_users_AppAdmin
         global $array;
         global $type;
         global $status;
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Warning: Warning: Warning: Backup your database first!!! ', 'danger');
+        echo render_alert('Warning: Warning: Warning: Backup your database first!!! ', 'danger');
         $i = 1;
-        echo " \n\t\t<table class=\"table table-bordered\" id=\"TableCMD\">\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"delete\"/>\n\t\t\t<td style=\"width:250px\">" . $i++ . "- Delete Users from Database.</td>\n\t\t\t<td> </td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"renew\"/></td>\n\t\t\t<td>" . $i++ . "- Renew For: </td>\n\t\t\t<td> " . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('renew_val', $array['period'], '') . " this will renew all and extend expire date. </td>\n\t\t</tr>\n\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"date_expire\"/></td>\n\t\t\t<td>" . $i++ . "- Update Expire Date (End Date): </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"date_expire_val\" value=\"\" maxlength=\"10\" placeholder=\"yyyy-mm-dd\" /></td>\n\t\t</tr>\n\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"member_id\"/></td>\n\t\t\t<td>" . $i++ . "- Change (Reseller): </td>\n\t\t\t<td> " . form_resellers('member_id_val', 0) . " </td>\n\t\t</tr>\n\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"period\"/></td>\n\t\t\t<td>" . $i++ . "- Change Days (Months): </td>\n\t\t\t<td> " . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period_val', $array['period'], '') . " this will change the Period only and will not change expire date. </td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"forced_country\"/></td>\n\t\t\t<td>" . $i++ . "- Override General Country Restriction : </td>\n\t\t\t<td>" . forced_country('') . "</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"bouquets\"/></td>\n\t\t\t<td>" . $i++ . "- Change Bouquets:\n\t\t\t\t<div>\n\t\t\t\t\t   <input type=\"checkbox\" id=\"checkAll\"/> <b>Check All</b>\n\t\t\t\t</div>\n\t\t\t\t<h3>Choose from the following:</h3>\n\t\t\t\t<div style='color:red;'>\n\t\t\t\t\t<input type=\"radio\" name=\"bouquetsOptions\" value=\"all\"/>\n\t\t\t\t\t(Replace ALL) This will override all Bouquets for all selected codes.\n\t\t\t\t</div>\n\t\t\t\t<div style='color:green;'>\n\t\t\t\t\t<input type=\"radio\" name=\"bouquetsOptions\" value=\"add\"/>\n\t\t\t\t\t(Add Selected) Select the Bouquets to add to codes , this option will keep all packages and add the new ones you select.\n\t\t\t\t</div>\n\t\t\t\t<div style='color:blue;'>\n\t\t\t\t\t<input type=\"radio\" name=\"bouquetsOptions\" value=\"remove\"/>\n\t\t\t\t\t(Remove Selected) Remove selected Bouquets, this option will keep all packages and remove the new ones you select.\n\t\t\t\t</div>\n\t\t\t</td>\n\t\t\t<td id=\"BQ_CHECK_BOXES\">" . bouquets([]) . "</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"fullname\"/></td>\n\t\t\t<td>" . $i++ . "- Change Fullname: </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"fullname_val\" value=\"\" maxlength=\"50\" size='40' /></td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"useragent\"/></td>\n\t\t\t<td>" . $i++ . "- Change Useragent: </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"useragent_val\" value=\"\" maxlength=\"150\" size='40' placeholder='Useragent' /></td>\n\t\t</tr>";
+        echo " \n\t\t<table class=\"table table-bordered\" id=\"TableCMD\">\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"delete\"/>\n\t\t\t<td style=\"width:250px\">" . $i++ . "- Delete Users from Database.</td>\n\t\t\t<td> </td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"renew\"/></td>\n\t\t\t<td>" . $i++ . "- Renew For: </td>\n\t\t\t<td> " . render_empty_default_select('renew_val', $array['period'], '') . " this will renew all and extend expire date. </td>\n\t\t</tr>\n\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"date_expire\"/></td>\n\t\t\t<td>" . $i++ . "- Update Expire Date (End Date): </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"date_expire_val\" value=\"\" maxlength=\"10\" placeholder=\"yyyy-mm-dd\" /></td>\n\t\t</tr>\n\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"member_id\"/></td>\n\t\t\t<td>" . $i++ . "- Change (Reseller): </td>\n\t\t\t<td> " . form_resellers('member_id_val', 0) . " </td>\n\t\t</tr>\n\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"period\"/></td>\n\t\t\t<td>" . $i++ . "- Change Days (Months): </td>\n\t\t\t<td> " . render_empty_default_select('period_val', $array['period'], '') . " this will change the Period only and will not change expire date. </td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"forced_country\"/></td>\n\t\t\t<td>" . $i++ . "- Override General Country Restriction : </td>\n\t\t\t<td>" . forced_country('') . "</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"bouquets\"/></td>\n\t\t\t<td>" . $i++ . "- Change Bouquets:\n\t\t\t\t<div>\n\t\t\t\t\t   <input type=\"checkbox\" id=\"checkAll\"/> <b>Check All</b>\n\t\t\t\t</div>\n\t\t\t\t<h3>Choose from the following:</h3>\n\t\t\t\t<div style='color:red;'>\n\t\t\t\t\t<input type=\"radio\" name=\"bouquetsOptions\" value=\"all\"/>\n\t\t\t\t\t(Replace ALL) This will override all Bouquets for all selected codes.\n\t\t\t\t</div>\n\t\t\t\t<div style='color:green;'>\n\t\t\t\t\t<input type=\"radio\" name=\"bouquetsOptions\" value=\"add\"/>\n\t\t\t\t\t(Add Selected) Select the Bouquets to add to codes , this option will keep all packages and add the new ones you select.\n\t\t\t\t</div>\n\t\t\t\t<div style='color:blue;'>\n\t\t\t\t\t<input type=\"radio\" name=\"bouquetsOptions\" value=\"remove\"/>\n\t\t\t\t\t(Remove Selected) Remove selected Bouquets, this option will keep all packages and remove the new ones you select.\n\t\t\t\t</div>\n\t\t\t</td>\n\t\t\t<td id=\"BQ_CHECK_BOXES\">" . bouquets([]) . "</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"fullname\"/></td>\n\t\t\t<td>" . $i++ . "- Change Fullname: </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"fullname_val\" value=\"\" maxlength=\"50\" size='40' /></td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"useragent\"/></td>\n\t\t\t<td>" . $i++ . "- Change Useragent: </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"useragent_val\" value=\"\" maxlength=\"150\" size='40' placeholder='Useragent' /></td>\n\t\t</tr>";
         echo "\n\t\t<tr>\t\n\t\t\t<td> </td>\n\t\t\t<td> <input class=\"btn btn-danger\" name=\"namesubbtn\" value=\"  " . (($totalrows > 0 ? ' Update All (' . number_format($totalrows) . ') rows Now!' : '  GO  ')) . " \" type=\"submit\" OnClick=\"return confirm('Are you sure? this is final.');\"></td>\n\t\t\t<td> </td>\n\t\t</tr>\n\t\t</table>";
         echo "\n\t\t<style>\n\t\t\t#TableCMD tr{cursor:pointer}\n\t\t</style>\n\t\t<script>\n\t\t\$(document).ready(function(){\n\t\t\t\$(\"#TableCMD input[type='radio']\").on( \"click\", function() {\n\t\t\t\t\n\t\t\t\t\$(\"#TableCMD tr\").removeClass('info');\n\t\t\t\t\$(this).closest('tr').addClass('info');\n\t\t\t});\n\t\t\t\$('#TableCMD tr').click(function() {\n\t\t\t\t\n\t\t\t\t\$(\"#TableCMD tr\").removeClass('info');\n\t\t\t\t\$(this).addClass('info');\n\t\t\t\t\$(this).find('td:first-child input:radio').prop('checked', true);\n\t\t\t});\n\t\t\t\n\t\t\t\$(\"#checkAll\").change(function () {\n\t\t\t\t\$(\"#BQ_CHECK_BOXES input:checkbox\").prop('checked', \$(this).prop(\"checked\"));\n\t\t\t});\n\t\t\t\n\t\t\t\$(\"#forced_country,#renew_val,#period_val\").addClass('chosen').chosen({search_contains: true});\n\t\t\t\$(\"select[name='member_id_val']\").addClass('chosen').chosen({search_contains: true});\n\t\t\t\n\t\t});\n\t\t</script>";
     }
@@ -324,20 +324,20 @@ class Commands_users_AppAdmin
         }
         if( $maa == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Please choose command. ', 'danger');
+            echo render_alert('Error: Please choose command. ', 'danger');
             exit();
         }
         $qry = $_POST['qry'];
         if( $qry == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Unknown Query !!! ', 'danger');
+            echo render_alert('Error: Unknown Query !!! ', 'danger');
             exit();
         }
         $qry = preg_replace('/AND/', 'WHERE', $qry, 1);
         $qry = str_replace('WHERE id NOT IN', 'AND id NOT IN', $qry);
         if( $qry == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Please choose command. ', 'danger');
+            echo render_alert('Error: Please choose command. ', 'danger');
             exit();
         }
         $num = $num2 = 0;
@@ -368,7 +368,7 @@ class Commands_users_AppAdmin
             }
             else
             {
-                exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('ERROR: choose the period : 1 or 3 or 6 or 16 months etc... ', 'danger') );
+                exit( render_alert('ERROR: choose the period : 1 or 3 or 6 or 16 months etc... ', 'danger') );
             }
         }
         else if( $maa == 'date_expire' ) 
@@ -434,7 +434,7 @@ class Commands_users_AppAdmin
             $intro->db->query('UPDATE users set ' . $field . '=\'' . $value . '\' ' . $qry . ';');
             $num = $intro->db->affected_rows;
         }
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232(' Affected Rows = (' . $num . ') ', 'success');
+        echo render_alert(' Affected Rows = (' . $num . ') ', 'success');
     }
     public function calcPeriod($period, $expire)
     {
