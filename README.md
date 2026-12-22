@@ -32,3 +32,7 @@ php -l tools/list_obf.php
 Syntax checks do not exercise the application. For a behavior change, describe the affected action, give steps to reproduce the original problem and record the expected and observed results after the fix. Include a failure case. For example, when changing logging, check that a failed action can be traced without exposing credentials.
 
 Remove secrets, customer records and server addresses from examples before posting an issue or pull request.
+
+## License
+
+ONX is licensed under the [MIT License](LICENSE). Bundled third-party components retain their respective licenses and copyright notices.
