@@ -2,6 +2,7 @@
 class Mag_AppAdmin
 {
     public $appname = null;
+    public $cur_date = null;
     public $base = null;
     public $img_path = null;
     public $qry_admin = '';
@@ -443,7 +444,7 @@ class Mag_AppAdmin
     }
     public function getEndDate($date_expire, $period)
     {
-        $rem = _obf_0D0B35352F210E3915162B31313632322D080512342E01(date('Y-m-d'), $date_expire);
+        $rem = datediff(date('Y-m-d'), $date_expire);
         if( $rem > 0 ) 
         {
             $this->cur_date = $date_expire;
@@ -852,7 +853,7 @@ class Mag_AppAdmin
         $dataUser['is_trial'] = (in_array($period, $array['free']) && $period != -1 ? 1 : 0);
         if( $package > 0 ) 
         {
-            $pkg = _obf_0D0E122A21280A14271F3B1D1727291E290A0A2A092E11($package);
+            $pkg = package_with_expiry($package);
             $dataUser['max_connections'] = $pkg['max_connections'];
             $dataUser['exp_date'] = $pkg['exp_date'];
             $dataUser['is_trial'] = $pkg['is_trial'];

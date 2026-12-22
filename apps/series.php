@@ -458,7 +458,7 @@ class Series_AppAdmin
         }
         if( $user > 0 ) 
         {
-            $host_port = _obf_0D30011C3F2A2E3F22302707253C09162F3D0E082D0E11('host_port');
+            $host_port = main_server_endpoint('host_port');
             $sql = $intro->db->query('SELECT * from users WHERE id=' . $user . ';');
             $r = $intro->db->fetch_assoc($sql);
             $host_port = $host_port . ('series/' . $r['username'] . '/' . $r['password']);
@@ -904,7 +904,7 @@ class Series_AppAdmin
             $data['added'] = $added;
             $intro->db->insert('streams', $data);
             $stream_id = $intro->db->insert_id();
-            _obf_0D15132B233C152840360D0A271F3C223C23242C103101('add', $stream_id, $load_balancer_servers[0], $direct_source);
+            sync_vod_servers('add', $stream_id, $load_balancer_servers[0], $direct_source);
             $dataEp = [];
             $dataEp['series_id'] = $sid;
             $dataEp['season_num'] = ($season == 0 ? $season_num : $season);

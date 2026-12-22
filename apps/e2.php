@@ -304,7 +304,7 @@ class E2_AppAdmin
         }
         $user = $username;
         $pass = $password;
-        $url = _obf_0D30011C3F2A2E3F22302707253C09162F3D0E082D0E11();
+        $url = main_server_endpoint('m3u');
         if( $this->adminRow['host'] != '' ) 
         {
             $url['host'] = $this->adminRow['host'];

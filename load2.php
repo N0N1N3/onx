@@ -963,7 +963,7 @@ namespace
         ];
         $data = file_get_contents($main_url, false, stream_context_create($context));
         $error = error_get_last();
-        if( isset($error['message']) && $error['message'] != '' ) 
+        if ($data === false && isset($error['message']))
         {
             log_admin_action('remote-cmd', 'cmd-error', $error['message'] . ('<br/> ' . $main_url), '');
             return 'err:sys:log';
@@ -1101,7 +1101,7 @@ namespace
         $sql = $intro->db->query('SELECT adminid FROM ' . PREFIX . '_admin ');
         while( $row = $intro->db->fetch_assoc($sql) ) 
         {
-            $intro->db->query_fast('UPDATE ' . PREFIX . '_admin set balance=' . floatval(calculate_admin_balance(intval($row['adminid']))) . ' WHERE adminid=' . intval($row['adminid']) . ';');
+            refresh_admin_balance($row['adminid']);
         }
     }
     function rebuild_admin_hierarchy()

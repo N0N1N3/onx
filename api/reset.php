@@ -70,7 +70,7 @@ class Reset
         }
         else
         {
-            log_admin_action('ResetApp', 'login_fail', 'User=' . $this->user . '<br/> Pass=' . $this->pass . ' enc=(' . $password . ')', $this->user);
+            log_admin_action('ResetApp', 'login_fail', '', $this->user);
             $this->msg(200, 'Login Error Please check User/Password!');
         }
     }

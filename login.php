@@ -88,7 +88,7 @@ class Login
             $this->error["pass"] = "";
             $this->error["user"] = $this->error["pass"];
             $this->LoginTries($admin_name);
-            log_admin_action($this->appname, "login_fail", "User=" . $admin_name . "<br/>Pass=" . $password, $admin_name);
+            log_admin_action($this->appname, "login_fail", "", $admin_name);
             unset($password);
             $this->Login();
             exit;
@@ -202,27 +202,33 @@ class Login
         global $site_url;
         $admin_name = trim($_POST['admin_name']);
         $email = trim($_POST['email']);
-        $result = $intro->db->query('SELECT * FROM ' . PREFIX . ('_admin WHERE adm_username=\'' . $admin_name . '\' AND email=\'' . $email . '\''));
-        $check = mysqli_num_rows($result);
-        if ($check == 1) {
-            function new_pwd()
-            {
-                $chars = 'abchefghjkmnpqrstuvwxyz0123456789';
-                srand((double) microtime() * 1000000);
-                for ($i = 0; $i <= 7; $i++) {
-                    $num = rand() % 33;
-                    $tmp = substr($chars, $num, 1);
-                    $pwd = $pwd . $tmp;
-                }
-                return $pwd;
-            }
-            $new_pwd = new_pwd();
+        $result = $intro->db->query(
+            'SELECT adminid,email FROM ' . PREFIX . '_admin WHERE adm_username=? AND email=?',
+            [$admin_name, $email]
+        );
+        if ($result && $intro->db->returned_rows == 1) {
+            $account = $intro->db->fetch_assoc($result);
+            $email = $account['email'];
+            $new_pwd = random_alphanumeric(8);
             $md5_password = $intro->pwd($new_pwd);
-            $sql = $intro->db->query('UPDATE ' . PREFIX . ('_admin SET adm_password=\'' . $md5_password . '\' WHERE email=\'' . $email . '\''));
             $subject = 'New password';
             $message = "\n\t\tHello " . $admin_name . ",\n\n\t\tYou are receiving this email because you have (or someone pretending to be you has) requested a new password be sent for your account on " . $site_name . ".\n\n\t\tHere it is below.\n\t\t--------------------------\n\t\tadmin name: " . $admin_name . "\n\t\tPassword: " . $new_pwd . "\n\t\t--------------------------\n\t\tYou may login below:\n\t\t" . $site_url . "\n\n\t\tYou can of course change this password yourself via the profile page. If you have any difficulties please contact the webmaster.\n\n\t\t--\n\t\t-Thanks\n\t\t" . $site_name . "\n\n\t\tThis email was automatically generated.\n\t\tPlease do not respond to this email or it will ignored.";
-            mail($email, $subject, $message, 'FROM: ' . $site_name . ' <' . $site_email . '>');
-            _obf_0D241E331B2535320F331F131F02113E383F0A02163532('تم توليد كلمة مرور جديدة وارسالها الى بريدك الالكتروني .... الرجاء قم بفحص بريدك الالكتروني ', 'login.php', '5');
+            $sent = mail($email, $subject, $message, 'FROM: ' . $site_name . ' <' . $site_email . '>');
+            echo '<meta http-equiv="refresh" content="5; url=login.php">';
+            if (!$sent) {
+                echo render_alert('تعذر إرسال كلمة المرور عبر البريد الإلكتروني. يرجى التواصل مع المسؤول.', 'danger');
+                return;
+            }
+            $saved = $intro->db->query(
+                'UPDATE ' . PREFIX . '_admin SET adm_password=? WHERE adminid=? AND email=?',
+                [$md5_password, (int)$account['adminid'], $email]
+            );
+            if (!$saved || $intro->db->affected_rows != 1) {
+                echo render_alert('تعذر تحديث كلمة المرور. يرجى التواصل مع المسؤول.', 'danger');
+                return;
+            }
+            echo render_alert('تم توليد كلمة مرور جديدة وإرسالها إلى بريدك الإلكتروني. الرجاء فحص بريدك الإلكتروني.');
+            return;
         } else {
             $this->error['msg'] = '<center><font class="error">خطأ: تأكد من اسم المشرف أو البريد الالكتروني</font></center><br>';
             $this->error['user'] = '';

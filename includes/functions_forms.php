@@ -70,14 +70,20 @@ namespace
     function form_resellers($html_name, $adminid, $txt = 'Reseller', $where = '', $view_bal = '')
     {
         global $intro;
+        // Transfer forms need current balances, without rewriting the admin table.
+        $fields = 'adminid, admin_name';
+        if ($view_bal === 'view_bal') {
+            $fields .= ', COALESCE((SELECT SUM(credit-depit) FROM ' . PREFIX .
+                '_trans WHERE admin=' . PREFIX . '_admin.adminid), 0) AS balance';
+        }
         $html = '<select name="' . $html_name . "\" class='searchable chosen' >\n\n       <option value='0' selected>" . $txt . "</option>\n";
-        $sql_q = $intro->db->query('select * from ' . PREFIX . ('_admin ' . $where . ' order by admin_name ASC'));
+        $sql_q = $intro->db->query('select ' . $fields . ' from ' . PREFIX . ('_admin ' . $where . ' order by admin_name ASC'));
         while( $row = $intro->db->fetch_assoc($sql_q) ) 
         {
             $db_adminid = $row['adminid'];
             $db_modname = $row['admin_name'];
             $html .= ('<option ' . (($db_adminid == $adminid ? 'selected' : '')) . (' value="' . $db_adminid . '">' . $db_modname . ' ') . (($view_bal == 'view_bal' ? ' (' . $row['balance'] . ')' : '')) . "</option>\n");
-            $sql2 = $intro->db->query('select * from ' . PREFIX . ('_admin where father=' . $db_adminid . ' order by admin_name ASC'));
+            $sql2 = $intro->db->query('select ' . $fields . ' from ' . PREFIX . ('_admin where father=' . $db_adminid . ' order by admin_name ASC'));
             if( $intro->db->returned_rows > 0 ) 
             {
                 while( $row2 = $intro->db->fetch_assoc($sql2) ) 
@@ -85,7 +91,6 @@ namespace
                     $db2_adminid = $row2['adminid'];
                     $db2_modname = $row2['admin_name'];
                     $html .= ('<option ' . (($db2_adminid == $adminid ? 'selected' : '')) . (' value="' . $db2_adminid . '">' . $db_modname . ' -> ' . $db2_modname . ' ') . (($view_bal == 'view_bal' ? ' (' . $row2['balance'] . ')' : '')) . "</option>\n");
-                    $html .= "<option " . ($db2_adminid == $adminid ? "selected" : "") . " value=\"" . $db2_adminid . "\">" . $db_modname . " -> " . $db2_modname . " -> " . $view_bal . " </option>\n";
                 }
             }
         }

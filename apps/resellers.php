@@ -162,7 +162,7 @@ class Resellers_AppAdmin
         global $options;
         echo panel_open('', 'success');
         $this->nav();
-        _obf_0D29240218250E143407102A213F0D2D3907013C1A3F22();
+        rebuild_admin_hierarchy();
         echo panel_close();
     }
     public function index()
@@ -1092,7 +1092,6 @@ class Resellers_AppAdmin
             $data['member_group_id'] = $this->adminRow['member_group_id'];
         }
         $intro->db->insert(PREFIX . '_admin', $data);
-       // _obf_0D29240218250E143407102A213F0D2D3907013C1A3F22();
         $intro->redirect($this->appname);
     }
     public function OverridePackages($t = '', $member_group_id = 0, $packages = null)
@@ -1406,7 +1405,6 @@ class Resellers_AppAdmin
             ];
         }
         log_admin_action($this->appname, 'edit_resel', 'ReselID=' . $adminid . '|name=' . $admin_name . '|user=' . $adm_username . ' <hr>' . json_encode($ar));
-        //_obf_0D29240218250E143407102A213F0D2D3907013C1A3F22();
         if( $this->admin['level'] == 1 ) 
         {
             $intro->db->query('UPDATE ' . PREFIX . ('_admin SET group_id=' . $group_id . ' ') . (' WHERE adminid=\'' . $adminid . '\' OR father=\'' . $adminid . '\' OR main_father=\'' . $adminid . '\''));
@@ -1764,14 +1762,8 @@ class Resellers_AppAdmin
         global $array;
         $this->nav();
         echo panel_open(' Update Balance ');
-        _obf_0D29240218250E143407102A213F0D2D3907013C1A3F22();
-        $sql = $intro->db->query('SELECT adminid FROM ' . PREFIX . '_admin ');
-        while( $row = $intro->db->fetch_assoc($sql) ) 
-        {
-            $adminid = intval($row['adminid']);
-            $bal = calculate_admin_balance($adminid);
-            $intro->db->query('UPDATE ' . PREFIX . '_admin set balance=' . floatval($bal) . (' WHERE adminid=' . $adminid . ';'));
-        }
+        rebuild_admin_hierarchy();
+        refresh_all_admin_balances();
         echo render_alert('<h3>Update Success. Please wait ... </h3>');
         echo '<meta http-equiv = "refresh" content = "3; url = ' . $this->base . '/index" />';
         echo panel_close();

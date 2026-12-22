@@ -68,7 +68,7 @@ namespace
         $randomString = '';
         for( $i = 0; $i < $length; $i++ ) 
         {
-            $randomString .= $characters[rand(0, $charactersLength - 1)];
+            $randomString .= $characters[random_int(0, $charactersLength - 1)];
         }
         return $randomString;
     }
@@ -372,9 +372,15 @@ namespace
     {
         global $wpdb;
         global $table_prefix;
+        if (!isset($wpdb) || !function_exists('is_wp_error')) {
+            return;
+        }
         if( !empty($wpdb->error) ) 
         {
-            _obf_0D2F2E2605062C14353F0C031D37130E081F09153D3022();
+            if (function_exists('dead_db')) {
+                dead_db();
+            }
+            return;
         }
         $wpdb->field_types = [
             'post_author' => '%d', 
@@ -413,7 +419,7 @@ namespace
             'spam' => '%d'
         ];
         $prefix = $wpdb->set_prefix($table_prefix);
-        if( _obf_0D400B282A312A0C2F28280229350D1E2A2329341A0F11($prefix) ) 
+        if( is_wp_error($prefix) )
         {
             wp_die(__('<strong>ERROR</strong>: <code>$table_prefix</code> in <code>wp-config.php</code> can only contain numbers, letters, and underscores.'));
         }
@@ -435,6 +441,9 @@ namespace
     function start_object_cache()
     {
         global $blog_id;
+        if (!defined('ABSPATH') || !defined('WPINC') || !defined('WP_CONTENT_DIR')) {
+            return;
+        }
         $first_init = false;
         if( !function_exists('wp_cache_init') ) 
         {
@@ -482,30 +491,34 @@ namespace
                 'global-posts', 
                 'blog-id-cache'
             ]);
-            _obf_0D1F02043F1E5B3523062740272B06120908165C112622([
-                'comment', 
-                'counts', 
-                'plugins'
-            ]);
+            if (function_exists('wp_cache_add_non_persistent_groups')) {
+                wp_cache_add_non_persistent_groups(['comment', 'counts', 'plugins']);
+            }
         }
     }
     function redirect_if_uninstalled()
     {
+        if (!function_exists('is_blog_installed') || !function_exists('nocache_headers')) {
+            return;
+        }
         if( is_multisite() ) 
         {
-            if( !_obf_0D10012B160723323F261218012618102D062D12373732() && !defined('WP_INSTALLING') ) 
+            if( !is_blog_installed() && !defined('WP_INSTALLING') )
             {
-                _obf_0D0B093535282E07293C2727261D3E36241F1502030C22();
+                nocache_headers();
                 wp_die(__('The site you have requested is not installed properly. Please contact the system administrator.'));
             }
         }
-        else if( !_obf_0D10012B160723323F261218012618102D062D12373732() && !defined('WP_INSTALLING') ) 
+        else if( !is_blog_installed() && !defined('WP_INSTALLING') )
         {
-            _obf_0D0B093535282E07293C2727261D3E36241F1502030C22();
+            nocache_headers();
+            if (!defined('ABSPATH') || !defined('WPINC') || !function_exists('wp_guess_url')) {
+                return;
+            }
             require(ABSPATH . WPINC . '/kses.php');
             require(ABSPATH . WPINC . '/pluggable.php');
             require(ABSPATH . WPINC . '/formatting.php');
-            $link = _obf_0D152B2F0123111502260A323212230837173010041E22() . '/wp-admin/install.php';
+            $link = wp_guess_url() . '/wp-admin/install.php';
             wp_redirect($link);
             exit();
         }
@@ -525,20 +538,28 @@ namespace
     function list_active_plugin_files()
     {
         $plugins = [];
+        if (!function_exists('get_option') || !defined('ABSPATH') || !defined('WP_PLUGIN_DIR') || !function_exists('validate_file')) {
+            return [];
+        }
         $active_plugins = (array)get_option('active_plugins', []);
         if( get_option('hack_file') && file_exists(ABSPATH . 'my-hacks.php') ) 
         {
-            _obf_0D280429050A3D1F2E26090F401B1306170B131E252D22('my-hacks.php', '1.5');
+            if (function_exists('_deprecated_file')) {
+                _deprecated_file('my-hacks.php', '1.5');
+            }
             array_unshift($plugins, ABSPATH . 'my-hacks.php');
         }
         if( empty($active_plugins) || defined('WP_INSTALLING') ) 
         {
             return $plugins;
         }
-        $network_plugins = (is_multisite() ? _obf_0D3B10301D181D3007351A3C331D303E151003112D1B01() : false);
+        if (is_multisite() && !function_exists('wp_get_active_network_plugins')) {
+            return $plugins;
+        }
+        $network_plugins = (is_multisite() ? wp_get_active_network_plugins() : false);
         foreach( $active_plugins as $plugin ) 
         {
-            if( !_obf_0D24391E350A31031E0930142114361C0A1F03161F1901($plugin) && '.php' == substr($plugin, -4) && file_exists(WP_PLUGIN_DIR . '/' . $plugin) && (!$network_plugins || !in_array(WP_PLUGIN_DIR . '/' . $plugin, $network_plugins)) ) 
+            if( !validate_file($plugin) && '.php' == substr($plugin, -4) && file_exists(WP_PLUGIN_DIR . '/' . $plugin) && (!$network_plugins || !in_array(WP_PLUGIN_DIR . '/' . $plugin, $network_plugins)) )
             {
                 $plugins[] = WP_PLUGIN_DIR . '/' . $plugin;
             }
@@ -622,8 +643,12 @@ namespace
     }
     function run_shutdown_hooks()
     {
-        do_action('shutdown');
-        _obf_0D070E0B0D1C130F05322B102811365B3516331D243222();
+        if (function_exists('do_action')) {
+            do_action('shutdown');
+        }
+        if (function_exists('wp_cache_close')) {
+            wp_cache_close();
+        }
     }
     function clone_object($object)
     {
@@ -696,7 +721,7 @@ namespace
     function call_with_current_blog_id()
     {
         global $blog_id;
-        return _obf_0D3C121D0F3E3513340F302611320C311A3219082D2E22($blog_id);
+        return abs((int) $blog_id);
     }
     function render_pagination($base_url, $num_items, $per_page, $start_item, $add_prevnext_text = true)
     {

@@ -940,7 +940,7 @@ class Codes_AppAdmin
             }
         }
         if ($package > 0) {
-            $pkg = _obf_0D0E122A21280A14271F3B1D1727291E290A0A2A092E11($package);
+            $pkg = package_with_expiry($package);
         }
         if ($num > 1) {
             $tData = ['trans_name' => $fullname, 'trans_codes' => $num, 'trans_period' => $period, 'trans_free_days' => $free_days, 'trans_date' => time(), 'trans_codes_length' => $length, 'adminid' => $adminid];
@@ -1299,7 +1299,7 @@ class Codes_AppAdmin
             $adminid = $this->admin['adminid'];
         }
         if ($package > 0) {
-            $pkg = _obf_0D0E122A21280A14271F3B1D1727291E290A0A2A092E11($package);
+            $pkg = package_with_expiry($package);
         }
         $totalinvoices = 0;
         if ($this->admin['level'] != 1 && !in_array($period, $array['free']) || $package > 0) {
