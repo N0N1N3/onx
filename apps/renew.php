@@ -73,7 +73,7 @@ class Renew_AppAdmin
         @extract($row);
         if( !$row ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("Error: you cannot change this code:\r\n\t\t\t\t<li>The code may not found or is deleted.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this code.", 'danger');
+            echo render_alert("Error: you cannot change this code:\r\n\t\t\t\t<li>The code may not found or is deleted.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this code.", 'danger');
             exit();
         }
         if( $status == 0 ) 
@@ -105,7 +105,7 @@ class Renew_AppAdmin
             $label = 'danger';
         }
         $date_expire = ($date_expire != '' ? date('Y-m-d', $date_expire) : '-');
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Renew: ' . $code, 'success');
+        echo panel_open('Renew: ' . $code, 'success');
         echo "<table class=\"table table-striped table-bordered\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td class='info'>Fullname:</td>\r\n\t\t\t\t<td>" . $fullname . "</td>\r\n\t\t\t\t<td class='info'>Adminid:</td>\r\n\t\t\t\t<td>" . $array['admins'][$adminid] . ("</td>\r\n\t\t\t\t<td class='info'>TransID:</td>\r\n\t\t\t\t<td>" . $transid . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\t\t\r\n\t\t\t\t<td class='info'>Days:</td>\r\n\t\t\t\t<td>" . $days . "</td>\r\n\t\t\t\t<td class='info'>Date Expire</td>\r\n\t\t\t\t<td>" . $date_expire . "</td>\t\r\n\t\t\t\t<td class='info'>Status:</td>\r\n\t\t\t\t<td><span class='label label-" . $label . '\'>' . $intro->status[$status] . ' ') . (($code_replaced != '' ? '<br/>' . $code_replaced : '')) . ("</span></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\t\t\t\t\r\n\t\t\t\t<td class='info'>MAC</td>\r\n\t\t\t\t<td>" . $mac . "</td>\r\n\t\t\t\t<td class='info'>Serial</td>\r\n\t\t\t\t<td>" . $serial . "</td>\r\n\t\t\t\t<td class='info'>Last Update</td>\r\n\t\t\t\t<td>" . $last_update . "</td>\r\n\t\t\t</tr>\r\n\t\t</table>");
         $new_end = $this->getEndDate($date_expire, $period);
         echo "\r\n\t\t<form name=\"renew\" id=\"frmRenew\" method=\"post\" action=\"" . $this->base . "/doRenewCode\">\r\n\t\t<table class=\"table table-striped table-bordered\">";
@@ -120,13 +120,13 @@ class Renew_AppAdmin
         }
         else
         {
-            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td class=\"tr_bg2\" width=\"150\"> Period :</td>\r\n\t\t\t\t<td class=\"tr_bg1\">" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period', _obf_0D322A5B141A102E2824032B03230A35140306272F2F11(), $period) . (' ' . $this->error('period') . "</td>\r\n\t\t\t</tr>");
+            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td class=\"tr_bg2\" width=\"150\"> Period :</td>\r\n\t\t\t\t<td class=\"tr_bg1\">" . render_empty_default_select('period', available_periods(), $period) . (' ' . $this->error('period') . "</td>\r\n\t\t\t</tr>");
         }
         echo "\r\n\t\t<tr>\r\n\t\t\t<td>Reseller: </td>\r\n\t\t\t<td><b>" . $array['admins'][$adminid] . ("</td>\r\n\t\t</tr>\r\n\t\t\r\n\t\t<tr>\r\n\t\t\t<td>New Start Date: </td>\r\n\t\t\t<td><font color=red><b>" . $this->cur_date . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Expire Date: </td>\r\n\t\t\t<td><font color=red><b><span id='calc_div'>" . $new_end . "</span> <span id=\"spin\" class='icon-spin5'></span> </td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Cost: </td>\r\n\t\t\t<td><font color='red'><b><span id='cost_cost'>");
         $this->calcCost($adminid, $period);
         echo "</span> </td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td> </td>\r\n\t\t\t<td> <input type=\"submit\" value=\" Renew Now\" class=\"btn btn-success\" OnClick=\"return confirm('Are you sure?')\" /> </td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t<input type=\"hidden\" name=\"code\" value=\"" . $code . "\" />\r\n\t\t<input type=\"hidden\" name=\"codeID\" value=\"" . $id . "\" />\r\n\t\t\r\n\t\t</form>";
         echo '<div id=\'result\'>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\r\n\t\t\$('documnet').ready(function(){\r\n\t\t\t\$(\"#frmRenew\").submit(function(event){\r\n\t\t\t\tevent.preventDefault();\r\n\r\n\t\t\t\t\$.ajax({\r\n\t\t\t\t\turl:'" . $this->base . "/doRenewCode/?NH=1',\r\n\t\t\t\t\ttype:'POST',\r\n\t\t\t\t\tdata:\$(this).serialize(),\r\n\t\t\t\t\tsuccess:function(result){\r\n\t\t\t\t\t\t\$('#result').html(result);\r\n\t\t\t\t\t}\r\n\r\n\t\t\t\t});\r\n\t\t\t});\r\n\t\t\t\r\n\t\t\t\$(\"select[name=period],select[name=package]\").change(function(){\r\n\t\t\t\tvar val = \$(this).val();\r\n\t\t\t\t\r\n\t\t\t\tif(val == 0){\r\n\t\t\t\t\talert('Error: you can\\'t renew Free.');\r\n\t\t\t\t\treturn false;\r\n\t\t\t\t}\r\n\t\t\t\t\r\n\t\t\t\t\$('#spin').addClass('animate-spin');\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\$.get(\"" . $this->base . '/calc/?cur_date=' . $this->cur_date . "&NH=1&period=\"+val+\"\", function( data ) {\r\n\t\t\t\t\t\$(\"#calc_div\" ).html( data );\r\n\t\t\t\t\t\$('#spin').removeClass('animate-spin');\r\n\t\t\t\t});\r\n\t\t\t\t\r\n\t\t\t\t\$(\"#cost_cost\").load('" . $this->base . '/calcCost/?NH=1&resel=' . $adminid . "&period='+val);\r\n\t\t\t\t\r\n\t\t\t});\r\n\t\t\t\r\n\t\t});\r\n\t\t</script>";
     }
     public function doRenewCode()
@@ -160,17 +160,17 @@ class Renew_AppAdmin
         $adm = $intro->auth->adminRow($adminid);
         if( empty($adm) || !is_array($adm) ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Reseller ID (' . $adminid . ') not found!!! ', 'danger');
+            echo render_alert('Error: Reseller ID (' . $adminid . ') not found!!! ', 'danger');
             exit();
         }
         if( $adm['member_group_id'] > 0 && $package == 0 ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Please choose Package. ', 'danger');
+            echo render_alert('Error: Please choose Package. ', 'danger');
             exit();
         }
         if( $code == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("Error: you can not Renew this code:\r\n\t\t\t\t<li>The code may not found or is deleted.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this code.", 'danger');
+            echo render_alert("Error: you can not Renew this code:\r\n\t\t\t\t<li>The code may not found or is deleted.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this code.", 'danger');
             exit();
         }
         if( $package > 0 ) 
@@ -178,7 +178,7 @@ class Renew_AppAdmin
             $pkg = _obf_0D0E122A21280A14271F3B1D1727291E290A0A2A092E11($package, 'calc_expire', $date_expire);
             if( $pkg['new_expire_date'] < time() ) 
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Wrong date calculations.', 'danger');
+                echo render_alert('Error: Wrong date calculations.', 'danger');
                 exit();
             }
         }
@@ -306,7 +306,7 @@ class Renew_AppAdmin
         @extract($row);
         if( $username == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("Error: you can't change this MAG.\r\n\t\t\t\t<li>The MAG may not found.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this MAG.", 'danger');
+            echo render_alert("Error: you can't change this MAG.\r\n\t\t\t\t<li>The MAG may not found.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this MAG.", 'danger');
             exit();
         }
         $fullname = $free_days = '';
@@ -316,7 +316,7 @@ class Renew_AppAdmin
         @extract($row);
         $mac = base64_decode($mac);
         $date_expire = ($exp_date != '' ? date('Y-m-d H:i', $exp_date) : '-');
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Renew MAG: ' . $mac, 'success');
+        echo panel_open('Renew MAG: ' . $mac, 'success');
         echo "<table class=\"table table-striped table-bordered\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td class='info'>Fullname:</td>\r\n\t\t\t\t<td>" . $fullname . "</td>\r\n\t\t\t\t<td class='info'>Reseller:</td>\r\n\t\t\t\t<td>";
         if( isset($array['admins'][$created_by]) ) 
         {
@@ -347,13 +347,13 @@ class Renew_AppAdmin
         }
         else
         {
-            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td class=\"tr_bg2\" width=\"150\"> Period :</td>\r\n\t\t\t\t<td class=\"tr_bg1\">" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period', _obf_0D322A5B141A102E2824032B03230A35140306272F2F11(), $period) . (' ' . $this->error('period') . "</td>\r\n\t\t\t</tr>");
+            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td class=\"tr_bg2\" width=\"150\"> Period :</td>\r\n\t\t\t\t<td class=\"tr_bg1\">" . render_empty_default_select('period', available_periods(), $period) . (' ' . $this->error('period') . "</td>\r\n\t\t\t</tr>");
         }
         echo "\t\t\r\n\t\t<tr>\r\n\t\t\t<td>New Start Date: </td>\r\n\t\t\t<td><font color=red><b>" . $this->cur_date . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Expire Date: </td>\r\n\t\t\t<td><font color=red><b><span id='calc_div'>" . $new_end . "</span> <span id=\"spin\" class='icon-spin5'></span> </td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Cost: </td>\r\n\t\t\t<td><font color=red><b><span id='cost_cost'>";
         $this->calcCost($created_by, $period);
         echo "</span> </td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td> </td>\r\n\t\t\t<td> <input type=\"submit\" value=\" Renew Now\" class=\"btn btn-success\" OnClick=\"return confirm('Are you sure?')\" /> </td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t<input type=\"hidden\" name=\"mag_id\" value=\"" . $mag_id . "\" />\r\n\t\t<input type=\"hidden\" name=\"user_id\" value=\"" . $user_id . "\" />\r\n\t\t<input type=\"hidden\" name=\"mac\" value=\"" . $mac . "\" />\r\n\t\t\r\n\t\t</form>";
         echo '<div id=\'result\'>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\r\n\t\t\$('documnet').ready(function(){\r\n\t\t\t\r\n\t\t\t\$(\"#frmRenew\").submit(function(event){\r\n\t\t\t\tevent.preventDefault();\r\n\r\n\t\t\t\t\$.ajax({\r\n\t\t\t\t\turl:'" . $this->base . "/doRenewMag/?NH=1',\r\n\t\t\t\t\ttype:'POST',\r\n\t\t\t\t\tdata:\$(this).serialize(),\r\n\t\t\t\t\tsuccess:function(result){\r\n\t\t\t\t\t\t\$('#result').html(result);\r\n\t\t\t\t\t}\r\n\r\n\t\t\t\t});\r\n\t\t\t});\r\n\t\t\t\r\n\t\t\t\$(\"select[name=period],select[name=package]\").change(function(){\r\n\t\t\t\tvar val = \$(this).val();\r\n\t\t\t\t\r\n\t\t\t\tif(val == 0){\r\n\t\t\t\t\talert('Error: you can\\'t renew Free.');\r\n\t\t\t\t\treturn false;\r\n\t\t\t\t}\r\n\t\t\t\t\r\n\t\t\t\t\$('#spin').addClass('animate-spin');\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\$.get(\"" . $this->base . '/calc/?cur_date=' . $this->cur_date . "&NH=1&period=\"+val+\"\", function( data ) {\r\n\t\t\t\t\t\$(\"#calc_div\" ).html( data );\r\n\t\t\t\t\t\$('#spin').removeClass('animate-spin');\r\n\t\t\t\t});\r\n\t\t\t\t\r\n\t\t\t\t\$(\"#cost_cost\").load('" . $this->base . '/calcCost/?NH=1&resel=' . $created_by . "&period='+val);\r\n\t\t\t\t\r\n\t\t\t});\r\n\t\t\t\r\n\t\t});\r\n\t\t</script>";
     }
     public function doRenewMag()
@@ -383,18 +383,18 @@ class Renew_AppAdmin
         $adm = $intro->auth->adminRow($adminid);
         if( empty($adm) || !is_array($adm) ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Reseller ID (' . $adminid . ') not found!!! ', 'danger');
+            echo render_alert('Error: Reseller ID (' . $adminid . ') not found!!! ', 'danger');
             exit();
         }
         if( $adm['member_group_id'] > 0 && $package == 0 ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Please choose Package. ', 'danger');
+            echo render_alert('Error: Please choose Package. ', 'danger');
             exit();
         }
         $userid = intval($row['id']);
         if( $username == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: you can\'t Renew this MAG: <strong>' . $mac . "</strong>\r\n\t\t\t\t<li>The MAG may not found.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this MAG.", 'danger');
+            echo render_alert('Error: you can\'t Renew this MAG: <strong>' . $mac . "</strong>\r\n\t\t\t\t<li>The MAG may not found.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this MAG.", 'danger');
             exit();
         }
         $date_expire = ($exp_date != '' ? date('Y-m-d', $exp_date) : '-');
@@ -404,7 +404,7 @@ class Renew_AppAdmin
             $pkg = _obf_0D0E122A21280A14271F3B1D1727291E290A0A2A092E11($package, 'calc_expire', $exp_date);
             if( $pkg['new_expire_date'] < time() ) 
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Wrong date calculations.', 'danger');
+                echo render_alert('Error: Wrong date calculations.', 'danger');
                 exit();
             }
             $new_end = $pkg['new_expire_date'];
@@ -422,7 +422,7 @@ class Renew_AppAdmin
             $data['pkg'] = $package;
             $data['exp_date'] = $new_end;
             $data['is_trial'] = $pkg['is_trial'];
-            _obf_0D0D330C0B172A3C08290D16362D1A5C131A1A22091222('mag', 'renew_mag', var_export($data, true) . '<br>' . var_export($pkg, true));
+            log_admin_action('mag', 'renew_mag', var_export($data, true) . '<br>' . var_export($pkg, true));
         }
         else
         {
@@ -477,7 +477,7 @@ class Renew_AppAdmin
         $p = new IntroPerms('CheckCost', $adm, $num, $period, $package = $period);
         if( $p->error != '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232($p->error, 'danger');
+            echo render_alert($p->error, 'danger');
         }
         echo '<span style=\'color:red\'><strong>' . $num . ' * ' . $p->cost . ' = ' . ($num * $p->cost) . '</strong></span>';
     }
@@ -495,22 +495,22 @@ class Renew_AppAdmin
         {
             if( $this->admin['level'] != 1 ) 
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Sorry: you can\'t renew Free Days. It\'s not allowed.', 'danger');
+                echo render_alert('Sorry: you can\'t renew Free Days. It\'s not allowed.', 'danger');
                 exit();
             }
             $days = $period - 100;
-            $new_end = _obf_0D1E0F36162C3B153E080E40155C280D0A052340013701($cur_date, 'day', $days, 'Y-m-d');
+            $new_end = adjust_date($cur_date, 'day', $days, 'Y-m-d');
             echo (string)$new_end;
         }
         else
         {
-            $new_end = _obf_0D1E0F36162C3B153E080E40155C280D0A052340013701($cur_date, 'month', $period, 'Y-m-d');
+            $new_end = adjust_date($cur_date, 'month', $period, 'Y-m-d');
             echo (string)$new_end;
         }
     }
     public function getEndDate($date_expire, $period)
     {
-        $rem = _obf_0D24242D0C22102F0715263F3E193B275B1B06383C3401(date('Y-m-d'), $date_expire);
+        $rem = is_valid_calendar_date(date('Y-m-d'), $date_expire);
         if( $rem > 0 ) 
         {
             $this->cur_date = $date_expire;
@@ -522,10 +522,10 @@ class Renew_AppAdmin
         if( in_array($period, $this->free) ) 
         {
             $days = $period - 100;
-            $new_end = _obf_0D1E0F36162C3B153E080E40155C280D0A052340013701($this->cur_date, 'day', $days, 'Y-m-d');
+            $new_end = adjust_date($this->cur_date, 'day', $days, 'Y-m-d');
             return $new_end;
         }
-        $new_end = _obf_0D1E0F36162C3B153E080E40155C280D0A052340013701($this->cur_date, 'month', $period, 'Y-m-d');
+        $new_end = adjust_date($this->cur_date, 'month', $period, 'Y-m-d');
         return $new_end;
     }
     public function User()
@@ -550,7 +550,7 @@ class Renew_AppAdmin
         @extract($row);
         if( $username == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: you cannot change this ' . $txt_name . ".\r\n\t\t\t\t<li>The " . $txt_name . " may not found.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this " . $txt_name . '.', 'danger');
+            echo render_alert('Error: you cannot change this ' . $txt_name . ".\r\n\t\t\t\t<li>The " . $txt_name . " may not found.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this " . $txt_name . '.', 'danger');
             exit();
         }
         $sql = $intro->db->query('SELECT * FROM ' . PREFIX . ('_users_data where userid=' . $user_id . ';'));
@@ -569,14 +569,14 @@ class Renew_AppAdmin
             @extract($row);
             if( $mac == '' ) 
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("Error: \r\n\t\t\t\t\t<li>The " . $txt_name . " may not found.\r\n\t\t\t\t\t<li>You tried to change the URL!!!. and this incident has been logged.\r\n\t\t\t\t\t<li>Or you don't have the right permisions to edit this " . $txt_name . '.', 'danger');
+                echo render_alert("Error: \r\n\t\t\t\t\t<li>The " . $txt_name . " may not found.\r\n\t\t\t\t\t<li>You tried to change the URL!!!. and this incident has been logged.\r\n\t\t\t\t\t<li>Or you don't have the right permisions to edit this " . $txt_name . '.', 'danger');
                 exit();
             }
         }
         if( $member_id != $this->adminRow['adminid'] ) 
         {
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Renew ' . $txt_name . ': ' . $username, 'success');
+        echo panel_open('Renew ' . $txt_name . ': ' . $username, 'success');
         echo "<table class=\"table table-striped table-bordered\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td class='info'>" . $txt_fullname . ":</td>\r\n\t\t\t\t<td>" . $fullname . "</td>\r\n\t\t\t\t<td class='info'>Reseller:</td>\r\n\t\t\t\t<td>" . $array['admins'][$member_id] . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\t\t\r\n\t\t\t\t<td class='info'>Period:</td>\r\n\t\t\t\t<td>" . period($period, $free_days) . ("</td>\r\n\t\t\t\t<td class='info'>Date Expire:</td>\r\n\t\t\t\t<td>" . $date_expire . "</td>\t\r\n\t\t\t</tr>\r\n\t\t\t<tr>\t\t\t\t\r\n\t\t\t\t<td class='info'>Username:</td>\r\n\t\t\t\t<td><strong>" . $username . "</strong></td>\r\n\t\t\t\t<td class='info'> </td>\r\n\t\t\t\t<td></td>\r\n\t\t\t</tr>\r\n\t\t</table>");
         $new_end = $this->getEndDate($date_expire, $period);
         echo "\r\n\t\t<form name=\"renew\" id='frmRenew' method=\"post\" action=\"" . $this->base . "/doRenewUser\">\r\n\t\t<table class=\"table table-striped table-bordered\">";
@@ -590,13 +590,13 @@ class Renew_AppAdmin
         }
         else
         {
-            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td class=\"tr_bg2\" width=\"150\"> Period :</td>\r\n\t\t\t\t<td class=\"tr_bg1\">" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period', _obf_0D322A5B141A102E2824032B03230A35140306272F2F11(), $period) . (' ' . $this->error('period') . "</td>\r\n\t\t\t</tr>");
+            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td class=\"tr_bg2\" width=\"150\"> Period :</td>\r\n\t\t\t\t<td class=\"tr_bg1\">" . render_empty_default_select('period', available_periods(), $period) . (' ' . $this->error('period') . "</td>\r\n\t\t\t</tr>");
         }
         echo "\t\t\r\n\t\t<tr>\r\n\t\t\t<td>New Start Date: </td>\r\n\t\t\t<td><font color=red><b>" . $this->cur_date . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Expire Date: </td>\r\n\t\t\t<td><font color=red><b><span id='calc_div'>" . $new_end . "</span> <span id=\"spin\" class='icon-spin5'></span> </td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Cost: </td>\r\n\t\t\t<td><font color=red><b><span id='cost_cost'>";
         $this->calcCost($created_by, $period);
         echo "</span> </td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td> </td>\r\n\t\t\t<td> <input type=\"submit\" value=\" Renew Now\" class=\"btn btn-success\" OnClick=\"return confirm('Are you sure?')\" /> </td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\r\n\t\t<input type=\"hidden\" name=\"user_id\" value=\"" . $user_id . "\" />\r\n\t\t\r\n\t\t</form>";
         echo '<div id=\'result\'>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\r\n\t\t\$('documnet').ready(function(){\r\n\t\t\t\r\n\t\t\t\$(\"#frmRenew\").submit(function(event){\r\n\t\t\t\tevent.preventDefault();\r\n\r\n\t\t\t\t\$.ajax({\r\n\t\t\t\t\turl:'" . $this->base . "/doRenewUser/?NH=1',\r\n\t\t\t\t\ttype:'POST',\r\n\t\t\t\t\tdata:\$(this).serialize(),\r\n\t\t\t\t\tsuccess:function(result){\r\n\t\t\t\t\t\t\$('#result').html(result);\r\n\t\t\t\t\t}\r\n\r\n\t\t\t\t});\r\n\t\t\t});\r\n\t\t\t\r\n\t\t\t\$(\"select[name=period],select[name=package]\").change(function(){\r\n\t\t\t\tvar val = \$(this).val();\r\n\t\t\t\t\r\n\t\t\t\tif(val == 0){\r\n\t\t\t\t\talert('Error: you can\\'t renew Free.');\r\n\t\t\t\t\treturn false;\r\n\t\t\t\t}\r\n\t\t\t\t\r\n\t\t\t\t\$('#spin').addClass('animate-spin');\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\$.get(\"" . $this->base . '/calc/?cur_date=' . $this->cur_date . "&NH=1&period=\"+val+\"\", function( data ) {\r\n\t\t\t\t\t\$(\"#calc_div\" ).html( data );\r\n\t\t\t\t\t\$('#spin').removeClass('animate-spin');\r\n\t\t\t\t});\r\n\t\t\t\t\r\n\t\t\t\t\$(\"#cost_cost\").load('" . $this->base . '/calcCost/?NH=1&resel=' . $created_by . "&period='+val);\r\n\t\t\t\t\r\n\t\t\t});\r\n\t\t\t\r\n\t\t});\r\n\t\t</script>";
     }
     public function getBouquets()
@@ -635,17 +635,17 @@ class Renew_AppAdmin
         $adm = $intro->auth->adminRow($adminid);
         if( empty($adm) || !is_array($adm) ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Reseller ID (' . $adminid . ') not found!!! ', 'danger');
+            echo render_alert('Error: Reseller ID (' . $adminid . ') not found!!! ', 'danger');
             exit();
         }
         if( $adm['member_group_id'] > 0 && $package == 0 ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Please choose Package. ', 'danger');
+            echo render_alert('Error: Please choose Package. ', 'danger');
             exit();
         }
         if( $username == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: you can not Renew this User: <strong>' . $username . "</strong>\r\n\t\t\t\t<li>The username may not found.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this user.", 'danger');
+            echo render_alert('Error: you can not Renew this User: <strong>' . $username . "</strong>\r\n\t\t\t\t<li>The username may not found.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this user.", 'danger');
             exit();
         }
         if( $package > 0 ) 
@@ -653,7 +653,7 @@ class Renew_AppAdmin
             $pkg = _obf_0D0E122A21280A14271F3B1D1727291E290A0A2A092E11($package, 'calc_expire', $date_expire);
             if( $pkg['new_expire_date'] < time() ) 
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Wrong date calculations.', 'danger');
+                echo render_alert('Error: Wrong date calculations.', 'danger');
                 exit();
             }
             $inv = new IntroInvoice();

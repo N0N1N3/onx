@@ -32,7 +32,7 @@ class Streams_bulk_AppAdmin
         global $intro;
         global $sess_admin;
         echo policy($sess_admin['adminid'], $this->appname . '.php');
-        echo "<div class=\"app_nav\">\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-building\">Streams Bulk Commands</icon></a> \n\t\t\n\t\t\n\t\t</div>");
+        echo "<div class=\"app_nav\">\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-building\">Streams Bulk Commands</icon></a> \n\t\t\n\t\t\n\t\t</div>");
     }
     public function getBq($bouqet_id)
     {
@@ -70,23 +70,23 @@ class Streams_bulk_AppAdmin
                 $this->qry = ' AND id IN (' . $rep . ') ';
             }
         }
-        echo _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911();
+        echo take_flash_message();
         echo "<style>\n\t\t.bigCheck\n\t\t{\n\t\t  /* Double-sized Checkboxes */\n\t\t  -ms-transform: scale(1); /* IE */\n\t\t  -moz-transform: scale(1); /* FF */\n\t\t  -webkit-transform: scale(1); /* Safari and Chrome */\n\t\t  -o-transform: scale(1); /* Opera */\n\t\t  padding: 10px;\n\t\t}\n\t\t</style>";
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<h4 style=\'display:inline\'><i class="icon-cog"></i> Bulk Streams Commands</h4>');
-        echo "\n\t\t<form method=\"GET\" name=\"srch_streams\" action=\"" . $this->base . "/index\">\n\t\t\n\t\t<table class=\"table table-hover table-bordered\" id=\"table_codes\">\n\t\t\t<tbody>\n\t\t\t\t<tr>\n\t\t\t\t\t<td style=\"width:280px;\">Search by Category:</td>\n\t\t\t\t\t<td>" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('cid', 'Don\'t Search', 'stream_categories', $cid, 'id', 'category_name', 'where category_type=\'live\'', 'order by category_name ASC', 'chosen') . "</td>\n\t\t\t\t</tr>\n\t\t\t\t<tr>\n\t\t\t\t\t<td>Search by Bouquets:</td>\n\t\t\t\t\t<td>" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('bid', 'Don\'t Search', 'bouquets', $bid, 'id', 'bouquet_name', 'bouquet_status', 'where bouquet_status=1', 'order by bouquet_name asc', 'chosen') . "</td>\n\t\t\t\t</tr>\n\t\t\t\t<tr>\n\t\t\t\t\t<td>Search by Servers:</td>\n\t\t\t\t\t<td>" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('serv', 'Don\'t Search', 'streaming_servers', $serv, 'id', 'server_name', 'bouquet_status', 'where `status`=1', 'order by server_name asc', 'chosen') . ("</td>\n\t\t\t\t</tr>\n\t\t\t\t<tr>\n\t\t\t\t\t<td></td>\n\t\t\t\t\t<td><input class='btn btn-default' type=\"submit\" value=\" Search \">\t</td>\n\t\t\t\t</tr>\n\t\t\t</tbody>\n\t\t</table>\n\t\t</form>\n\t\t\n\t\t<form method=\"POST\" name=\"form_bulk_streams\" id=\"form_bulk_streams\" action=\"" . $this->base . "/SaveBulk\">\n\t\t\n\t\t<table class=\"table table-hover table-bordered\" id=\"table_codes\">\n\t\t\t<tbody>\n\t\t\t\t<tr>\n\t\t\t\t\t<td style=\"width:280px;\">Streams:</td>\n\t\t\t\t\t<td>\n\t\t\t\t\t<input type=\"text\" placeholder=\"Search..\" id=\"strmSearch\" onkeyup=\"filterFunction()\" style=\"width: 400px;\">");
+        echo panel_open('<h4 style=\'display:inline\'><i class="icon-cog"></i> Bulk Streams Commands</h4>');
+        echo "\n\t\t<form method=\"GET\" name=\"srch_streams\" action=\"" . $this->base . "/index\">\n\t\t\n\t\t<table class=\"table table-hover table-bordered\" id=\"table_codes\">\n\t\t\t<tbody>\n\t\t\t\t<tr>\n\t\t\t\t\t<td style=\"width:280px;\">Search by Category:</td>\n\t\t\t\t\t<td>" . render_database_select('cid', 'Don\'t Search', 'stream_categories', $cid, 'id', 'category_name', 'where category_type=\'live\'', 'order by category_name ASC', 'chosen') . "</td>\n\t\t\t\t</tr>\n\t\t\t\t<tr>\n\t\t\t\t\t<td>Search by Bouquets:</td>\n\t\t\t\t\t<td>" . render_database_select('bid', 'Don\'t Search', 'bouquets', $bid, 'id', 'bouquet_name', 'bouquet_status', 'where bouquet_status=1', 'order by bouquet_name asc', 'chosen') . "</td>\n\t\t\t\t</tr>\n\t\t\t\t<tr>\n\t\t\t\t\t<td>Search by Servers:</td>\n\t\t\t\t\t<td>" . render_database_select('serv', 'Don\'t Search', 'streaming_servers', $serv, 'id', 'server_name', 'bouquet_status', 'where `status`=1', 'order by server_name asc', 'chosen') . ("</td>\n\t\t\t\t</tr>\n\t\t\t\t<tr>\n\t\t\t\t\t<td></td>\n\t\t\t\t\t<td><input class='btn btn-default' type=\"submit\" value=\" Search \">\t</td>\n\t\t\t\t</tr>\n\t\t\t</tbody>\n\t\t</table>\n\t\t</form>\n\t\t\n\t\t<form method=\"POST\" name=\"form_bulk_streams\" id=\"form_bulk_streams\" action=\"" . $this->base . "/SaveBulk\">\n\t\t\n\t\t<table class=\"table table-hover table-bordered\" id=\"table_codes\">\n\t\t\t<tbody>\n\t\t\t\t<tr>\n\t\t\t\t\t<td style=\"width:280px;\">Streams:</td>\n\t\t\t\t\t<td>\n\t\t\t\t\t<input type=\"text\" placeholder=\"Search..\" id=\"strmSearch\" onkeyup=\"filterFunction()\" style=\"width: 400px;\">");
         echo "\n\t\t\t\t\t<div id=\"allStreams\" style=\"width: 400px; height: 300px; overflow-y: auto;border:1px solid #777777;padding:5px; \">";
         $this->dropdown();
         echo "\n\t\t\t\t\t</div>\n\n\t\t\t\t\t<div class='row'>\n\t\t\t\t\t\t<div class='col-md-12'>\n\t\t\t\t\t\t\t<button type=\"button\" id=\"strmCheckALL\">Select all</button>\n\t\t\t\t\t\t\t<button type=\"button\" id=\"strmUnCheckALL\">Deselect all</button>\n\t\t\t\t\t\t\t<span class='' id='strmBulkTotSel'></span>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>";
-        echo "</td>\n\t\t\t\t</tr>\n\t\t\t\t<tr>\n\t\t\t\t\t<td>Restart Streams After Editing:</td>\n\t\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('restart', 1, 1, 'Yes', 'No', $onStyle = '', $offStyle = '') . "</td>\n\t\t\t\t</tr>\n\t\t\t\t\n\t\t\t\t<tr id='TR_cat'>\n\t\t\t\t\t<td>Change Category  :</td>\n\t\t\t\t\t<td>" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('category_id', 'Don\'t Change Category', 'stream_categories', 0, 'id', 'category_name', 'where category_type=\'live\'', 'order by category_name ASC') . "</td>\n\t\t\t\t</tr>\n\t\t\t\t\n\t\t\t\t<tr id='TR_ondem'>\n\t\t\t\t\t<td>OnDemand:</td>\n\t\t\t\t\t<td>" . _obf_0D1029270D2B062E351F39253F1B39061037400E130401('on_demand', [
+        echo "</td>\n\t\t\t\t</tr>\n\t\t\t\t<tr>\n\t\t\t\t\t<td>Restart Streams After Editing:</td>\n\t\t\t\t\t<td>" . render_checkbox('restart', 1, 1, 'Yes', 'No', $onStyle = '', $offStyle = '') . "</td>\n\t\t\t\t</tr>\n\t\t\t\t\n\t\t\t\t<tr id='TR_cat'>\n\t\t\t\t\t<td>Change Category  :</td>\n\t\t\t\t\t<td>" . render_database_select('category_id', 'Don\'t Change Category', 'stream_categories', 0, 'id', 'category_name', 'where category_type=\'live\'', 'order by category_name ASC') . "</td>\n\t\t\t\t</tr>\n\t\t\t\t\n\t\t\t\t<tr id='TR_ondem'>\n\t\t\t\t\t<td>OnDemand:</td>\n\t\t\t\t\t<td>" . render_searchable_select('on_demand', [
             'on' => 'Make streams OnDemand on selected servers', 
             'off' => 'Remove OnDemand'
-        ], '', 'Don\'t Change') . "</td>\n\t\t\t\t</tr>\n\t\t\t\t<tr id='TR_lb'>\n\t\t\t\t\t<td>Change LB Server:\n\t\t\t\t\t\n\t\t\t\t\t<div>" . _obf_0D1029270D2B062E351F39253F1B39061037400E130401('lb_tree_type', [
+        ], '', 'Don\'t Change') . "</td>\n\t\t\t\t</tr>\n\t\t\t\t<tr id='TR_lb'>\n\t\t\t\t\t<td>Change LB Server:\n\t\t\t\t\t\n\t\t\t\t\t<div>" . render_searchable_select('lb_tree_type', [
             'normal' => 'Normal Load Balancing', 
             'tree' => 'Tree'
         ], '', 'Choose Balancing Type') . "</div>\n\t\t\t\t\t<div id='balanceTypeTXT'></div>\n\t\t\t\t\t</td>\n\t\t\t\t\t<td>\n\t\t\t\t\t<div>Select new LB server if you need to change stream server.<br/>\n\t\t\t\t\tIf you don't want to change server, don't select any.<hr style='margin:10px;'></div>\n\t\t\t\t\t<div id=\"sortable\" class=\"ui-state-default\">";
         echo $this->selServ();
         echo '</div>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         $max_input_vars = @ini_get('max_input_vars');
         $max_input_vars = intval($max_input_vars) - 100;
         $max = 0;
@@ -137,13 +137,13 @@ class Streams_bulk_AppAdmin
         }
         if( !is_array($allStreams) ) 
         {
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011(_obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Please select streams.', 'danger'));
+            set_flash_message(render_alert('Error: Please select streams.', 'danger'));
             $this->index();
             exit();
         }
         if( is_array($allStreams) && count($allStreams) <= 0 ) 
         {
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011(_obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Please select streams.', 'danger'));
+            set_flash_message(render_alert('Error: Please select streams.', 'danger'));
             $this->index();
             exit();
         }
@@ -158,7 +158,7 @@ class Streams_bulk_AppAdmin
                 $aff += $intro->db->affected_rows;
                 $intro->db->query_fast('DELETE FROM streams_sys WHERE stream_id=\'' . $id . '\';');
             }
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011(' All selected streams <stron>(' . $aff . ')</strong> deleted Successfully!', 'success');
+            set_flash_message(' All selected streams <stron>(' . $aff . ')</strong> deleted Successfully!', 'success');
             $intro->redirect($this->appname);
             exit();
         }
@@ -205,7 +205,7 @@ class Streams_bulk_AppAdmin
                     $intro->db->insert('streams_sys', $data2);
                 }
             }
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011(' All completed Successfully!', 'success');
+            set_flash_message(' All completed Successfully!', 'success');
         }
         else if( $on_demand == 'on' || $on_demand == 'off' ) 
         {
@@ -226,13 +226,13 @@ class Streams_bulk_AppAdmin
         {
             $intro->db->query_fast('UPDATE streams SET category_id=' . $category_id . ' WHERE id IN (' . $ids . ');');
             $aff = $intro->db->affected_rows;
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011(' Change Category Success! Affected rows (<stron>' . $aff . '</strong>)', 'success');
+            set_flash_message(' Change Category Success! Affected rows (<stron>' . $aff . '</strong>)', 'success');
         }
         if( $probesize_ondemand > 100000 ) 
         {
             $intro->db->query_fast('UPDATE `streams` SET `probesize_ondemand`=' . $probesize_ondemand . ' WHERE `id` IN (' . $ids . ');');
             $aff = $intro->db->affected_rows;
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011(' Change Probesize On-Demand Success! Affected rows (<stron>' . $aff . '</strong>)', 'success');
+            set_flash_message(' Change Probesize On-Demand Success! Affected rows (<stron>' . $aff . '</strong>)', 'success');
         }
         foreach( $allStreams as $stream_id ) 
         {
@@ -274,12 +274,12 @@ class Streams_bulk_AppAdmin
         }
         if( isset($_POST['is_user_agent']) || isset($_POST['is_icon']) || isset($_POST['is_dns']) ) 
         {
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Success! Affected rows (<stron>' . $aff . '</strong>)', 'success');
+            set_flash_message('Success! Affected rows (<stron>' . $aff . '</strong>)', 'success');
         }
         if( $restart == 1 ) 
         {
             $res = $XtreamApi->Restart($allStreams);
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('<h3> ' . (($servers_flag == 1 ? 'All completed Successfully! ' : '')) . (' ( Restarting result = ' . $res . ' ) </h3>'), 'success');
+            set_flash_message('<h3> ' . (($servers_flag == 1 ? 'All completed Successfully! ' : '')) . (' ( Restarting result = ' . $res . ' ) </h3>'), 'success');
         }
         $intro->redirect($this->appname);
     }

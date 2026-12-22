@@ -30,7 +30,7 @@ class Epg_AppAdmin
         global $intro;
         global $sess_admin;
         echo policy($sess_admin['adminid'], $this->appname . '.php');
-        echo "\n\t\t<div class=\"app_nav\">\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . "/index\">\n\t\t\t<icon class=\"icon-list\">EPG</icon>\n\t\t</a>\n\t\t<a class=\"btn btn-success\" href=\"" . $this->base . "/Form?t=add\">Add New Channel</a>\n\t\t<a class=\"btn btn-warning\" href=\"" . $this->base . "/Import\"><i class='icon-up'></i> Import New EPG file</a>\n\t\t<br/>\n\t\t<a target='_blanck' class=\"btn btn-danger\" href=\"http://ipsat2017.com/movie/epg/epg.php\"><i class='icon-eye'></i>View EPG</a>\n\t\t</div>");
+        echo "\n\t\t<div class=\"app_nav\">\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\">\n\t\t\t<icon class=\"icon-list\">EPG</icon>\n\t\t</a>\n\t\t<a class=\"btn btn-success\" href=\"" . $this->base . "/Form?t=add\">Add New Channel</a>\n\t\t<a class=\"btn btn-warning\" href=\"" . $this->base . "/Import\"><i class='icon-up'></i> Import New EPG file</a>\n\t\t<br/>\n\t\t<a target='_blanck' class=\"btn btn-danger\" href=\"http://ipsat2017.com/movie/epg/epg.php\"><i class='icon-eye'></i>View EPG</a>\n\t\t</div>");
     }
     public function index()
     {
@@ -40,19 +40,19 @@ class Epg_AppAdmin
         $fixall = trim($intro->input->get_post('fixall'));
         $result = $intro->db->query('SELECT *, (SELECT chName from ' . PREFIX . '_epg_ch WHERE chID=epg.ch_remote) as chNameRem, ' . ' (SELECT stream_display_name from `streams` WHERE streams.id=epg.ch_local) as chNameLoc ' . ' FROM ' . PREFIX . '_epg epg;');
         $totrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Current EPG (' . $totrows . ')');
+        echo panel_open('Current EPG (' . $totrows . ')');
         echo "\n\t\t<table class=\"DataTable table-striped table-bordered table-hover\" id=\"table_codes\">\n        <thead>\n\t    <tr>\n\t\t\n\t\t\t<th>#</th>\n\t\t\t<th> Local Channel </th>\n\t\t\t<th> Remote Channel </th>\n\t\t\n\t\t\t<th> Options </th>\n\t\t\t\n\t    </tr>\n\t\t</thead>\n\t\t\n\t\t<tbody>";
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
         {
             @extract($myrow);
             $i++;
-            echo "\n\t\t\t<tr class=\"" . _obf_0D0E3B292A301E3D17315C402B08361326052C04400E22($i) . ("\">\n\t\t\t\t<td class=\"center\">" . $id . "</td>\n\t\t\t\t<td class=\"center\">" . $chNameLoc . "</td>\n\t\t\t\t<td class=\"center\">" . $chNameRem . "</td>\n\t\t\t\t\n\t\t\t\t<td class=\"center\">");
+            echo "\n\t\t\t<tr class=\"" . row_parity_class($i) . ("\">\n\t\t\t\t<td class=\"center\">" . $id . "</td>\n\t\t\t\t<td class=\"center\">" . $chNameLoc . "</td>\n\t\t\t\t<td class=\"center\">" . $chNameRem . "</td>\n\t\t\t\t\n\t\t\t\t<td class=\"center\">");
             echo '<a class="btn btn-danger EPGDel" id="' . $id . '" href="' . $this->base . '/Del?NH=1&id=' . $id . "\" OnClick=\"return false;\">\n\t\t\t\t\t<icon class=\"icon-trash\"></icon>\n\t\t\t\t\t</a>";
             echo "\n\t\t\t\t</td>\n\t\t\t</tr>";
         }
         echo "</tbody>\n\t\t\t</table>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\n\t\t\$(document).ready(function() {\n\t\t\t\n\t\t\t\$('.EPGDel').click(function(e){\n\t\t\t\te.preventDefaults;\n\t\t\t\t\n\t\t\t\tif(!confirm('Are you sure you want to Delete?')) return false;\n\t\t\t\t\n\t\t\t\tvar link_tr = \$(this).closest('tr');\n\t\t\t\t\n\t\t\t\t\$.get( \$(this).attr('href'), function( data ) {\n\t\t\t\t\t\n\t\t\t\t\tlink_tr.fadeOut();\n\t\t\t\t});\n\t\t\t\treturn false;\n\t\t\t});\n\t\t\t\n\t\t\t\$(\".FixAll\").on(\"click\", function(e) {\n\t\t\t\t\n\t\t\t\te.preventDefault();\n\t\t\t\tvar id = \$(this).attr('id');\n\n\t\t\t\t\$.get( \$(this).attr('href') , function( data ) { \n\t\t\t\t\t\$(\"#RES\" + id).html(data);\n\t\t\t\t});\n\t\t\t\t\n\t\t\t\treturn false;\n\t\t\t});\n\t\t\t\n\t\t});\n\t\t</script>";
     }
     public function EditStbCh()
@@ -125,7 +125,7 @@ class Epg_AppAdmin
             $qryLoc = ' AND `id` NOT IN (SELECT ch_local FROM ' . PREFIX . '_epg) ';
             $qryRem = ' WHERE `chID` NOT IN (SELECT ch_remote FROM ' . PREFIX . '_epg) ';
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'primary');
+        echo panel_open('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'primary');
         echo "\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\n\t\t<table class=\"table table-bordered\">\n\t\t\n\t\t<tr>\n\t\t\t<td class=\"success\">Local Channel : </td>\n\t\t\t<td class=\"warning\">Remote EPG Channel : </td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td class=\"success\">" . $this->ch_local($ch_local, $qryLoc) . ('  ' . $this->error('ch_local') . "</td>\n\t\t\t<td class=\"warning\">") . $this->ch_remote($ch_remote, $qryRem) . ('  ' . $this->error('ch_remote') . "</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<td colspan=\"3\">\n\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\n\t\t\t\t<input type=\"hidden\" name=\"id\"  value=\"" . $id . "\">\n\t\t\t\t<button type=\"submit\" class=\"btn btn-success\">\n\t\t\t\t<span class=\"" . $btn['img_icon'] . '"></span> ' . $btn['name'] . " \n\t\t\t\t</button>\n\t\t\t\t\n\t\t\t</td>\n\t\t</tr>\n\t\t</table>\n\t\t</form>");
     }
     public function ch_local($ch_local, $qry = '')
@@ -225,9 +225,9 @@ class Epg_AppAdmin
         $this->nav();
         if( isset($error['msg']) ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232($error['msg'], 'danger');
+            echo render_alert($error['msg'], 'danger');
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-plus-squared"></i> Upload new EPG xml file ', 'primary');
+        echo panel_open('<i class="icon-plus-squared"></i> Upload new EPG xml file ', 'primary');
         echo "\n\t\t<div id=\"frmEpgDiv\">\n\t\t<form method=\"POST\" id=\"frmImportEPG\"  action=\"" . $this->base . "/doImport?NH=1\" enctype=\"multipart/form-data\">\n\t\t<table class=\"table table-bordered\">\n\t\t\n\t\t<tr>\n\t\t\t<td class=\"success\">Source File : </td>\n\t\t\t<td class=\"warning\"><input type='file' name='epg' accept=\".xml,.zip,.gz\" /></td>\n\t\t</tr>\n\n\t\t<tr>\n\t\t\t<td colspan=\"2\">\n\t\t\t\t<button type=\"submit\" class=\"btn btn-success\">\n\t\t\t\t\t<span class=\"icon-plus-squared\"></span> Import\n\t\t\t\t</button> \n\t\t\t\t\n\t\t\t\t<style>\n\t\t\t\t.progress { position:relative; width:400px; border: 1px solid #ddd; padding: 1px; border-radius: 3px; }\n\t\t\t\t.bar { background-color: #B4F5B4; width:0%; height:20px; border-radius: 3px; }\n\t\t\t\t.percent { position:absolute; display:inline-block; top:3px; left:48%; }\n\t\t\t\t</style>\n\t\t\t\t\n\t\t\t\t<div id=\"status\"></div>\n\t\t\t\t\n\t\t\t\t<div class=\"progress\" style='margin:auto;display:none;'>\n\t\t\t\t\t<div class=\"bar\"></div >\n\t\t\t\t\t<div class=\"percent\">0%</div >\n\t\t\t\t</div>\n\t\t\t\t\n\t\t\t</td>\n\t\t</tr>\n\t\t</table>\n\t\t</form>\n\t\t</div>";
         echo "<script>\n\t\t(function() {\n\t\t\t\n\t\t\tvar bar = \$('.bar');\n\t\t\tvar percent = \$('.percent');\n\t\t\tvar status = \$('#status');\n\t\t\tvar frmEpgDiv = \$('#frmEpgDiv');\n\t\t\t   \n\t\t\t\$(\"#frmImportEPG\").ajaxForm({\n\t\t\t\tbeforeSend: function() {\n\t\t\t\t\t\$(\".progress\").show();\n\t\t\t\t\tstatus.html('<h1><span class=\"icon-spin5 animate-spin\"></span>Please wait Uploading and Updating Channels EPG ... <br> *** Don\\'t hit Refresh of Back button.</h1>');\n\t\t\t\t\tvar percentVal = '0%';\n\t\t\t\t\tbar.width(percentVal)\n\t\t\t\t\tpercent.html(percentVal);\n\t\t\t\t},\n\t\t\t\tuploadProgress: function(event, position, total, percentComplete) {\n\t\t\t\t\tvar percentVal = percentComplete + '%';\n\t\t\t\t\tbar.width(percentVal)\n\t\t\t\t\tpercent.html(percentVal);\n\t\t\t\t\t/*console.log(percentVal, position, total);*/\n\t\t\t\t},\n\t\t\t\tsuccess: function() {\n\t\t\t\t\tvar percentVal = '100%';\n\t\t\t\t\tbar.width(percentVal)\n\t\t\t\t\tpercent.html(percentVal);\n\t\t\t\t},\n\t\t\t\tcomplete: function(xhr) {\n\t\t\t\t\tstatus.html(xhr.responseText);\n\t\t\t\t\tfrmEpgDiv.html(xhr.responseText);\n\t\t\t\t\t\$(\".progress\").hide();\n\t\t\t\t}\n\t\t\t});\n\t\t})();\n\t\t</script>";
     }
@@ -285,6 +285,6 @@ class Epg_AppAdmin
             $data['progEpisode_num'] = $episode_num;
             $intro->db->insert('' . PREFIX . '_epg_prog', $data, true);
         }
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h1>Success! Total Channels: ' . $ch . ' , Total Programms: ' . $prog . '</h1>', 'success');
+        echo render_alert('<h1>Success! Total Channels: ' . $ch . ' , Total Programms: ' . $prog . '</h1>', 'success');
     }
 }

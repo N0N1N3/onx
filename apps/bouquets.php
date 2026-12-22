@@ -44,7 +44,7 @@ class Bouquets_AppAdmin
         $intro->db->halt_on_errors = false;
         $result = $intro->db->query('SELECT * from `bouquets` WHERE bouquet_status=0;');
         $totalrows = $intro->db->returned_rows;
-        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . '/index"><icon class="icon-list"></icon>') . $intro->lang['bouquets_appname'] . "</a> \r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Form') . (' p_add" href="' . $this->base . '/Form?t=add"><icon class="icon-plus-squared"></icon>') . $intro->lang['bouquets_add'] . ("</a>  \t\t \t\t \r\n\t\t<a class=\"btn btn-default\" href=\"" . $this->base . '/index/?bouquet_status=0"><icon class="icon-eye"></icon>Hidden (' . $totalrows . ')</a> ');
+        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . '/index"><icon class="icon-list"></icon>') . $intro->lang['bouquets_appname'] . "</a> \r\n\t\t<a class=\"btn btn-" . action_button_class('Form') . (' p_add" href="' . $this->base . '/Form?t=add"><icon class="icon-plus-squared"></icon>') . $intro->lang['bouquets_add'] . ("</a>  \t\t \t\t \r\n\t\t<a class=\"btn btn-default\" href=\"" . $this->base . '/index/?bouquet_status=0"><icon class="icon-eye"></icon>Hidden (' . $totalrows . ')</a> ');
         if( in_array($this->admin['level'], [
             1, 
             5, 
@@ -202,8 +202,8 @@ class Bouquets_AppAdmin
         $order = str_replace(':', ' ', $order);
         $result = $intro->db->query('SELECT * from bouquets WHERE bouquet_status=' . $bouquet_status . ' ' . $qry . ' order by ' . $order . ';');
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-list"></i> ' . $intro->lang['bouquets_cur'] . (' (' . $totalrows . ')'), 'info');
-        echo "\r\n\t\t\r\n\t\t<fieldset>\r\n\t\t\t<form action=\"\" method=\"post\">\r\n\t\t\t\t<input type=\"text\" name=\"search_txt\" value=\"" . $search_txt . '" placeholder="' . $intro->lang['search_form'] . "\" size=\"20\">\r\n\t\t\t\t<input name=\"name\" value=\"" . $intro->lang['search'] . "\" type=\"submit\">\r\n\t\t\t</form>\r\n\t\t</fieldset>\r\n\t\t\r\n\t\t<div class=\"table-responsive\">\r\n\t\t<table class=\"table table-bordered table-hover table-striped\" id='tableBQ'>\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th> </th>\r\n\t\t\t<th>ID " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('id', 'index') . "</th>\r\n\t\t\t<th>" . $intro->lang['bouquets_bouquet_name'] . ' ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('bouquet_name', 'index') . " </th>\r\n\t\t\t<th># Channels </th>\r\n\t\t\t<th>View Order" . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('view_order', 'index') . " </th>\r\n\t\t\t<th>" . $intro->lang['bouquets_bouquet_icon'] . ' ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('bouquet_icon', 'index') . " </th>\r\n\t\t\t<th>Status " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('bouquet_status', 'index') . " </th>\r\n\t\t\t<th>" . $intro->lang['options'] . "</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
+        echo panel_open('<i class="icon-list"></i> ' . $intro->lang['bouquets_cur'] . (' (' . $totalrows . ')'), 'info');
+        echo "\r\n\t\t\r\n\t\t<fieldset>\r\n\t\t\t<form action=\"\" method=\"post\">\r\n\t\t\t\t<input type=\"text\" name=\"search_txt\" value=\"" . $search_txt . '" placeholder="' . $intro->lang['search_form'] . "\" size=\"20\">\r\n\t\t\t\t<input name=\"name\" value=\"" . $intro->lang['search'] . "\" type=\"submit\">\r\n\t\t\t</form>\r\n\t\t</fieldset>\r\n\t\t\r\n\t\t<div class=\"table-responsive\">\r\n\t\t<table class=\"table table-bordered table-hover table-striped\" id='tableBQ'>\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th> </th>\r\n\t\t\t<th>ID " . render_sort_links('id', 'index') . "</th>\r\n\t\t\t<th>" . $intro->lang['bouquets_bouquet_name'] . ' ' . render_sort_links('bouquet_name', 'index') . " </th>\r\n\t\t\t<th># Channels </th>\r\n\t\t\t<th>View Order" . render_sort_links('view_order', 'index') . " </th>\r\n\t\t\t<th>" . $intro->lang['bouquets_bouquet_icon'] . ' ' . render_sort_links('bouquet_icon', 'index') . " </th>\r\n\t\t\t<th>Status " . render_sort_links('bouquet_status', 'index') . " </th>\r\n\t\t\t<th>" . $intro->lang['options'] . "</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
         {
@@ -221,7 +221,7 @@ class Bouquets_AppAdmin
             {
                 $totals = '<a class="btn btn-warning icon-edit">(' . $tot_ch . ') ' . (($tot_ser > 0 ? ' (Series=' . $tot_ser . ')' : '')) . '</a>';
             }
-            echo "\r\n\t\t\t<tr id=\"" . $id . '" class="' . _obf_0D0E3B292A301E3D17315C402B08361326052C04400E22($i) . ("\">\r\n\t\t\t\t<td class=\"center\"><input type=\"checkbox\" value=\"" . $id . "\" name=\"selected_fld[]\"></td>\r\n\t\t\t\t<td class=\"center dragHandle\">" . $id . "</td>\r\n\t\t\t\t<td>" . $bouquet_name . "</td>\r\n\t\t\t\t<td class=\"center\">" . $totals . "</td>\r\n\t\t\t\t<td class=\"center\"><span class=\"editable\" data-type=\"text\" data-pk=\"" . $id . '" data-name="view_order">' . $view_order . "</span></td>\r\n\t\t\t\t<td class=\"center\"><img src=\"" . $bouquet_icon . "\" style=\"max-height:50px;\" alt=\"\" /></td>\r\n\t\t\t\t<td class=\"center\"><span class=\"editableVis\" data-type=\"select\" data-pk=\"" . $id . "\" data-name=\"bouquet_status\">\r\n\t\t\t\t\t") . (($bouquet_status == 1 ? '<span class=\'label label-success\'>Visible</span>' : '<span class=\'label label-default\'>Hidden</span>')) . ("\r\n\t\t\t\t</span></td>\r\n\t\t\t\t<td class=\"center\"> \r\n\t\t\t\t\t<a class=\"btn btn-info p_edit\" href=\"" . $this->base . '/Form?t=edit&amp;id=' . $id . '" title="') . $intro->lang['edit'] . '"><i class="icon-edit"></i></a>';
+            echo "\r\n\t\t\t<tr id=\"" . $id . '" class="' . row_parity_class($i) . ("\">\r\n\t\t\t\t<td class=\"center\"><input type=\"checkbox\" value=\"" . $id . "\" name=\"selected_fld[]\"></td>\r\n\t\t\t\t<td class=\"center dragHandle\">" . $id . "</td>\r\n\t\t\t\t<td>" . $bouquet_name . "</td>\r\n\t\t\t\t<td class=\"center\">" . $totals . "</td>\r\n\t\t\t\t<td class=\"center\"><span class=\"editable\" data-type=\"text\" data-pk=\"" . $id . '" data-name="view_order">' . $view_order . "</span></td>\r\n\t\t\t\t<td class=\"center\"><img src=\"" . $bouquet_icon . "\" style=\"max-height:50px;\" alt=\"\" /></td>\r\n\t\t\t\t<td class=\"center\"><span class=\"editableVis\" data-type=\"select\" data-pk=\"" . $id . "\" data-name=\"bouquet_status\">\r\n\t\t\t\t\t") . (($bouquet_status == 1 ? '<span class=\'label label-success\'>Visible</span>' : '<span class=\'label label-default\'>Hidden</span>')) . ("\r\n\t\t\t\t</span></td>\r\n\t\t\t\t<td class=\"center\"> \r\n\t\t\t\t\t<a class=\"btn btn-info p_edit\" href=\"" . $this->base . '/Form?t=edit&amp;id=' . $id . '" title="') . $intro->lang['edit'] . '"><i class="icon-edit"></i></a>';
             if( in_array($this->admin['level'], [
                 1, 
                 5, 
@@ -244,7 +244,7 @@ class Bouquets_AppAdmin
         {
             echo "<div class=center>\r\n\t\t\t<a href=\"" . $this->base . "/FixOrder\">Fix View Order</a>\r\n\t\t\t<div id=\"AjaxResult\">.....</div>\r\n\t\t</div>";
         }
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo '</fieldset>';
         echo "<style>\r\n\t\t#table-1 tr td:first-child\r\n\t\t{\r\n\t\t\tcursor:move;\r\n\t\t}\r\n\t\t.ui-state-highlight\r\n\t\t{\r\n\t\t\tborder:1px dotted #ccc;\r\n\t\t\tcursor:move;\r\n\t\t}\r\n\t\t</style>\r\n\t\t<script>\r\n\t\t\$(document).ready(function(){\r\n\t\t\t\$( \"#tableBQ>tbody\" ).sortable({\r\n\t\t\t\tplaceholder : \"ui-state-highlight\",\r\n\t\t\t\tupdate  : function(event, ui)\r\n\t\t\t\t{\r\n\t\t\t\t\tvar All_IDs = new Array();\r\n\t\t\t\t\t\$('#tableBQ>tbody>tr').each(function(){\r\n\t\t\t\t\t\tAll_IDs.push(\$(this).attr(\"id\"));\r\n\t\t\t\t\t});\r\n\t\t\t\t\t\$.ajax({\r\n\t\t\t\t\t\turl:\"" . $this->base . "/doSort?noHeader=1&NH=1\",\r\n\t\t\t\t\t\tmethod:\"POST\",\r\n\t\t\t\t\t\tdata:{All_IDs:All_IDs},\r\n\t\t\t\t\t\tsuccess:function(data)\r\n\t\t\t\t\t\t{\r\n\t\t\t\t\t\t\t\$('#AjaxResult').html(data);\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t});\r\n\t\t\t\t}\r\n\t\t\t});\r\n\r\n\t\t});\r\n\t\t/* inline */\r\n\t\t\$.fn.editable.defaults.mode = 'inline';     \r\n\t\t\$('.editable').editable({\r\n\t\t\turl: '" . $this->base . "/EditInPlace?NH=1',\r\n\t\t\tsuccess: function(response) {\r\n\t\t\t/*alert(response);*/\r\n\t\t\t}\r\n\t\t});\r\n\t\t\$('.editableVis').editable({\r\n\t\t\t\turl: '" . $this->base . "/EditInPlace?NH=1',\r\n\t\t\t\tsuccess: function(response) {\r\n\t\t\t\t\t/*alert(response);*/\r\n\t\t\t\t},\r\n\t\t\t\t/*value: 2,*/\r\n\t\t\t\tsource: [{value: '1', text: 'Visibile'},{value: '0', text: 'Hidden'}]\r\n\t\t\t});\r\n\t\t</script>";
     }
@@ -334,14 +334,14 @@ class Bouquets_AppAdmin
             $btn['action'] = 'doAdd';
             $isLocked = ($isLocked == '' ? 0 : $isLocked);
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'info');
+        echo panel_open('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'info');
         $max_input_vars = @ini_get('max_input_vars');
         $max_input_vars = intval($max_input_vars);
         if( $max_input_vars < 20000 ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Warning! You can add only (' . ($max_input_vars - 10) . ") streams to this bouquet.\r\n\t\t\t<br/> Ask you system admin to increase (max_input_vars) in php.ini file.", 'danger');
+            echo render_alert('Warning! You can add only (' . ($max_input_vars - 10) . ") streams to this bouquet.\r\n\t\t\t<br/> Ask you system admin to increase (max_input_vars) in php.ini file.", 'danger');
         }
-        echo '<form method="POST"  action="' . $this->base . '/' . $btn['action'] . "\">\r\n\t\t\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t<td>" . $intro->lang['bouquets_bouquet_name'] . (" :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t\t\t<td><input  type=\"text\" name=\"bouquet_name\" value=\"" . $bouquet_name . '"  class="form-control"> ' . $this->error('bouquet_name') . "</td>\r\n\t\t\t\t\t</tr>\r\n\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t<td>") . $intro->lang['bouquets_bouquet_icon'] . ("</td>\r\n\t\t\t\t\t\t<td><input  type=\"text\" name=\"bouquet_icon\" value=\"" . $bouquet_icon . '" class="form-control"> ' . $this->error('bouquet_icon') . "</td>\r\n\t\t\t\t\t</tr>\r\n\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t<td>Status :</td>\r\n\t\t\t\t\t\t<td>") . $this->bouquet_status($bouquet_status) . "</td>\r\n\t\t\t\t\t</tr>\r\n\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t<td>" . tooltip('tooltip_bouquet', 'isLocked') . " Locked :</td>\r\n\t\t\t\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('isLocked', $isLocked) . "</td>\r\n\t\t\t\t\t</tr>";
+        echo '<form method="POST"  action="' . $this->base . '/' . $btn['action'] . "\">\r\n\t\t\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t<td>" . $intro->lang['bouquets_bouquet_name'] . (" :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t\t\t<td><input  type=\"text\" name=\"bouquet_name\" value=\"" . $bouquet_name . '"  class="form-control"> ' . $this->error('bouquet_name') . "</td>\r\n\t\t\t\t\t</tr>\r\n\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t<td>") . $intro->lang['bouquets_bouquet_icon'] . ("</td>\r\n\t\t\t\t\t\t<td><input  type=\"text\" name=\"bouquet_icon\" value=\"" . $bouquet_icon . '" class="form-control"> ' . $this->error('bouquet_icon') . "</td>\r\n\t\t\t\t\t</tr>\r\n\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t<td>Status :</td>\r\n\t\t\t\t\t\t<td>") . $this->bouquet_status($bouquet_status) . "</td>\r\n\t\t\t\t\t</tr>\r\n\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t<td>" . tooltip('tooltip_bouquet', 'isLocked') . " Locked :</td>\r\n\t\t\t\t\t\t<td>" . render_binary_radios('isLocked', $isLocked) . "</td>\r\n\t\t\t\t\t</tr>";
         echo "\r\n\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t<td>Streams :</td>\r\n\t\t\t\t\t\t<td>";
         $array = [];
         $optionsfisrt = $options_right = '';
@@ -378,7 +378,7 @@ class Bouquets_AppAdmin
         echo "\r\n\t\t\t\t<div class=\"row\">\r\n\t\t\t\t<div class=\"col-xs-5\">\r\n\t\t\t\t\t<select name=\"\" id=\"search\" style=\"background:#f2f2f2;\" size=\"20\" multiple=\"multiple\">\r\n\t\t\t\t\t\t" . $optionsfisrt . "\r\n\t\t\t\t\t</select>\r\n\t\t\t\t</div>\r\n\t\t\t\t<div class=\"col-xs-2 centerButtons\">\r\n\t\t\t\t\t<div><a id=\"search_rightAll\" class=\"btn btn-info\"><i class=\"glyphicon glyphicon-forward\"></i></a></div>\r\n\t\t\t\t\t<div><a id=\"search_rightSelected\" class=\"btn btn-info\"><i class=\"glyphicon glyphicon-chevron-right\"></i></a></div>\r\n\t\t\t\t\t<div><a id=\"search_leftSelected\" class=\"btn btn-info\"><i class=\"glyphicon glyphicon-chevron-left\"></i></a></div>\r\n\t\t\t\t\t<div><a id=\"search_leftAll\" class=\"btn btn-info\"><i class=\"glyphicon glyphicon-backward\"></i></a></div>\r\n\t\t\t\t</div>\r\n\r\n\t\t\t\t<div class=\"col-xs-5\">\r\n\t\t\t\t\r\n\t\t\t\t<select name=\"to[]\" id=\"search_to\" style=\"background:#f2f2f2;\" size=\"20\" multiple=\"multiple\" class=\"ui-droppable\">\r\n\t\t\t\t" . $options_right . "\r\n\t\t\t\t</select>\r\n\t\t\t\t\r\n\t\t\t\t<a class=\"btn btn-info btnAsc\" style=\"float:left;width:10%;\">A-Z</a><a class=\"btn btn-info btnDesc\" style=\"float:left;width:10%;margin-top:0px;margin-left:2px;\">Z-A</a>\r\n\t\t\t\t<a class=\"btn btn-info btnUp\" style=\"float:left;width:10%;margin-top:0px;margin-left:2px;\">U</a> <a  class=\"btn btn-info btnDown\" style=\"float:left;width:10%;margin-top:0px;margin-left:2px;\">D</a>\r\n\t\t\t\t\r\n\t\t\t\t</div>\r\n\t\t\t\t</div>";
         echo "</td>\r\n\t\t\t</tr>";
         echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td></td>\r\n\t\t\t\t<td>\r\n\t\t\t\t\t<input type=\"hidden\" name=\"app_name\"  value=\"" . $this->appname . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"id\"  value=\"" . $id . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"IF\"  value=\"" . $IF . "\">\r\n\t\t\t\t\t<button type=\"submit\" class=\"btn btn-success\">\r\n\t\t\t\t\t\t<i class=\"" . $btn['img_icon'] . '"></i> ' . $btn['name'] . " \r\n\t\t\t\t\t</button>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>\r\n\t\t\t</table>\r\n\t\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function series_left($bouquet_series, $t)
     {
@@ -584,7 +584,7 @@ class Bouquets_AppAdmin
         $myrow = $intro->db->fetch_assoc($result);
         extract($myrow);
         $chans = json_decode($bouquet_channels, true);
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<h3><i class="icon-edit"></i>' . $bouquet_name . '</h3>', 'info');
+        echo panel_open('<h3><i class="icon-edit"></i>' . $bouquet_name . '</h3>', 'info');
         $edit->TableStart();
         $i = 0;
         if( is_array($chans) && count($chans) > 0 ) 
@@ -602,7 +602,7 @@ class Bouquets_AppAdmin
             }
         }
         echo "</tbody>\r\n\t\t</table>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         $edit->JavaScript();
     }
     public function EditChannel()
@@ -698,12 +698,12 @@ class Bouquets_AppAdmin
             extract($row);
             $cats[$id] = $category_name . (' (' . $tot_streams . ')');
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22(' <h3>Make streams of bouquet=category</h3>', 'warning');
-        echo "\r\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doCopy_bq2cat\" enctype=\"multipart/form-data\">\r\n\t\t\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t<tr>\r\n\t\t\t<td>Bouquet:</td>\r\n\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('bq', $bq, 0, 'Choose Bouquet') . "</td>\r\n\t\t\t<td>Category:</td>\r\n\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('cat', $cats, 0, 'Choose Category') . "</td>\r\n\t\t\t\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td>\r\n\t\t\t\tThis clear all streams for target (Category) and copy all streams form selected (Bouquet)\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td>\r\n\t\t\t\t<button type=\"submit\" class=\"btn btn-success\">\r\n\t\t\t\t\tMake Channels of Bouquet = Category\r\n\t\t\t\t</button>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t\r\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22(' <h3>Make streams of category=bouquet</h3>', 'info');
-        echo "\r\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doCopy_cat2bq\" enctype=\"multipart/form-data\">\r\n\t\t\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t<tr>\r\n\t\t\t<td>Category:</td>\r\n\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('cat', $cats, 0, 'Choose Category') . "</td>\r\n\t\t\t<td>Bouquet:</td>\r\n\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('bq', $bq, 0, 'Choose Bouquet') . "</td>\r\n\t\t</tr>\r\n\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td>\r\n\t\t\t\t<button type=\"submit\" class=\"btn btn-success\">\r\n\t\t\t\t\tMake Channels of Category = Bouquet\r\n\t\t\t\t</button>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t\r\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_open(' <h3>Make streams of bouquet=category</h3>', 'warning');
+        echo "\r\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doCopy_bq2cat\" enctype=\"multipart/form-data\">\r\n\t\t\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t<tr>\r\n\t\t\t<td>Bouquet:</td>\r\n\t\t\t<td>" . render_empty_default_select('bq', $bq, 0, 'Choose Bouquet') . "</td>\r\n\t\t\t<td>Category:</td>\r\n\t\t\t<td>" . render_empty_default_select('cat', $cats, 0, 'Choose Category') . "</td>\r\n\t\t\t\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td>\r\n\t\t\t\tThis clear all streams for target (Category) and copy all streams form selected (Bouquet)\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td>\r\n\t\t\t\t<button type=\"submit\" class=\"btn btn-success\">\r\n\t\t\t\t\tMake Channels of Bouquet = Category\r\n\t\t\t\t</button>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t\r\n\t\t</form>";
+        echo panel_close();
+        echo panel_open(' <h3>Make streams of category=bouquet</h3>', 'info');
+        echo "\r\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doCopy_cat2bq\" enctype=\"multipart/form-data\">\r\n\t\t\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t<tr>\r\n\t\t\t<td>Category:</td>\r\n\t\t\t<td>" . render_empty_default_select('cat', $cats, 0, 'Choose Category') . "</td>\r\n\t\t\t<td>Bouquet:</td>\r\n\t\t\t<td>" . render_empty_default_select('bq', $bq, 0, 'Choose Bouquet') . "</td>\r\n\t\t</tr>\r\n\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td>\r\n\t\t\t\t<button type=\"submit\" class=\"btn btn-success\">\r\n\t\t\t\t\tMake Channels of Category = Bouquet\r\n\t\t\t\t</button>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t\r\n\t\t</form>";
+        echo panel_close();
         echo "<script>\r\n\t\t\t\$( document ).ready(function() {\r\n\t\t\t\t\$('.chosen-drop').css({minWidth: '400px', width: 'auto'});\r\n\t\t\t\t\$('.chosen-select').each(function() {\r\n\t\t\t\t\tvar itm = \$(this);\r\n\t\t\t\t\titm.next().css({'width': '225px'});\r\n\t\t\t\t});\r\n\t\t\t});\r\n\t\t</script>";
     }
     public function doCopy_bq2cat()
@@ -714,7 +714,7 @@ class Bouquets_AppAdmin
         $aff = $cleared_cat = 0;
         if( $cat == 0 || $bq == 0 ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('error you must chose both sides', 'danger') );
+            exit( render_alert('error you must chose both sides', 'danger') );
         }
         $sql = $intro->db->query('select bouquet_channels from bouquets where id=' . $bq . ';');
         $streams = [];
@@ -742,7 +742,7 @@ class Bouquets_AppAdmin
         $cat = intval($intro->input->post('cat'));
         if( $cat == 0 || $bq == 0 ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('error you must chose both sides', 'danger') );
+            exit( render_alert('error you must chose both sides', 'danger') );
         }
         $sql = $intro->db->query('select id from streams where category_id=' . $cat . ' order by `order` ASC');
         $streams = [];
@@ -753,7 +753,7 @@ class Bouquets_AppAdmin
         }
         if( count($streams) <= 0 ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('error: selected bouquet is empty', 'danger') );
+            exit( render_alert('error: selected bouquet is empty', 'danger') );
         }
         $intro->db->update('bouquets', ['bouquet_channels' => json_encode($streams)], 'id=' . $bq);
         $aff = $intro->db->affected_rows;
@@ -767,7 +767,7 @@ class Bouquets_AppAdmin
         $sql = $intro->db->query('truncate solus_bq_col;');
         $sql = $intro->db->query('SELECT * from bouquets order by view_order ASC;');
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Find Duplicated Streams Across Bouquets', 'danger');
+        echo panel_open('Find Duplicated Streams Across Bouquets', 'danger');
         echo "<h5 class='red'>This tool helps you find duplicated streams between Bouquets.<br/>\r\n\t\tSometimes by mistake a wrong stream added to wrong Bouquet and all streams on m3u get wrong Order.</h5>";
         $all_chans = $found = [];
         while( $row = $intro->db->fetch_assoc($sql) ) 
@@ -788,7 +788,7 @@ class Bouquets_AppAdmin
             }
         }
         $sql = $intro->db->query('SELECT *,(select type from streams where id=ch) as ch_type,(select stream_display_name from streams where id=ch) as ch_name,(select bouquet_name from bouquets where id=bq) as bq_name FROM `solus_bq_col` where bq!=2 ORDER BY bq ASC;');
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22();
+        echo panel_open();
         echo "<table class=\"table table-bordered\">\r\n\t\t<tr>\r\n\t\t\t<th>#</th>\r\n\t\t\t<th>Stream ID</th>\r\n\t\t\t<th>Stream Name</th>\r\n\t\t\t<th>Bouquet ID</th>\r\n\t\t\t<th>Bouquet Name</th>\r\n\t\t\t<th> </th>\r\n\t\t</tr>";
         $all_chans = $found = [];
         $i = 0;
@@ -804,7 +804,7 @@ class Bouquets_AppAdmin
         echo '</table>';
         exit();
         $sql = $intro->db->query('SELECT *,(select stream_display_name from streams where id=ch) as ch_name,(select bouquet_name from bouquets where id=bq) as bq_name FROM `solus_bq_col` WHERE ch IN (SELECT ch FROM `solus_bq_col` GROUP BY ch HAVING COUNT(ch)>1) order by ch DESC;');
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22();
+        echo panel_open();
         echo "<table class=\"table table-bordered\">\r\n\t\t<tr>\r\n\t\t\t<th>#</th>\r\n\t\t\t<th>Stream ID</th>\r\n\t\t\t<th>Stream Name</th>\r\n\t\t\t<th>Bouquet ID</th>\r\n\t\t\t<th>Bouquet Name</th>\r\n\t\t\t<th> </th>\r\n\t\t</tr>";
         $all_chans = $found = [];
         $i = 0;

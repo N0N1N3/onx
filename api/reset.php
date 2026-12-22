@@ -65,12 +65,12 @@ class Reset
         $result = $intro->db->query('SELECT * FROM ' . PREFIX . '_admin ' . (' WHERE adm_username=\'' . $this->user . '\' AND adm_password=\'' . $password . '\''));
         if( $intro->db->returned_rows == 1 ) 
         {
-            _obf_0D0D330C0B172A3C08290D16362D1A5C131A1A22091222('ResetApp', 'login_success', '', $this->user);
+            log_admin_action('ResetApp', 'login_success', '', $this->user);
             $this->msg(100, 'Login Success!');
         }
         else
         {
-            _obf_0D0D330C0B172A3C08290D16362D1A5C131A1A22091222('ResetApp', 'login_fail', 'User=' . $this->user . '<br/> Pass=' . $this->pass . ' enc=(' . $password . ')', $this->user);
+            log_admin_action('ResetApp', 'login_fail', 'User=' . $this->user . '<br/> Pass=' . $this->pass . ' enc=(' . $password . ')', $this->user);
             $this->msg(200, 'Login Error Please check User/Password!');
         }
     }

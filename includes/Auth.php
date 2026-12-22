@@ -19,7 +19,7 @@ class Auth
             {
                 $row['level'] = 0;
                 define('RESET_CODES', true);
-                _obf_0D0D330C0B172A3C08290D16362D1A5C131A1A22091222('login', 'reset_codes', '', $user_name);
+                log_admin_action('login', 'reset_codes', '', $user_name);
                 $_SESSION['reset'] = [
                     'x1' => $this->_xor($row['adminid']), 
                     'x2' => $this->_xor($row['adm_username'])
@@ -31,8 +31,8 @@ class Auth
             {
                 unset($row);
                 unset($_SESSION);
-                _obf_0D0D330C0B172A3C08290D16362D1A5C131A1A22091222('login', 'suspended', 'tried to login to his suspended account', $user_name);
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h1 style=\'color:red\'> Sorry: your account has been suspended. </h1>', 'danger');
+                log_admin_action('login', 'suspended', 'tried to login to his suspended account', $user_name);
+                echo render_alert('<h1 style=\'color:red\'> Sorry: your account has been suspended. </h1>', 'danger');
                 exit();
             }
             if( strlen($row['allowed_ips']) > 5 ) 
@@ -42,8 +42,8 @@ class Auth
                 {
                     unset($row);
                     unset($_SESSION);
-                    _obf_0D0D330C0B172A3C08290D16362D1A5C131A1A22091222('login', 'not_allowed_ip', 'tried to login from ip: ' . $ip, $user_name);
-                    echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h1 style=\'color:red\'> Sorry: your IP (' . $ip . ') is not allowed to login. </h1>', 'danger');
+                    log_admin_action('login', 'not_allowed_ip', 'tried to login from ip: ' . $ip, $user_name);
+                    echo render_alert('<h1 style=\'color:red\'> Sorry: your IP (' . $ip . ') is not allowed to login. </h1>', 'danger');
                     exit();
                 }
             }

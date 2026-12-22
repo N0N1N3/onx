@@ -74,7 +74,7 @@ class Users_AppAdmin
         $tot_disabled = intval($myrow['tot_disabled']);
         $tot_expired = intval($myrow['tot_expired']);
         $tot_adm_disabled = intval($myrow['tot_adm_disabled']);
-        echo "\r\n\t\t<div class=\"app_nav\">\r\n\t\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . '/index"><icon class="icon-user"></icon> Users (') . money($all) . ")</a>  \r\n\t\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Form') . (' p_add" href="' . $this->base . "/Form?t=add\"><icon class=\"icon-plus-squared\"></icon> Add User</a>\r\n\t\t</div>");
+        echo "\r\n\t\t<div class=\"app_nav\">\r\n\t\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . '/index"><icon class="icon-user"></icon> Users (') . money($all) . ")</a>  \r\n\t\t\t<a class=\"btn btn-" . action_button_class('Form') . (' p_add" href="' . $this->base . "/Form?t=add\"><icon class=\"icon-plus-squared\"></icon> Add User</a>\r\n\t\t</div>");
         echo '<div class="app_nav">';
         if( $this->admin['level'] == 1 ) 
         {
@@ -91,7 +91,7 @@ class Users_AppAdmin
         $view = trim($intro->input->get_post('view'));
         $page = intval($intro->input->get_post('page'));
         $order = trim($intro->input->get_post('order'));
-        $fullname = trim(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('fullname'), ' {ar}'));
+        $fullname = trim(filter_alphanumeric($intro->input->get_post('fullname'), ' {ar}'));
         $period = intval($intro->input->get_post('period'));
         $is_restreamer = intval($intro->input->get_post('is_restreamer'));
         $is_trial = intval($intro->input->get_post('is_trial'));
@@ -103,8 +103,8 @@ class Users_AppAdmin
         $date_addto = trim($intro->db->escape($intro->input->get_post('date_addto')));
         $date_expire = trim($intro->db->escape($intro->input->get_post('date_expire')));
         $date_expireto = trim($intro->db->escape($intro->input->get_post('date_expireto')));
-        $mobile = trim(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('mobile'), '\+\-\*'));
-        $username = trim(_obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->get_post('username'), $this->user_pattern));
+        $mobile = trim(filter_alphanumeric($intro->input->get_post('mobile'), '\+\-\*'));
+        $username = trim(filter_alphanumeric($intro->input->get_post('username'), $this->user_pattern));
         $this->nav();
         if( $is_restreamer == 1 ) 
         {
@@ -221,9 +221,9 @@ class Users_AppAdmin
         $totrows = $intro->db->returned_rows;
         $sql_all_rows = $intro->db->query('SELECT id from `users`  LEFT JOIN ' . PREFIX . '_users_data ud on users.id=ud.userid  ' . (' where is_mag=0 AND is_e2=0 ' . $this->qry_admin . ' ' . $qry . ' '));
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Found users (' . money($totalrows) . ')', 'primary');
-        echo _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911();
-        echo "\r\n\t\t<form action=\"\" method=\"GET\">\r\n\t\t\t<table class=\"table table-bordered table-condensed\">\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Username:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"username\" value=\"" . $username . "\" size=\"20\" placeholder='Username : Use * for wildcards.' autofocus></td>\r\n\t\t\t\t\t<td>Fullname:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"fullname\" value=\"" . $fullname . "\" size=\"15\" placeholder=Fullname></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t</tr>\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Period: </td>\r\n\t\t\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period', _obf_0D322A5B141A102E2824032B03230A35140306272F2F11(), $period, 'All') . "</td>\r\n\t\t\t\t\t<td>Reseller:</td>";
+        echo panel_open('Found users (' . money($totalrows) . ')', 'primary');
+        echo take_flash_message();
+        echo "\r\n\t\t<form action=\"\" method=\"GET\">\r\n\t\t\t<table class=\"table table-bordered table-condensed\">\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Username:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"username\" value=\"" . $username . "\" size=\"20\" placeholder='Username : Use * for wildcards.' autofocus></td>\r\n\t\t\t\t\t<td>Fullname:</td>\r\n\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"fullname\" value=\"" . $fullname . "\" size=\"15\" placeholder=Fullname></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t</tr>\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Period: </td>\r\n\t\t\t\t\t<td>" . render_empty_default_select('period', available_periods(), $period, 'All') . "</td>\r\n\t\t\t\t\t<td>Reseller:</td>";
         if( $this->admin['level'] == 1 ) 
         {
             echo "\r\n\t\t\t\t\t\t<td>" . form_resellers('resid', $member_id, 'All Resellers') . '</td>';
@@ -246,7 +246,7 @@ class Users_AppAdmin
             echo "<td>Notes:</td>\r\n\t\t\t\t\t\t<td><input class=\"form-control\" type=\"text\" name=\"reseller_notes\" value=\"" . $reseller_notes . '" size="20" placeholder=Notes></td>';
         }
         echo "<td><input type=\"submit\" class=\"btn btn-success\" value=\" Search! \" class='btn btn-default'></td>\r\n\t\t\t\t\t<td></td>\r\n\t\t\t\t</tr>\r\n\t\t\t</table>\r\n\t\t\t<input type=\"hidden\" name=\"status\" value=\"" . $status . "\">\r\n\t\t</form>";
-        echo "\r\n\t\t<table class=\"DataTable table-striped table-bordered table-condensed\" id=\"table_codes\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>ID " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('id', 'index', $params) . " </th>\r\n\t\t\t<th></th>\r\n\t\t\t<th>Reseller " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('member_id', 'index', $params) . "</th>\r\n\t\t\t<th>Fullname</th>\r\n\t\t\t<th>Username " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('username', 'index', $params) . " </th>\r\n\t\t\t<th>Password</th>\r\n\t\t\t<th>Period " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('period', 'index', $params) . "</th>\r\n\t\t\t\r\n\t\t\t<th>Created on</th>\r\n\t\t\t<th>Expire " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('exp_date', 'index', $params) . "</th>\r\n\t\t\t<th>" . (($this->admin['level'] == 1 ? 'Admin ' : '')) . "Notes</th>\r\n\t\t\t<th>MAX Conn. " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('online', 'index', $params) . "</th>\r\n\t\t\t<th> </th>\r\n\t\t\t<th>Options</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
+        echo "\r\n\t\t<table class=\"DataTable table-striped table-bordered table-condensed\" id=\"table_codes\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>ID " . render_sort_links('id', 'index', $params) . " </th>\r\n\t\t\t<th></th>\r\n\t\t\t<th>Reseller " . render_sort_links('member_id', 'index', $params) . "</th>\r\n\t\t\t<th>Fullname</th>\r\n\t\t\t<th>Username " . render_sort_links('username', 'index', $params) . " </th>\r\n\t\t\t<th>Password</th>\r\n\t\t\t<th>Period " . render_sort_links('period', 'index', $params) . "</th>\r\n\t\t\t\r\n\t\t\t<th>Created on</th>\r\n\t\t\t<th>Expire " . render_sort_links('exp_date', 'index', $params) . "</th>\r\n\t\t\t<th>" . (($this->admin['level'] == 1 ? 'Admin ' : '')) . "Notes</th>\r\n\t\t\t<th>MAX Conn. " . render_sort_links('online', 'index', $params) . "</th>\r\n\t\t\t<th> </th>\r\n\t\t\t<th>Options</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
         {
@@ -337,7 +337,7 @@ class Users_AppAdmin
         }
         echo "</tbody>\r\n\t\t\t</table>";
         $order = str_replace(' ', ':', $order);
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411('<div class=\'text-center\'>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?' . $params, $totalrows, $rows_per_page, $page) . '</div>');
+        echo panel_close('<div class=\'text-center\'>' . render_pagination($this->base . '/index?' . $params, $totalrows, $rows_per_page, $page) . '</div>');
         echo "\t\t<script>\r\n\t\t\$(document).ready(function() {\r\n\r\n\t\t\t";
         if( $this->admin['level'] == 1 || $this->admin['level'] == 9 ) 
         {
@@ -381,12 +381,12 @@ class Users_AppAdmin
         @extract($row);
         if( $username == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("Error: you cannot change this username:\r\n\t\t\t\t<li>The username may not found or is deleted.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this username.", 'danger');
+            echo render_alert("Error: you cannot change this username:\r\n\t\t\t\t<li>The username may not found or is deleted.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this username.", 'danger');
             exit();
         }
         $user = $username;
         $pass = $password;
-        $url = _obf_0D3F5B5B312E2F352234142C1C1F3C1B0C06231A292732('m3u');
+        $url = main_server_endpoint('m3u');
         if( $this->adminRow['host'] != '' ) 
         {
             $url['host'] = $this->adminRow['host'];
@@ -400,10 +400,10 @@ class Users_AppAdmin
         $m3u8 = $host . ('?username=' . $user . '&password=' . $pass . '&type=m3u&output=ts');
         $m3u8_opt = $host . ('?username=' . $user . '&password=' . $pass . '&type=m3u_plus&output=ts');
         echo '<textarea class=\'AutoCopy form-control\' style=\'height:100px;font-size:16px;\' spellcheck="false" data-gramm="false">' . $data . '</textarea>';
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('M3U');
+        echo panel_open('M3U');
         echo '<textarea class=\'AutoCopy form-control\' style=\'height:60px;font-size:16px;\' spellcheck="false" data-gramm="false">' . $m3u8 . '</textarea>';
         echo 'M3U With Options:<br/><textarea class=\'AutoCopy form-control\' style=\'height:60px;font-size:16px;\' spellcheck="false" data-gramm="false">' . $m3u8_opt . '</textarea>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo '<br/><ul class="list-group">';
         while( $row = $intro->db->fetch_assoc($sql) ) 
         {
@@ -425,15 +425,15 @@ class Users_AppAdmin
         @extract($row);
         if( $username == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("Error: you cannot change this user:\r\n\t\t\t\t<li>The user may not found or is deleted.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this user.", 'danger');
+            echo render_alert("Error: you cannot change this user:\r\n\t\t\t\t<li>The user may not found or is deleted.\r\n\t\t\t\t<li>Or you don't have the right permisions to edit this user.", 'danger');
             exit();
         }
         $exp_date = ($exp_date != '' ? date('Y-m-d', $exp_date) : '-');
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Send OSD Message to username: ' . $username, 'success');
+        echo panel_open('Send OSD Message to username: ' . $username, 'success');
         echo "<table class=\"table table-striped table-bordered\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td class='info'>username:</td>\r\n\t\t\t\t<td>" . $username . "</td>\r\n\t\t\t\t<td class='info'>Adminid:</td>\r\n\t\t\t\t<td>" . $array['admins'][$member_id] . ("</td>\r\n\t\t\t\t\r\n\t\t\t</tr>\r\n\t\t\t<tr>\t\t\r\n\t\t\t\t<td class='info'>Days:</td>\r\n\t\t\t\t<td> </td>\r\n\t\t\t\t<td class='info'>Date Expire</td>\r\n\t\t\t\t<td>" . $exp_date . "</td>\t\r\n\t\t\t\t\r\n\t\t\t</tr>\r\n\t\t</table>");
         echo "\r\n\t\t<form name=\"frmSendOSD\"  id=\"frmSendOSD\" method=\"post\" action=\"" . $this->base . "/doSendOSD\">\r\n\t\t<div id='result'></div>\r\n\t\t<table class=\"table table-striped table-bordered\">\r\n\t\t<tr>\r\n\t\t\t<td>Mesaage: </td>\r\n\t\t\t<td><textarea name=\"OSD_message\" style=\"width:99%;height:150px\">  </textarea></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Status:</td>\r\n\t\t\t<td>  </td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td> </td>\r\n\t\t\t<td> <input type=\"submit\" id=\"OsdSubmit\" value=\" Send \" class=\"btn btn-success\" OnClick=\"return confirm('Are you sure?')\" /> </td>\r\n\t\t</tr>\r\n\t\t\r\n\t\t</table>\r\n\r\n\t\t<input type=\"hidden\" name=\"userid\" value=\"" . $id . "\" />\r\n\t\t\r\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\r\n\t\t\$(document).ready(function(){\r\n\t\t\t\$(\"#frmSendOSD\").submit(function(event){\r\n\t\t\t\tevent.preventDefault();\r\n\r\n\t\t\t\t\$.ajax({\r\n\t\t\t\t\turl:'" . $this->base . "/doSendOSD?NH=1',\r\n\t\t\t\t\ttype:'POST',\r\n\t\t\t\t\tdata:\$(this).serialize(),\r\n\t\t\t\t\tsuccess:function(result){\r\n\t\t\t\t\t\t\$('#result').html(result);\r\n\t\t\t\t\t}\r\n\r\n\t\t\t\t});\r\n\t\t\t});\r\n\t\t});\r\n\t\t</script>";
     }
     public function doSendOSD()
@@ -444,7 +444,7 @@ class Users_AppAdmin
         $OSD_message = trim($intro->input->get_post('OSD_message'));
         $OSD_message = strip_tags($OSD_message);
         $OSD_message = preg_replace('/[^a-zA-Z0-9-أ-ي. ]/ui', '', $OSD_message);
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Success:  Message Sent. ', 'success');
+        echo render_alert('Success:  Message Sent. ', 'success');
     }
     public function Suspend()
     {
@@ -548,7 +548,7 @@ class Users_AppAdmin
         $row = $intro->db->fetch_assoc($sql);
         if( !is_array($row) ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('User is not found or deleted. OR you are not authorized to delete this user.', 'danger');
+            echo render_alert('User is not found or deleted. OR you are not authorized to delete this user.', 'danger');
             exit();
         }
         @extract($row);
@@ -557,7 +557,7 @@ class Users_AppAdmin
         @extract($row2);
         $exp_date = ($exp_date != '' ? date('Y-m-d H:s', $exp_date) : 'Unlimited');
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Delete User: ' . $username, 'danger');
+        echo panel_open('Delete User: ' . $username, 'danger');
         echo "<table class=\"table table-striped table-bordered\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td class='info'>Fullname:</td>\r\n\t\t\t\t<td>" . $fullname . "</td>\r\n\t\t\t\t<td class='info'>Reseller:</td>\r\n\t\t\t\t<td>" . ((isset($array['admins'][$member_id]) ? $array['admins'][$member_id] : 'not set')) . ("</td>\r\n\t\t\t\t<td class='info'>Expire:</td>\r\n\t\t\t\t<td>" . $exp_date . "</td>\r\n\t\t\t</tr>");
         $sql = $intro->db->query('SELECT * from ' . PREFIX . ('_trans where type=1 AND userid=' . $id));
         $r = $intro->db->fetch_assoc($sql);
@@ -568,7 +568,7 @@ class Users_AppAdmin
         echo "\r\n\t\t</table>";
         echo "<div class=\"btn-group\" role=\"group\" aria-label=\"Delete\">\r\n\t\t\t\t  \r\n\t\t\t\t  <a class=\"btn btn-danger p_del\" id=\"delete\" href=\"" . $this->base . '/Del?id=' . $id . '&code=' . $username . "&NH=1&db=1\">\r\n\t\t\t\t\t<i class=\"icon-cancel-circled2\"></i> Delete User From database\r\n\t\t\t\t  </a>\r\n\t\t\t\t  \r\n\t\t\t</div>\r\n\t\t\t\t\r\n\t\t\t\t<span id=\"spin\" class='icon-spin5'></span>";
         echo '<div id=\'result\'>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\r\n\t\t\$('documnet').ready(function(){\r\n\t\t\t\$('#delete').click(function(e){\r\n\t\t\t\te.preventDefaults;\r\n\t\t\t\t\r\n\t\t\t\tif(!confirm('Are you sure?')) return false;\r\n\t\t\t\t\r\n\t\t\t\t\$('#spin').addClass('animate-spin');\r\n\t\t\t\t\$.get( \$(this).attr('href'), function( data ) {\r\n\t\t\t\t\t\$( \"#result\" ).html( data );\r\n\t\t\t\t\t\$('#spin').removeClass('animate-spin');\r\n\t\t\t\t});\r\n\t\t\t\treturn false;\r\n\t\t\t});\r\n\t\t\t\r\n\t\t});\r\n\t\t</script>";
     }
     public function ResetPassForm()
@@ -580,7 +580,7 @@ class Users_AppAdmin
         $row = $intro->db->fetch_assoc($sql);
         if( !is_array($row) ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('User is not found or deleted. OR you are not authorized to edit this user.', 'danger');
+            echo render_alert('User is not found or deleted. OR you are not authorized to edit this user.', 'danger');
             exit();
         }
         @extract($row);
@@ -589,10 +589,10 @@ class Users_AppAdmin
         @extract($row2);
         $exp_date = ($exp_date != '' ? date('Y-m-d H:s', $exp_date) : 'Unlimited');
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Reset Password for user: ' . $username, 'info');
+        echo panel_open('Reset Password for user: ' . $username, 'info');
         echo "<table class=\"table table-striped table-bordered\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td class='info'>Username:</td>\r\n\t\t\t\t<td>" . $username . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td></td>\r\n\t\t\t\t<td>\r\n\t\t\t\t<a class=\"btn btn-success p_del\" id=\"btnResetPass\" href=\"" . $this->base . '/ResetPass?id=' . $id . "&NH=1\">\r\n\t\t\t\t\t<i class=\"icon-cancel-circled2\"></i> Yes: Reset Password\r\n\t\t\t\t  </a>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>\r\n\t\t</table>";
         echo '<span id="spin" class=\'icon-spin5\'></span>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\r\n\t\t\$('documnet').ready(function(){\r\n\t\t\t\$('#btnResetPass').click(function(e){\r\n\t\t\t\te.preventDefaults;\r\n\t\t\t\t\r\n\t\t\t\tif(!confirm('Are you sure?')) return false;\r\n\t\t\t\t\r\n\t\t\t\t\$('#spin').addClass('animate-spin');\r\n\t\t\t\t\$.get( \$(this).attr('href'), function( data ) {\r\n\t\t\t\t\t\$( \"#result\" ).html( data );\r\n\t\t\t\t\t\$('#spin').removeClass('animate-spin');\r\n\t\t\t\t});\r\n\t\t\t\treturn false;\r\n\t\t\t});\r\n\t\t\t\r\n\t\t});\r\n\t\t</script>";
     }
     public function Form($t = '')
@@ -658,7 +658,7 @@ class Users_AppAdmin
             @extract($row2);
             if( $username == '' ) 
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("Error: you cannot change this user:\r\n\t\t\t\t\t<li>The user may not found or is deleted.\r\n\t\t\t\t\t<li>Or you don't have the right permisions to edit this user.", 'danger');
+                echo render_alert("Error: you cannot change this user:\r\n\t\t\t\t\t<li>The user may not found or is deleted.\r\n\t\t\t\t\t<li>Or you don't have the right permisions to edit this user.", 'danger');
                 exit();
             }
             $btn['legend_name'] = 'Edit user: <b>' . $username . '</b>';
@@ -719,7 +719,7 @@ class Users_AppAdmin
                 $password = 'Auto Generated';
             }
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ') . ("\r\n\t\t\r\n\t\t<form method=\"POST\" name=\"form_add\" id='frmUsers' action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\r\n\t\t<table class=\"table table-bordered\">\r\n\t\t<tr>\r\n\t\t\t<td>") . $intro->lang['codes_fullname'] . (" :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td>\r\n\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"fullname\" value=\"" . $fullname . "\" class=\"form-control\" style='min-width:70%'>\r\n\t\t\t\t\t" . $this->error('fullname') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Mobile : </td>\r\n\t\t\t<td>\r\n\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"mobile\" value=\"" . $mobile . "\" class=\"form-control\"  style='min-width:70%'> \r\n\t\t\t\t\t" . $this->error('mobile') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Username : <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td><div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"username\" value=\"" . $username . '" class="form-control" style=\'min-width:300px\' ' . $user_dis . "> \r\n\t\t\t\t\t" . $this->error('username') . ' Allowed Chars: <strong>') . implode(' ', str_split($this->user_pattern)) . ("<strong>\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Password :  </td>\r\n\t\t\t<td>\r\n\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"password\" " . $password_dis . ' value="' . $password . "\" class=\"form-control\" style='min-width:300px' placeholder=\"Leave empty for random password\">\r\n\t\t\t\t\t" . $this->error('password') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>");
+        echo panel_open('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ') . ("\r\n\t\t\r\n\t\t<form method=\"POST\" name=\"form_add\" id='frmUsers' action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\r\n\t\t<table class=\"table table-bordered\">\r\n\t\t<tr>\r\n\t\t\t<td>") . $intro->lang['codes_fullname'] . (" :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td>\r\n\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"fullname\" value=\"" . $fullname . "\" class=\"form-control\" style='min-width:70%'>\r\n\t\t\t\t\t" . $this->error('fullname') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Mobile : </td>\r\n\t\t\t<td>\r\n\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"mobile\" value=\"" . $mobile . "\" class=\"form-control\"  style='min-width:70%'> \r\n\t\t\t\t\t" . $this->error('mobile') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Username : <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td><div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"username\" value=\"" . $username . '" class="form-control" style=\'min-width:300px\' ' . $user_dis . "> \r\n\t\t\t\t\t" . $this->error('username') . ' Allowed Chars: <strong>') . implode(' ', str_split($this->user_pattern)) . ("<strong>\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Password :  </td>\r\n\t\t\t<td>\r\n\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t<input  type=\"text\" name=\"password\" " . $password_dis . ' value="' . $password . "\" class=\"form-control\" style='min-width:300px' placeholder=\"Leave empty for random password\">\r\n\t\t\t\t\t" . $this->error('password') . "\r\n\t\t\t\t</div>\r\n\t\t\t</td>\r\n\t\t</tr>");
         if( $this->adminRow['member_group_id'] > 0 && $t == 'add' ) 
         {
             $pkg = new Packages($this->adminRow);
@@ -729,7 +729,7 @@ class Users_AppAdmin
         }
         if( $this->adminRow['member_group_id'] == 0 && ($this->admin['level'] == 1 || $t == 'add') ) 
         {
-            echo "\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Period (days) :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t\t<td><div class=\"form-inline\">\r\n\t\t\t\t\t\t\t" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period', _obf_0D322A5B141A102E2824032B03230A35140306272F2F11('page_users'), $period) . (string)$this->error('period');
+            echo "\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td>Period (days) :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t\t<td><div class=\"form-inline\">\r\n\t\t\t\t\t\t\t" . render_empty_default_select('period', available_periods('page_users'), $period) . (string)$this->error('period');
             if( $this->admin['level'] == 1 ) 
             {
                 echo '<span id="span_free_days" style="display:none">Free Extra Days: <input  type="number" name="free_days" value="' . $free_days . '" ' . (($t == 'add' ? 'min="1"' : '')) . ' class="form-control" size="10"></span>';
@@ -754,7 +754,7 @@ class Users_AppAdmin
             {
                 $exp_date = date('Y-m-d H:i:s', $exp_date);
             }
-            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>End Date : </td>\r\n\t\t\t\t<td><input type=\"text\" name=\"exp_date\" value=\"" . $exp_date . "\" size=\"25\"></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Is Trial  : </td>\r\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('is_trial', $is_trial, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>";
+            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>End Date : </td>\r\n\t\t\t\t<td><input type=\"text\" name=\"exp_date\" value=\"" . $exp_date . "\" size=\"25\"></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Is Trial  : </td>\r\n\t\t\t\t<td>" . render_checkbox('is_trial', $is_trial, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>";
         }
         if( $this->adminRow['member_group_id'] == 0 || $this->admin['level'] == 1 || $t == 'edit' ) 
         {
@@ -771,7 +771,7 @@ class Users_AppAdmin
         }
         if( $this->admin['level'] == 1 ) 
         {
-            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Force Connect to:  </td>\r\n\t\t\t\t<td>" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('force_server_id', 'Don\'t Force', 'streaming_servers', $force_server_id, 'id', 'server_name', 'bouquet_status', 'where `status`=1', 'order by server_name asc') . "</td>\r\n\t\t\t</tr>";
+            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Force Connect to:  </td>\r\n\t\t\t\t<td>" . render_database_select('force_server_id', 'Don\'t Force', 'streaming_servers', $force_server_id, 'id', 'server_name', 'bouquet_status', 'where `status`=1', 'order by server_name asc') . "</td>\r\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->adminRow['can_set_country'] == 1 ) 
         {
@@ -779,14 +779,14 @@ class Users_AppAdmin
         }
         if( $this->admin['level'] == 1 ) 
         {
-            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>STALKER Portal  : </td>\r\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('is_stalker', $is_stalker, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>";
-            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Lock user to his ISP :</td>\r\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('is_isplock', $is_isplock, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Bypass Global User Agent Restriction List :</td>\r\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('bypass_ua', $bypass_ua, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>";
-            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Is Restreamer :</td>\r\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('is_restreamer', $is_restreamer, 1, 'Yes', 'No', 'success') . ("</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Max Connections :</td>\r\n\t\t\t\t<td>\r\n\t\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t\t<input class=\"form-control\" type=\"text\" name=\"max_connections\" value=\"" . $max_connections . '"> ' . $this->error('max_connections') . " \r\n\t\t\t\t\t</div>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>");
+            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>STALKER Portal  : </td>\r\n\t\t\t\t<td>" . render_checkbox('is_stalker', $is_stalker, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>";
+            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Lock user to his ISP :</td>\r\n\t\t\t\t<td>" . render_checkbox('is_isplock', $is_isplock, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Bypass Global User Agent Restriction List :</td>\r\n\t\t\t\t<td>" . render_checkbox('bypass_ua', $bypass_ua, 1, 'Yes', 'No', 'primary') . "</td>\r\n\t\t\t</tr>";
+            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Is Restreamer :</td>\r\n\t\t\t\t<td>" . render_checkbox('is_restreamer', $is_restreamer, 1, 'Yes', 'No', 'success') . ("</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Max Connections :</td>\r\n\t\t\t\t<td>\r\n\t\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t\t<input class=\"form-control\" type=\"text\" name=\"max_connections\" value=\"" . $max_connections . '"> ' . $this->error('max_connections') . " \r\n\t\t\t\t\t</div>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>");
             echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Allowed IPs :</td>\r\n\t\t\t\t<td>\r\n\t\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t\t<input class=\"form-control\" data-role=\"tagsinput\" type=\"text\" name=\"allowed_ips\" value=\"" . $allowed_ips . '" size="30"> ' . $this->error('allowed_ips') . " \r\n\t\t\t\t\t</div>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Allowed User Agent :</td>\r\n\t\t\t\t<td>\r\n\t\t\t\t\t<div class=\"form-inline\">\r\n\t\t\t\t\t\t<input class=\"form-control\" data-role=\"tagsinput\" type=\"text\" name=\"allowed_ua\" value=\"" . $allowed_ua . '" size="30"> ' . $this->error('allowed_ua') . " <i>(Allowed User Agents to use this account [Default all allowed])</i>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 ) 
         {
-            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>" . $intro->lang['codes_adminid'] . " :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td>" . _obf_0D312C22263726180408322D1B0C363E320C351C1B0B32($member_id) . (' ' . $this->error('adminid') . "</td>\r\n\t\t\t</tr>");
+            echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>" . $intro->lang['codes_adminid'] . " :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t\t<td>" . render_admin_select($member_id) . (' ' . $this->error('adminid') . "</td>\r\n\t\t\t</tr>");
         }
         if( $this->admin['level'] == 1 ) 
         {
@@ -798,7 +798,7 @@ class Users_AppAdmin
             echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Cost :</td>\r\n\t\t\t\t<td><div id='ResultCost'></div>" . $this->error('cost_err') . "</td>\r\n\t\t\t</tr>";
         }
         echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td class=\"center\" colspan=\"2\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"app_name\"  value=\"" . $this->appname . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"userid\"  value=\"" . $userid . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"usernameold\"  value=\"" . $username . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"id\"  value=\"" . $userid . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"IF\"  value=\"" . $IF . "\">\r\n\t\t\t\t\t<input type=\"hidden\" name=\"page\"  value=\"" . $page . "\">\r\n\t\t\t\t\t<button type=\"submit\" class=\"btn btn-success\" value=\"" . $btn['action'] . '"><i class="' . $btn['img_icon'] . '"></i> ' . $btn['name'] . " </button>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>\r\n\t\t</table>\r\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\r\n\t\t\$(document).ready(function(){\r\n\t\t\t\r\n\t\t\t\$(\"select[name='package']\").change(function () {\r\n\t\t\t\t\r\n\t\t\t\tvar package = \$(this).val();\r\n\t\t\t\t\r\n\t\t\t\t\$.post(\"" . $intro->app_url('renew', 'getBouquets') . "/?NH=1\", \r\n\t\t\t\t\t{package:package}, function(data,status,xhr){\t\r\n\t\t\t\t\t\$(\"#bouquets_result\").html(data);\r\n\t\t\t\t\t/*\$(\"#checkAll\").trigger('click');*/\r\n\t\t\t\t\t\$(\"#UsersBouquets\").find(':checkbox').prop('checked', true);\r\n\t\t\t\t});\r\n\t\t\t\r\n\t\t\t\t\r\n\t\t\t});\r\n\t\t\t\$(\"select[name=period]\").change(function () {\r\n\t\t\t\t\r\n\t\t\t\tvar groupName = \$(this).val();\r\n\t\t\t\t\r\n\t\t\t\tCalcCost();\r\n\t\t\t\t\r\n\t\t\t\tif(groupName < 100 && groupName >= 1){\r\n\t\t\t\t\t\$('#span_free_days').show();\r\n\t\t\t\t\t\r\n\t\t\t\t}else{\r\n\t\t\t\t\t\$('#span_free_days').hide();\r\n\t\t\t\t}\r\n\t\t\t\t\r\n\t\t\t});\r\n\t\t\t\r\n\t\t\tvar CalcCost = function (){\r\n\t\t\t\t\r\n\t\t\t\tvar period = parseInt(\$(\"select[name=period]\").val()) || 0;\r\n\t\t\t\tvar admin = parseInt(\$(\"select[name=adminid]\").val()) || 0;\r\n\r\n\t\t\t\t\$.post(\"" . $intro->app_url('renew', 'calcCost') . "/?NH=1\", \r\n\t\t\t\t\t{period:period,resel:admin}, function(data,status,xhr){\t\r\n\t\t\t\t\t\$(\"#ResultCost\").html(data);\r\n\t\t\t\t});\r\n\t\t\t}\r\n\t\t\t\r\n\t\t\t\$(\"#checkAll\").change(function () {\r\n\t\t\t\t\$(this).closest('tr').find(':checkbox').prop('checked', \$(this).prop(\"checked\"));\r\n\t\t\t});\r\n\t\t\t\r\n\t\t\t\$(\"select[name=period]\").change(function () {\r\n\t\t\t\t\r\n\t\t\t\tvar groupName = \$(this).val();\r\n\t\t\t\t\r\n\t\t\t\tCalcCost();\r\n\t\t\t\t\r\n\t\t\t\tif(groupName < 100 && groupName >= 1){\r\n\t\t\t\t\t\$('#span_free_days').show();\r\n\t\t\t\t\t\r\n\t\t\t\t}else{\r\n\t\t\t\t\t\$('#span_free_days').hide();\r\n\t\t\t\t}\r\n\t\t\t\t\r\n\t\t\t});\r\n\t\t\t\r\n\t\t\t\$(\"select[name=adminid]\").change(function () {\r\n\t\t\t\tCalcCost();\r\n\t\t\t});\r\n\t\t\t\r\n\t\t\t\$(\"#frmUsers\").validate({\r\n\t\t\t\tignore: [],\r\n\t\t\t\trules: {\r\n\t\t\t\t\tfullname: \"required\",\r\n\t\t\t\t\tperiod: \"required\",\r\n\t\t\t\t\tadminid: \"required\",\r\n\t\t\t\t\tusername: {\r\n\t\t\t\t\t\trequired: true,\r\n\t\t\t\t\t\tminlength: 6\r\n\t\t\t\t\t},\r\n\t\t\t\t\t'stream_output_format[]': {\r\n\t\t\t\t\t\trequired: true,\r\n\t\t\t\t\t\tminlength: 1\r\n\t\t\t\t\t},\r\n\t\t\t\t\t'bouquets[]': {\r\n\t\t\t\t\t\trequired: true,\r\n\t\t\t\t\t\tminlength: 1\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\tmessages: {\r\n\t\t\t\t\tfullname: \"Required!\",\r\n\t\t\t\t\tperiod: \"Choose Period!\",\r\n\t\t\t\t\tusername: \"Required! and minimum of 5 characters.\",\r\n\t\t\t\t\t'stream_output_format[]': \"Choose Output.\",\r\n\t\t\t\t\t'bouquets[]': \"Choose Bouquets.\"\r\n\t\t\t\t}\r\n\t\t\t});\r\n\t\t\t\r\n\t\t});";
         if( $period >= 1 && $period < 100 ) 
         {
@@ -840,11 +840,11 @@ class Users_AppAdmin
         global $intro;
         global $error;
         global $array;
-        $fullname = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('fullname'), ' {ar}');
-        $mobile = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('mobile'), '+-');
-        $username = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('username'), $this->user_pattern);
-        $password = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('password'));
-        $allowed_ips = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('allowed_ips'), ',');
+        $fullname = filter_alphanumeric($intro->input->post('fullname'), ' {ar}');
+        $mobile = filter_alphanumeric($intro->input->post('mobile'), '+-');
+        $username = filter_alphanumeric($intro->input->post('username'), $this->user_pattern);
+        $password = filter_alphanumeric($intro->input->post('password'));
+        $allowed_ips = filter_alphanumeric($intro->input->post('allowed_ips'), ',');
         $stream_output_format = $intro->input->post('stream_output_format');
         $period = intval($intro->input->post('period'));
         $adminid = intval($intro->input->post('adminid'));
@@ -920,8 +920,8 @@ class Users_AppAdmin
         $p = new IntroPerms('CheckCost', $adm, 1, $period, $package);
         if( $p->error != '' ) 
         {
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011($p->error, 'danger');
-            $error['cost_err'] = _obf_0D3D40321528110F062A0B0321102712170C15030F2232($p->error, 'danger');
+            set_flash_message($p->error, 'danger');
+            $error['cost_err'] = render_alert($p->error, 'danger');
             $this->Form('add');
             exit();
         }
@@ -935,7 +935,7 @@ class Users_AppAdmin
         $data2['period'] = $period;
         $data2['free_days'] = $free_days;
         $data['username'] = $username;
-        $data['password'] = ($password == '' ? _obf_0D2F32243C12041507380F0603331A24041D1E32150A32() : $password);
+        $data['password'] = ($password == '' ? random_alphanumeric() : $password);
         $data['bypass_ua'] = $bypass_ua;
         $data['member_id'] = $adminid;
         $data['is_isplock'] = $is_isplock;
@@ -943,7 +943,7 @@ class Users_AppAdmin
         $data['is_restreamer'] = $is_restreamer;
         $data['created_by'] = $adminid;
         $data['max_connections'] = $max_connections;
-        $data['exp_date'] = _obf_0D1E12391F102F2E2A3E23330537315C320C3910402322($period, $free_days);
+        $data['exp_date'] = calculate_period_expiry($period, $free_days);
         $data['bouquet'] = '[' . implode(',', $bouquets) . ']';
         $data['forced_country'] = $forced_country;
         $data['allowed_ua'] = $this->allowed_uagent($allowed_ua, 'save');
@@ -1029,7 +1029,7 @@ class Users_AppAdmin
             }
             $intro->db->query('UPDATE ' . PREFIX . '_admin SET num_free=0 WHERE num_free<-1;');
         }
-        _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Username <strong>(' . $username . ')</strong> added successfully.', 'success');
+        set_flash_message('Username <strong>(' . $username . ')</strong> added successfully.', 'success');
         $intro->redirect($this->appname);
     }
     public function checkRepeated($string)
@@ -1070,11 +1070,11 @@ class Users_AppAdmin
         global $array;
         global $error;
         $userid = $id = intval($intro->input->get_post('userid'));
-        $fullname = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('fullname'), ' {ar}');
-        $mobile = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('mobile'), '\+');
-        $usernameold = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('usernameold'), $this->user_pattern);
-        $username = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('username'), $this->user_pattern);
-        $password = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('password'));
+        $fullname = filter_alphanumeric($intro->input->post('fullname'), ' {ar}');
+        $mobile = filter_alphanumeric($intro->input->post('mobile'), '\+');
+        $usernameold = filter_alphanumeric($intro->input->post('usernameold'), $this->user_pattern);
+        $username = filter_alphanumeric($intro->input->post('username'), $this->user_pattern);
+        $password = filter_alphanumeric($intro->input->post('password'));
         $stream_output_format = $intro->input->post('stream_output_format');
         $period = intval($intro->input->post('period'));
         $adminid = intval($intro->input->post('adminid'));
@@ -1186,7 +1186,7 @@ class Users_AppAdmin
         {
             $intro->db->query('delete from users WHERE id=' . $id . ' ' . $this->qry_admin);
             $intro->db->query('delete from user_output where user_id=' . $id . ';');
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('user deleted form database forever!', 'success');
+            echo render_alert('user deleted form database forever!', 'success');
             echo "<script>\r\n\t\t\t\$(function () {\r\n\t\t\t   setTimeout(function()\r\n\t\t\t   {\r\n\t\t\t\t\t\$('#m3u-modal').modal('hide');\r\n\t\t\t\t\t\$('#tr_" . $id . "').fadeOut();\r\n\t\t\t   }, 1000);\r\n\t\t\t   \r\n\t\t\t});</script>";
             exit();
         }
@@ -1212,7 +1212,7 @@ class Users_AppAdmin
         }
         $newpass = _obf_0D060735305C5C07152D1733241F3E070A1221100A4032();
         $intro->db->query('update users set password=\'' . $newpass . '\' WHERE id=' . $id . ' ' . $this->qry_admin);
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Password Changed! New Password = ' . $newpass, 'success');
+        echo render_alert('Password Changed! New Password = ' . $newpass, 'success');
         echo "<script>\r\n\t\t\$(function () {\r\n\t\t\t\$('#pwd_" . $id . '\').html(\'<span class="blinking" style="color:red;font-size:16px;">' . $newpass . "</span>');\r\n\t\t   setTimeout(function()\r\n\t\t   {\r\n\t\t\t\t\$('#m3u-modal').modal('hide');\r\n\t\t\t\t\r\n\t\t   }, 1000);\r\n\t\t   \r\n\t\t});</script>";
         exit();
     }

@@ -25,7 +25,7 @@ class Movies_AppAdmin
         global $intro;
         global $sess_admin;
         echo policy($sess_admin['adminid'], $this->appname . '.php');
-        echo "\r\n\t\t<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-list\"></icon>Movies</a> \r\n\t\t<a class=\"btn btn-") . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Form') . (' p_add" href="' . $this->base . '/Form?t=add"><icon class="icon-plus-squared"></icon>') . $intro->lang['movies_add'] . "</a>  \t\t \t\t \r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('MassAdd') . (' p_add" href="' . $this->base . "/MassAdd\"><icon class=\"icon-magic\"></icon>Mass Add</a>  \t\t \t\t \r\n\t\t<a class=\"btn btn-") . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('AddByM3u') . (' p_add" href="' . $this->base . "/AddByM3u\"><icon class=\"icon-upload\"></icon>Add by M3U</a>  \t\t \t\t \r\n\t\t\t\t \t\t \r\n\t\t<a class=\"btn btn-default\" href=\"" . $intro->app_url('categories', 'index') . '?category_type=movie"><icon class="icon-folder"></icon>Movies Categories</a> ');
+        echo "\r\n\t\t<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-list\"></icon>Movies</a> \r\n\t\t<a class=\"btn btn-") . action_button_class('Form') . (' p_add" href="' . $this->base . '/Form?t=add"><icon class="icon-plus-squared"></icon>') . $intro->lang['movies_add'] . "</a>  \t\t \t\t \r\n\t\t<a class=\"btn btn-" . action_button_class('MassAdd') . (' p_add" href="' . $this->base . "/MassAdd\"><icon class=\"icon-magic\"></icon>Mass Add</a>  \t\t \t\t \r\n\t\t<a class=\"btn btn-") . action_button_class('AddByM3u') . (' p_add" href="' . $this->base . "/AddByM3u\"><icon class=\"icon-upload\"></icon>Add by M3U</a>  \t\t \t\t \r\n\t\t\t\t \t\t \r\n\t\t<a class=\"btn btn-default\" href=\"" . $intro->app_url('categories', 'index') . '?category_type=movie"><icon class="icon-folder"></icon>Movies Categories</a> ');
         if( $this->admin['level'] == 1 ) 
         {
             echo '<a class="btn btn-default" href="' . $this->base . '/ChangeMoviesURL"><icon class="icon-edit"></icon>Change URL/DNS</a> ';
@@ -94,9 +94,9 @@ class Movies_AppAdmin
         $totrows = $intro->db->returned_rows;
         $sql_all_rows = $intro->db->query('SELECT id from `streams`  s ' . (' LEFT JOIN `streams_sys` sys ON (s.id=sys.stream_id) where s.type=2  ' . $qry . ' '));
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-list"></i> ' . $intro->lang['movies_cur'] . (' (' . $totalrows . ')'), 'info');
-        echo "\r\n\t\t\r\n\t\t\t\r\n\t\t<form class=\"form-inline\" action=\"\" method=\"post\">\r\n\t\t\t<div class=\"form-group\">\r\n\t\t\t\t<label >Type a text :</label>\r\n\t\t\t\t<input type=\"text\" class=\"form-control\"  name=\"stream_display_name\" value=\"" . $stream_display_name . "\" >\r\n\t\t\t</div>\r\n\t\t\t<div class=\"form-group\">\r\n\t\t\t\t<label >Category:</label>\r\n\t\t\t\t" . $this->form_select_category('category_id', $category_id) . "\r\n\t\t\t</div>\r\n\t\t\t<div class=\"form-group\">\r\n\t\t\t\t<label >Server:</label>\r\n\t\t\t\t" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('server', 'All Servers', 'streaming_servers', 0, 'id', 'server_name', 'bouquet_status', 'where `status`=1', 'order by server_name asc') . "\r\n\t\t\t</div>\r\n\t\t\t<div class=\"form-group\">\r\n\t\t\t\t<label >Encoding Status:</label>\r\n\t\t\t\t" . _obf_0D1029270D2B062E351F39253F1B39061037400E130401('status', $array['encode_status'], $status, 'All', 0) . "\r\n\t\t\t\r\n\t\t\t</div>\r\n\t\t\t<div class=\"form-group\">\r\n\t\t\t\t<input class=\"form-check-input\" type=\"checkbox\" value=\"1\" name=\"duplicated\" id=\"duplicated\" " . (($duplicated == 1 ? 'checked' : '')) . ">\r\n\t\t\t\t<label class=\"form-check-label\" for=\"duplicated\">\r\n\t\t\t\t\tFind Duplicated\r\n\t\t\t\t</label>\r\n\t\t\t</div>\r\n\t\t\t<button type=\"submit\" class=\"btn btn-info\">" . $intro->lang['search'] . "</button>\r\n\t\t</form>\r\n\r\n\t\t\r\n\t\t<br>\r\n\t\t<form method=\"post\" name=\"VodsForm\"  id=\"VodsForm\">\r\n\t\t<table class=\"table table-bordered table-hover table-striped\"   >\r\n        <thead>\r\n\t    <tr >\r\n\t\t\t<th><input type='checkbox' class='checkAll' /></th>\r\n\t\t\t<th>ID " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('id', 'index') . "</th>\r\n\t\t\t<th>Status</th>\r\n\t\t\t<th>" . $intro->lang['movies_catid'] . ' ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('category_id', 'index') . " </th>\r\n\t\t\t<th>" . $intro->lang['movies_title'] . ' ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('stream_display_name', 'index') . " </th>\r\n\t\t\t<th>" . $intro->lang['movies_view_order'] . ' ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('`order`', 'index') . " </th>\r\n\t\t\t<th>Poster " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('stream_icon', 'index') . " </th>\r\n\t\t\t<th>Server</th>\r\n\t\t\t<th>Bitrate</th>\r\n\t\t\t<th>" . $intro->lang['options'] . "</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
+        echo take_flash_message();
+        echo panel_open('<i class="icon-list"></i> ' . $intro->lang['movies_cur'] . (' (' . $totalrows . ')'), 'info');
+        echo "\r\n\t\t\r\n\t\t\t\r\n\t\t<form class=\"form-inline\" action=\"\" method=\"post\">\r\n\t\t\t<div class=\"form-group\">\r\n\t\t\t\t<label >Type a text :</label>\r\n\t\t\t\t<input type=\"text\" class=\"form-control\"  name=\"stream_display_name\" value=\"" . $stream_display_name . "\" >\r\n\t\t\t</div>\r\n\t\t\t<div class=\"form-group\">\r\n\t\t\t\t<label >Category:</label>\r\n\t\t\t\t" . $this->form_select_category('category_id', $category_id) . "\r\n\t\t\t</div>\r\n\t\t\t<div class=\"form-group\">\r\n\t\t\t\t<label >Server:</label>\r\n\t\t\t\t" . render_database_select('server', 'All Servers', 'streaming_servers', 0, 'id', 'server_name', 'bouquet_status', 'where `status`=1', 'order by server_name asc') . "\r\n\t\t\t</div>\r\n\t\t\t<div class=\"form-group\">\r\n\t\t\t\t<label >Encoding Status:</label>\r\n\t\t\t\t" . render_searchable_select('status', $array['encode_status'], $status, 'All', 0) . "\r\n\t\t\t\r\n\t\t\t</div>\r\n\t\t\t<div class=\"form-group\">\r\n\t\t\t\t<input class=\"form-check-input\" type=\"checkbox\" value=\"1\" name=\"duplicated\" id=\"duplicated\" " . (($duplicated == 1 ? 'checked' : '')) . ">\r\n\t\t\t\t<label class=\"form-check-label\" for=\"duplicated\">\r\n\t\t\t\t\tFind Duplicated\r\n\t\t\t\t</label>\r\n\t\t\t</div>\r\n\t\t\t<button type=\"submit\" class=\"btn btn-info\">" . $intro->lang['search'] . "</button>\r\n\t\t</form>\r\n\r\n\t\t\r\n\t\t<br>\r\n\t\t<form method=\"post\" name=\"VodsForm\"  id=\"VodsForm\">\r\n\t\t<table class=\"table table-bordered table-hover table-striped\"   >\r\n        <thead>\r\n\t    <tr >\r\n\t\t\t<th><input type='checkbox' class='checkAll' /></th>\r\n\t\t\t<th>ID " . render_sort_links('id', 'index') . "</th>\r\n\t\t\t<th>Status</th>\r\n\t\t\t<th>" . $intro->lang['movies_catid'] . ' ' . render_sort_links('category_id', 'index') . " </th>\r\n\t\t\t<th>" . $intro->lang['movies_title'] . ' ' . render_sort_links('stream_display_name', 'index') . " </th>\r\n\t\t\t<th>" . $intro->lang['movies_view_order'] . ' ' . render_sort_links('`order`', 'index') . " </th>\r\n\t\t\t<th>Poster " . render_sort_links('stream_icon', 'index') . " </th>\r\n\t\t\t<th>Server</th>\r\n\t\t\t<th>Bitrate</th>\r\n\t\t\t<th>" . $intro->lang['options'] . "</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
         {
@@ -115,11 +115,11 @@ class Movies_AppAdmin
                     $icon = '<img src=\'' . admin_path . ($icon . '\' style=\'max-height:70px;\'>');
                 }
             }
-            echo "\r\n\t\t\t<tr  class=\"" . _obf_0D0E3B292A301E3D17315C402B08361326052C04400E22($i) . ("\">\r\n\t\t\t\t<td class=\"center\"><input type=\"checkbox\" class=\"checkAllIds\" value=\"" . $id . "\" name=\"ids[]\"></td>\r\n\t\t\t\t<td class=\"center\">" . $id . "</td>\r\n\t\t\t\t<td class=\"center\" id=\"vod_" . $id . '"><span id=\'loadvod_' . $id . '\'></span> ') . _obf_0D01250828283822072939021F5B09051E1F2B2A073411($id, $myrow) . ("</td>\r\n\t\t\t\t<td class=\"center\" >" . $catname . "</td>\r\n\t\t\t\t<td id='" . $id . '\' name=\'title\' class=\'center editable2\'>' . $stream_display_name . "</td>\r\n\t\t\t\t<td class=\"center\">" . $order . "</td>\r\n\t\t\t\t<td class=\"center\" >" . $icon . "</td>\r\n\t\t\t\t<td class=\"center\">" . $server_name . "</td>\r\n\t\t\t\t<td class=\"center\">" . $bitrate . " Kbps</td>\r\n\t\t\t\t\r\n\t\t\t\t<td class=\"center\"> \r\n\t\t\t\t\t<a class=\"btn btn-info p_edit\" href=\"" . $this->base . '/Form?t=edit&amp;id=' . $id . '" title="') . $intro->lang['edit'] . ("\"><i class=\"icon-edit\"></i></a>\r\n\t\t\t\t\t<a class=\"btn btn-danger p_del intro_ui_del\" href=\"" . $this->base . '/Del?id=' . $id . '" OnClick="return false;" title="') . $intro->lang['del'] . "\"><i class=\"icon-cancel-circled2\"></i></a>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>";
+            echo "\r\n\t\t\t<tr  class=\"" . row_parity_class($i) . ("\">\r\n\t\t\t\t<td class=\"center\"><input type=\"checkbox\" class=\"checkAllIds\" value=\"" . $id . "\" name=\"ids[]\"></td>\r\n\t\t\t\t<td class=\"center\">" . $id . "</td>\r\n\t\t\t\t<td class=\"center\" id=\"vod_" . $id . '"><span id=\'loadvod_' . $id . '\'></span> ') . render_vod_encoding_status($id, $myrow) . ("</td>\r\n\t\t\t\t<td class=\"center\" >" . $catname . "</td>\r\n\t\t\t\t<td id='" . $id . '\' name=\'title\' class=\'center editable2\'>' . $stream_display_name . "</td>\r\n\t\t\t\t<td class=\"center\">" . $order . "</td>\r\n\t\t\t\t<td class=\"center\" >" . $icon . "</td>\r\n\t\t\t\t<td class=\"center\">" . $server_name . "</td>\r\n\t\t\t\t<td class=\"center\">" . $bitrate . " Kbps</td>\r\n\t\t\t\t\r\n\t\t\t\t<td class=\"center\"> \r\n\t\t\t\t\t<a class=\"btn btn-info p_edit\" href=\"" . $this->base . '/Form?t=edit&amp;id=' . $id . '" title="') . $intro->lang['edit'] . ("\"><i class=\"icon-edit\"></i></a>\r\n\t\t\t\t\t<a class=\"btn btn-danger p_del intro_ui_del\" href=\"" . $this->base . '/Del?id=' . $id . '" OnClick="return false;" title="') . $intro->lang['del'] . "\"><i class=\"icon-cancel-circled2\"></i></a>\r\n\t\t\t\t</td>\r\n\t\t\t</tr>";
         }
         echo '</tbody>';
         $qry_order = str_replace(' ', ':', $qry_order);
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411('<div class=\'text-center\'>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?order=' . $qry_order . $params, $totalrows, $rows_per_page, $page) . '</div>');
+        echo panel_close('<div class=\'text-center\'>' . render_pagination($this->base . '/index?order=' . $qry_order . $params, $totalrows, $rows_per_page, $page) . '</div>');
         echo "<script>\r\n\t\t\$(function(){\r\n\t\t\t\r\n\t\t\t\$(\"#encode,#delete\").on( \"click\", function( event ) {\r\n\t\t\t\tif(!confirm('Are You sure?'))\r\n\t\t\t\treturn false;\r\n\t\t\t});\r\n\t\t\t\$(\".triggerEncode\").on( \"click\", function( event ) {\r\n\t\t\t\t\r\n\t\t\t\tvar a_obj = \$(this);\r\n\t\t\t\tvar vodID = \$(this).data('id');\r\n\t\t\t\tvar url_start = \$(this).attr('href');\r\n\t\t\t\tvar vodTdObj = \$('#'+vodID);\r\n\t\t\t\tvar vodStatusObj = \$('#load'+vodID);\r\n\t\t\t\tvodStatusObj.addClass('loading_style').addClass('loading');\r\n\t\t\t\t\r\n\t\t\t\t\$.ajax({\r\n\t\t\t\t\turl: url_start,\r\n\t\t\t\t\tcache: false,\r\n\t\t\t\t\ttimeout: 3000\r\n\t\t\t\t})\r\n\t\t\t\t.done(function( data ,status ) {\r\n\t\t\t\t\t\t\r\n\t\t\t\t\tif(data == 'success'){\r\n\t\t\t\t\t\ta_obj.html('Started').addClass('btn btn-success');\r\n\t\t\t\t\t}else{\r\n\t\t\t\t\t\ta_obj.html(data);\r\n\t\t\t\t\t}\r\n\t\t\t\t\t\r\n\t\t\t\t}).fail(function(xhr, textStatus, errorThrown) {\r\n\t\t\t\t\talert( \"error: \" + xhr.statusText );\r\n\t\t\t\t\t\r\n\t\t\t\t}).always(function() {\r\n\t\t\t\t\tvodStatusObj.removeClass('loading').removeClass('loading_style');\r\n\t\t\t\t});\r\n\t\t\t\t\r\n\t\t\t\treturn false;\r\n\t\t\t});\r\n\t\t\t\r\n\t\t\tvar checkboxes = \$('.checkAllIds');\r\n\t\t\t\t\r\n\t\t\t\$(\".checkAll\").change(function () {\r\n\t\t\t\t\$(\".checkAllIds\").prop('checked', \$(this).prop(\"checked\"));\r\n\t\t\t\tvar c = checkboxes.filter(':checked').length;\r\n\t\t\t\t\$('#checked_count').html(c);\r\n\t\t\t\t\r\n\t\t\t\tif(c > 0)\r\n\t\t\t\t\t\$('#VodsFormButtons').show();\r\n\t\t\t\telse\r\n\t\t\t\t\t\$('#VodsFormButtons').hide();\r\n\t\t\t});\r\n\r\n\t\t\tcheckboxes.change(function()\r\n\t\t\t{\r\n\t\t\t\tvar c = checkboxes.filter(':checked').length;\r\n\t\t\t\t\$('#checked_count').html(c);\r\n\t\t\t\t\r\n\t\t\t\tif(c > 0)\r\n\t\t\t\t\t\$('#VodsFormButtons').show();\r\n\t\t\t\telse\r\n\t\t\t\t\t\$('#VodsFormButtons').hide();\r\n\t\t\t\t\r\n\t\t\t});\r\n\t\t\t\r\n\t\t\t\$(\"#VodsForm\").submit( function () {   \r\n\t\t\t\t\$('#resultCMD').html('loading...');\r\n\t\t\t\t\$.post('" . $this->base . "/doCMD?NH=1',\$(this).serialize(),function(data){\r\n\t\t\t\t\t\r\n\t\t\t\t\t\$(\"#resultCMD\").html(data)\r\n\t\t\t\t}\r\n\t\t\t  );\r\n\t\t\t  return false;   \r\n\t\t\t});\r\n\t\t\t\r\n\t\t });\r\n\t\t</script>";
     }
     public function doCMD()
@@ -244,7 +244,7 @@ class Movies_AppAdmin
             $btn['action'] = 'doEdit';
             $movie_propeties = json_decode($row['movie_propeties'], true);
             @extract($movie_propeties);
-            $sys = _obf_0D1E2701171B3D1C36152B2D2512305C1003175B1E3E11($stream_source, $id);
+            $sys = stream_source_and_servers($stream_source, $id);
             $movie_location = $sys['movie_location'];
             $stream_source = $sys['stream_source'];
             $load_balancer_servers = $sys['load_balancer_servers'];
@@ -278,27 +278,27 @@ class Movies_AppAdmin
             {
             }
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'info');
-        echo _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911();
+        echo panel_open('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'info');
+        echo take_flash_message();
         if( intval($intro->input->get('success')) == 1 ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Movie File Added Success!.', 'success');
+            echo render_alert('Movie File Added Success!.', 'success');
         }
         $star = '<span style="color:red">*</span>';
-        echo "\r\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\r\n\t\t\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t<tr>\r\n\t\t\t<td>" . $intro->lang['movies_catid'] . " :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td colspan=2>" . $this->form_select_category('category_id', $category_id) . (' ' . $this->error('category_id') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>TMDB ID or Title: </td>\r\n\t\t\t<td colspan=2>\r\n\t\t\t") . _obf_0D303E153F1434130E373D01173C280D3E14021B012832('tmdb_lang', _obf_0D303E153F1434130E373D01173C280D3E14021B012832('tmdb_default')) . (" \r\n\t\t\t\t<input  type=\"text\" placeholder=\"Movie ID like: 19995\" name=\"tmdb_id\" value=\"" . $tmdb_id . "\" size=\"50\"> \r\n\t\t\t\t<button type='button' id='re_fetch_btn'>Fech from TMDB</button> \r\n\t\t\t\t<div id=\"fetchStatus\" class=\"loading_style\" /></div>\r\n\t\t\t\t" . $this->error('icon') . "\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Title : " . $star . "</td>\r\n\t\t\t<td colspan=2><input type=\"text\" name=\"stream_display_name\" id=\"stream_display_name\" value=\"" . $stream_display_name . '" size="70"> ' . $this->error('stream_display_name') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Location:</td>\r\n\t\t\t<td colspan=2>\r\n\t\t\t\t") . _obf_0D12262623113F1D022A011A3E1D1B253D294027090E01('movie_location', $movie_location) . (' ' . $this->error('movie_location') . " \r\n\t\t\t\t<span id=\"local\" style=\"display: none;\">\r\n\t\t\t\t\t<button type=\"button\" class=\"btn btn-danger\" id=\"PickFile\">Pick</button>\r\n\t\t\t\t</span>\r\n\t\t\t</td>\r\n\t\t</tr>");
-        echo "\r\n\t\t<tr id=\"movie_source_form\" " . (($t == 'addX' ? 'style=\'display:none\'' : '')) . (">\r\n\t\t\t<td>Movie Source : " . $star . "</td>\r\n\t\t\t<td colspan=2><input  type=\"text\" name=\"stream_source\" id=\"stream_source\" value=\"" . $stream_source . '" class=\'form-control\'>' . $this->error('stream_source') . "</td>\r\n\t\t</tr>\r\n\t\t<tr class=\"movie_symlink\" style=\"display: none;\">\r\n\t\t\t<td>") . tooltip('tooltip_streams', 'movie_symlink') . " Do not encode the VOD, use the source: </td>\r\n\t\t\t<td colspan=2>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('movie_symlink', $movie_symlink, 'yes') . "\r\n\t\t\t<div style='color:#888'>  If you choose No - Remote VOD will be downloaded to Server Or Local VOD will be copied to /movies/ folder.\r\n\t\t\t\t<br/>If you choose Yes for Remote VOD it will use Direct Source.</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr class=\"direct_source\" style=\"display: none;\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'direct_source') . " Use Direct Source & don't restream it: </td>\r\n\t\t\t<td colspan=2>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('direct_source', $direct_source, 'yes') . "</td>\r\n\t\t</tr>\r\n\t\t<tr class=\"redirect_stream\" style=\"display: none;\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'redirect_stream') . " Redirect Stream to the Original Source:  </td>\r\n\t\t\t<td colspan=2>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('redirect_stream', $redirect_stream, 'yes') . "</td>\r\n\t\t</tr>\r\n\t\t\r\n\t\t<tr id=\"load_balancer\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'load_balancer_servers') . ('Select Load Balancer Servers : ' . $star . "</td>\r\n\t\t\t<td><div>") . _obf_0D31033702041D1F0B1015180339183714070C36032811('load_balancer_servers[]', $load_balancer_servers) . ($this->error('load_balancer_servers') . "</div></td>\r\n\t\t\t<td rowspan=2><a id='image1href' class=\"AjaxModal\" data-img=\"true\" href=\"" . $stream_icon . '"><img id=\'image1\' src=\'' . $stream_icon . "' style=\"max-height:200px;\"></a></td>\r\n\t\t</tr>\r\n\t\t<tr class=\"read_native\" style=\"display: none;\">\r\n\t\t\t<td>") . tooltip('tooltip_streams', 'read_native') . " Read Input Source in Native Frames:  </td>\r\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('read_native', $read_native, 'yes') . ("</td>\t\t\t\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Poster : " . $star . "</td>\r\n\t\t\t<td><input  type=\"text\" name=\"stream_icon\" id=\"stream_icon\" value=\"" . $stream_icon . '" class=\'form-control\'>' . $this->error('stream_icon') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Backdrop Images :</td>\r\n\t\t\t<td><textarea  class=\"form-control\" style=\"height:90px;\" name=\"backdrop_path\" id=\"backdrop_path\">" . $backdrop_path . '</textarea>' . $this->error('backdrop_path') . "</td>\r\n\t\t\t<td rowspan=3 width=300><a id='image2href' class=\"AjaxModal\" data-img=\"true\" href=\"" . $backdrop_path . '"><img id=\'image2\' src=\'' . $backdrop_path . "' style=\"max-height:200px;max-width:300px;\"></a></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Target containers:  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td>") . _obf_0D042827394002382E07271E152934171C2F1B331B0C11('target_container[]', $array['target_container'], $target_container, $txt = '') . ($this->error('target_container') . "</td>\r\n\t\t</tr>\t\r\n\t\t<tr>\r\n\t\t\t<td>Youtube trailer: <span class='icon-youtube'></span></td>\r\n\t\t\t<td><input  name=\"youtube_trailer\" id=\"youtube_trailer\" class='form-control' value=\"" . $youtube_trailer . "\" placeholder='Examplde: lD41XdWcmbY' ></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Genres : </td>\r\n\t\t\t<td colspan=2><input name=\"genre\" id=\"genre\" class='form-control' value=\"" . $genre . "\" ></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Plot : </td>\r\n\t\t\t<td colspan=2><textarea name=\"plot\" id=\"plot\" class='form-control'>" . $plot . "</textarea></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Cast : </td>\r\n\t\t\t<td colspan=2><input class='form-control' type=\"text\" id=\"cast\" name=\"cast\" value=\"" . $cast . "\"></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Rating : </td>\r\n\t\t\t<td colspan=2><input class='form-control' type=\"text\" id=\"rating\" name=\"rating\" value=\"" . $rating . "\"></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>MPAA Rate : </td>\r\n\t\t\t<td colspan=2><input class='form-control' type=\"text\" id=\"mpaa\" name=\"mpaa\" value=\"" . $mpaa . "\"></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Director : </td>\r\n\t\t\t<td colspan=2><input class='form-control' type=\"text\" id=\"director\" name=\"director\" value=\"" . $director . "\"></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Year: </td>\r\n\t\t\t<td colspan=2><input class='form-control' type=\"text\" id=\"year\" name=\"year\" value=\"" . $year . "\"></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Release Date: </td>\r\n\t\t\t<td colspan=2><input class='form-control' type=\"text\" id=\"releasedate\" name=\"releasedate\" value=\"" . $releasedate . "\"></td>\r\n\t\t</tr>\r\n\t\t\r\n\t\t<tr>\r\n\t\t\t<td>Movie Runtime (duration): </td>\r\n\t\t\t<td colspan=2><input class='form-control' type=\"text\" id=\"duration\" name=\"duration\" value=\"" . $duration . "\"></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Runtime (duration): Seconds </td>\r\n\t\t\t<td colspan=2><input class='form-control' type=\"text\" id=\"duration_secs\" name=\"duration_secs\" value=\"" . $duration_secs . "\"></td>\r\n\t\t</tr>");
-        echo "\r\n\t\t<tr class='subtitles'>\r\n\t\t\t<th colspan=\"3\">Subtitles</th>\r\n\t\t</tr>\r\n\t\t<tr class='subtitles'>\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'remove_subtitles') . " Delete Existing Subtitles: </td>\r\n\t\t\t<td colspan=2>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('remove_subtitles', $remove_subtitles, 'yes') . "</td>\r\n\t\t</tr>\r\n\t\t<tr class='subtitles'>\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'subtitles_location') . " </td>\r\n\t\t\t<td colspan=2> Soon ... </td>\r\n\t\t</tr>";
-        echo "\r\n\t\t<tr class='transcode'>\r\n\t\t\t<th colspan=\"2\">Transcode Movie</th>\r\n\t\t</tr>\r\n\t\t<tr class='transcode'>\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'transcode_profile_id') . " Select Transcode Profile: </td>\r\n\t\t\t<td colspan=2>" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('transcode_profile_id', 'No Transcode', 'transcoding_profiles', $transcode_profile_id, 'profile_id', 'profile_name', '', ' order by profile_name ASC') . "\r\n\t\t\t\t<a href=\"" . $intro->app_url('transcode_profiles', 'index') . "\" target=\"_blank\" class=\"btn btn-default\">Manage</a>\r\n\t\t\t</td>\r\n\t\t</tr>";
+        echo "\r\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\r\n\t\t\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t<tr>\r\n\t\t\t<td>" . $intro->lang['movies_catid'] . " :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td colspan=2>" . $this->form_select_category('category_id', $category_id) . (' ' . $this->error('category_id') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>TMDB ID or Title: </td>\r\n\t\t\t<td colspan=2>\r\n\t\t\t") . render_language_select('tmdb_lang', render_language_select('tmdb_default')) . (" \r\n\t\t\t\t<input  type=\"text\" placeholder=\"Movie ID like: 19995\" name=\"tmdb_id\" value=\"" . $tmdb_id . "\" size=\"50\"> \r\n\t\t\t\t<button type='button' id='re_fetch_btn'>Fech from TMDB</button> \r\n\t\t\t\t<div id=\"fetchStatus\" class=\"loading_style\" /></div>\r\n\t\t\t\t" . $this->error('icon') . "\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Title : " . $star . "</td>\r\n\t\t\t<td colspan=2><input type=\"text\" name=\"stream_display_name\" id=\"stream_display_name\" value=\"" . $stream_display_name . '" size="70"> ' . $this->error('stream_display_name') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Location:</td>\r\n\t\t\t<td colspan=2>\r\n\t\t\t\t") . render_active_server_select('movie_location', $movie_location) . (' ' . $this->error('movie_location') . " \r\n\t\t\t\t<span id=\"local\" style=\"display: none;\">\r\n\t\t\t\t\t<button type=\"button\" class=\"btn btn-danger\" id=\"PickFile\">Pick</button>\r\n\t\t\t\t</span>\r\n\t\t\t</td>\r\n\t\t</tr>");
+        echo "\r\n\t\t<tr id=\"movie_source_form\" " . (($t == 'addX' ? 'style=\'display:none\'' : '')) . (">\r\n\t\t\t<td>Movie Source : " . $star . "</td>\r\n\t\t\t<td colspan=2><input  type=\"text\" name=\"stream_source\" id=\"stream_source\" value=\"" . $stream_source . '" class=\'form-control\'>' . $this->error('stream_source') . "</td>\r\n\t\t</tr>\r\n\t\t<tr class=\"movie_symlink\" style=\"display: none;\">\r\n\t\t\t<td>") . tooltip('tooltip_streams', 'movie_symlink') . " Do not encode the VOD, use the source: </td>\r\n\t\t\t<td colspan=2>" . render_binary_radios('movie_symlink', $movie_symlink, 'yes') . "\r\n\t\t\t<div style='color:#888'>  If you choose No - Remote VOD will be downloaded to Server Or Local VOD will be copied to /movies/ folder.\r\n\t\t\t\t<br/>If you choose Yes for Remote VOD it will use Direct Source.</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr class=\"direct_source\" style=\"display: none;\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'direct_source') . " Use Direct Source & don't restream it: </td>\r\n\t\t\t<td colspan=2>" . render_binary_radios('direct_source', $direct_source, 'yes') . "</td>\r\n\t\t</tr>\r\n\t\t<tr class=\"redirect_stream\" style=\"display: none;\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'redirect_stream') . " Redirect Stream to the Original Source:  </td>\r\n\t\t\t<td colspan=2>" . render_binary_radios('redirect_stream', $redirect_stream, 'yes') . "</td>\r\n\t\t</tr>\r\n\t\t\r\n\t\t<tr id=\"load_balancer\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'load_balancer_servers') . ('Select Load Balancer Servers : ' . $star . "</td>\r\n\t\t\t<td><div>") . render_server_multiselect('load_balancer_servers[]', $load_balancer_servers) . ($this->error('load_balancer_servers') . "</div></td>\r\n\t\t\t<td rowspan=2><a id='image1href' class=\"AjaxModal\" data-img=\"true\" href=\"" . $stream_icon . '"><img id=\'image1\' src=\'' . $stream_icon . "' style=\"max-height:200px;\"></a></td>\r\n\t\t</tr>\r\n\t\t<tr class=\"read_native\" style=\"display: none;\">\r\n\t\t\t<td>") . tooltip('tooltip_streams', 'read_native') . " Read Input Source in Native Frames:  </td>\r\n\t\t\t<td>" . render_binary_radios('read_native', $read_native, 'yes') . ("</td>\t\t\t\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Poster : " . $star . "</td>\r\n\t\t\t<td><input  type=\"text\" name=\"stream_icon\" id=\"stream_icon\" value=\"" . $stream_icon . '" class=\'form-control\'>' . $this->error('stream_icon') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Backdrop Images :</td>\r\n\t\t\t<td><textarea  class=\"form-control\" style=\"height:90px;\" name=\"backdrop_path\" id=\"backdrop_path\">" . $backdrop_path . '</textarea>' . $this->error('backdrop_path') . "</td>\r\n\t\t\t<td rowspan=3 width=300><a id='image2href' class=\"AjaxModal\" data-img=\"true\" href=\"" . $backdrop_path . '"><img id=\'image2\' src=\'' . $backdrop_path . "' style=\"max-height:200px;max-width:300px;\"></a></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Target containers:  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td>") . render_keyed_multiselect('target_container[]', $array['target_container'], $target_container, $txt = '') . ($this->error('target_container') . "</td>\r\n\t\t</tr>\t\r\n\t\t<tr>\r\n\t\t\t<td>Youtube trailer: <span class='icon-youtube'></span></td>\r\n\t\t\t<td><input  name=\"youtube_trailer\" id=\"youtube_trailer\" class='form-control' value=\"" . $youtube_trailer . "\" placeholder='Examplde: lD41XdWcmbY' ></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Genres : </td>\r\n\t\t\t<td colspan=2><input name=\"genre\" id=\"genre\" class='form-control' value=\"" . $genre . "\" ></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Plot : </td>\r\n\t\t\t<td colspan=2><textarea name=\"plot\" id=\"plot\" class='form-control'>" . $plot . "</textarea></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Cast : </td>\r\n\t\t\t<td colspan=2><input class='form-control' type=\"text\" id=\"cast\" name=\"cast\" value=\"" . $cast . "\"></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Rating : </td>\r\n\t\t\t<td colspan=2><input class='form-control' type=\"text\" id=\"rating\" name=\"rating\" value=\"" . $rating . "\"></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>MPAA Rate : </td>\r\n\t\t\t<td colspan=2><input class='form-control' type=\"text\" id=\"mpaa\" name=\"mpaa\" value=\"" . $mpaa . "\"></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Director : </td>\r\n\t\t\t<td colspan=2><input class='form-control' type=\"text\" id=\"director\" name=\"director\" value=\"" . $director . "\"></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Year: </td>\r\n\t\t\t<td colspan=2><input class='form-control' type=\"text\" id=\"year\" name=\"year\" value=\"" . $year . "\"></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Release Date: </td>\r\n\t\t\t<td colspan=2><input class='form-control' type=\"text\" id=\"releasedate\" name=\"releasedate\" value=\"" . $releasedate . "\"></td>\r\n\t\t</tr>\r\n\t\t\r\n\t\t<tr>\r\n\t\t\t<td>Movie Runtime (duration): </td>\r\n\t\t\t<td colspan=2><input class='form-control' type=\"text\" id=\"duration\" name=\"duration\" value=\"" . $duration . "\"></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Runtime (duration): Seconds </td>\r\n\t\t\t<td colspan=2><input class='form-control' type=\"text\" id=\"duration_secs\" name=\"duration_secs\" value=\"" . $duration_secs . "\"></td>\r\n\t\t</tr>");
+        echo "\r\n\t\t<tr class='subtitles'>\r\n\t\t\t<th colspan=\"3\">Subtitles</th>\r\n\t\t</tr>\r\n\t\t<tr class='subtitles'>\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'remove_subtitles') . " Delete Existing Subtitles: </td>\r\n\t\t\t<td colspan=2>" . render_binary_radios('remove_subtitles', $remove_subtitles, 'yes') . "</td>\r\n\t\t</tr>\r\n\t\t<tr class='subtitles'>\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'subtitles_location') . " </td>\r\n\t\t\t<td colspan=2> Soon ... </td>\r\n\t\t</tr>";
+        echo "\r\n\t\t<tr class='transcode'>\r\n\t\t\t<th colspan=\"2\">Transcode Movie</th>\r\n\t\t</tr>\r\n\t\t<tr class='transcode'>\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'transcode_profile_id') . " Select Transcode Profile: </td>\r\n\t\t\t<td colspan=2>" . render_database_select('transcode_profile_id', 'No Transcode', 'transcoding_profiles', $transcode_profile_id, 'profile_id', 'profile_name', '', ' order by profile_name ASC') . "\r\n\t\t\t\t<a href=\"" . $intro->app_url('transcode_profiles', 'index') . "\" target=\"_blank\" class=\"btn btn-default\">Manage</a>\r\n\t\t\t</td>\r\n\t\t</tr>";
         if( $t == 'add' ) 
         {
-            echo "\r\n\t\t<tr>\r\n\t\t\t\t<td>Optional: Add  to Bouquet: </td>\r\n\t\t\t\t<td colspan=2>" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('bouqet_id', 'Choose bouquet', 'bouquets', 0, 'id', 'bouquet_name', ' where bouquet_status=1', ' order by bouquet_name asc') . "</td>\r\n\t\t</tr>";
+            echo "\r\n\t\t<tr>\r\n\t\t\t\t<td>Optional: Add  to Bouquet: </td>\r\n\t\t\t\t<td colspan=2>" . render_database_select('bouqet_id', 'Choose bouquet', 'bouquets', 0, 'id', 'bouquet_name', ' where bouquet_status=1', ' order by bouquet_name asc') . "</td>\r\n\t\t</tr>";
         }
         if( $t == 'edit' ) 
         {
             echo "\r\n\t\t<tr>\r\n\t\t\t<td> </td>\r\n\t\t\t<td colspan=2><input  type=\"checkbox\" name=\"reEncode\" value=\"1\"> Re-Encode after edit? </td>\r\n\t\t</tr>";
         }
         echo "\t\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td colspan=2>\r\n\t\t\t\t<input type=\"hidden\" name=\"app_name\"  value=\"" . $this->appname . "\">\r\n\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\r\n\t\t\t\t<input type=\"hidden\" name=\"id\"  value=\"" . $id . "\">\r\n\t\t\t\t<button class=\"btn btn-success\" type=\"submit\" name=\"app_action\" value=\"" . $btn['action'] . "\">\r\n\t\t\t\t\t<i class=\"" . $btn['img_icon'] . '"></i> ' . $btn['name'] . " \r\n\t\t\t\t</button>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         if( $movie_location == 'remote' ) 
         {
             $js = "\$('#local').hide();\r\n            \$('#fetch_options').hide();\r\n            \$('.direct_source').show();\r\n            \$('.movie_symlink').show();\r\n\t\t\t\$('#load_balancer_servers').prop('required', false);";
@@ -459,8 +459,8 @@ class Movies_AppAdmin
         {
             $intro->db->insert('streams', $data);
             $id = $stream_id = $intro->db->insert_id();
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Movie added successfully  : ' . $stream_display_name, 'success');
-            _obf_0D152E0528111E401A021F33243837101D0A2D23141711($t, $stream_id, $load_balancer_servers[0], $direct_source);
+            set_flash_message('Movie added successfully  : ' . $stream_display_name, 'success');
+            sync_vod_servers($t, $stream_id, $load_balancer_servers[0], $direct_source);
             if( $bouqet_id != 0 ) 
             {
                 $sql = $intro->db->query('SELECT * FROM bouquets WHERE id=' . $bouqet_id . ';');
@@ -475,9 +475,9 @@ class Movies_AppAdmin
         else if( $t == 'edit' ) 
         {
             $stream_id = intval($intro->input->post('id'));
-            _obf_0D152E0528111E401A021F33243837101D0A2D23141711($t, $stream_id, $load_balancer_servers[0], $direct_source);
+            sync_vod_servers($t, $stream_id, $load_balancer_servers[0], $direct_source);
             $intro->db->update('streams', $data, 'id=' . $stream_id);
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Movie changes saved! : ' . $stream_display_name, 'success');
+            set_flash_message('Movie changes saved! : ' . $stream_display_name, 'success');
         }
         $intro->redirect($this->appname, 'index/?success=1');
     }
@@ -611,13 +611,13 @@ class Movies_AppAdmin
             $se .= $this->getEpisodes($sid);
         }
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Change Movies & Series URL ', 'primary');
+        echo panel_open('Change Movies & Series URL ', 'primary');
         if( $this->msg != '' ) 
         {
             echo $this->msg;
         }
         echo "\r\n\t\t\t<h2>Warning: this could damage your links!!!  </h2>\r\n\t\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doChangeMoviesURL\">\r\n\t\t\t<table class=\"table table-bordered table-hover\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Movies URLs:</td>\r\n\t\t\t\t<td><div class=\"json\" style=\"height:100px;overflow: scroll;\">" . $mov . "</div></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Series URLs:</td>\r\n\t\t\t\t<td><div class=\"json\" style=\"height:100px;overflow: scroll;\">" . $se . "</div></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>OLD Host:</td>\r\n\t\t\t\t<td><input dir=ltr type=\"text\" name=\"old_host\" value=\"\" class=\"form-control\" \r\n\t\t\t\t\tplaceholder=\"like: http://www.example-host.net or http://www.example-host.net/folder1\" /></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>NEW Host:</td>\r\n\t\t\t\t<td><input dir=ltr type=\"text\" name=\"new_host\" value=\"\" class=\"form-control\" \r\n\t\t\t\t\tplaceholder=\"Like: http://www.host.com or http://www.example-host.net/folder2\" /></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td class=\"center\" colspan=\"2\">\r\n\t\t\t\t\t<button class=\"btn btn-success\" type=\"submit\" name=\"app_action\" value=\"doEdit\"><i class=\"icon-floppy\"> </i> Go </button>\t\t\t\t\r\n\t\t\t\t</td>\r\n\t\t\t</tr>\r\n\t\t\t</table>\r\n\t\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         $mov = $se = '';
         $result = $intro->db->query('SELECT   TRIM(TRAILING CONCAT(\'/\', SUBSTRING_INDEX(stream_icon, \'/\', -1)) FROM stream_icon) as icon_url  FROM `streams` group by icon_url ');
         while( $myrow = $intro->db->fetch_assoc($result) ) 
@@ -637,13 +637,13 @@ class Movies_AppAdmin
                 $se .= ('<li>' . $icon_url . '</li>');
             }
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Change Icons for Movies & Series ', 'primary');
+        echo panel_open('Change Icons for Movies & Series ', 'primary');
         if( $this->msg != '' ) 
         {
             echo $this->msg;
         }
         echo "\r\n\t\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doChangeIconsURL\">\r\n\t\t\t<table class=\"table table-bordered table-hover\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Movies Icons:</td>\r\n\t\t\t\t<td><div class=\"json\" style=\"height:100px;overflow: scroll;\">" . $mov . "</div></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Series Icons:</td>\r\n\t\t\t\t<td><div class=\"json\" style=\"height:100px;overflow: scroll;\">" . $se . "</div></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Icon OLD Host:</td>\r\n\t\t\t\t<td><input dir=ltr type=\"text\" name=\"old_host\" value=\"\" class=\"form-control\" \r\n\t\t\t\t\tplaceholder=\"like: http://www.example-host.net or http://www.example-host.net/folder1\" /></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Icon NEW Host:</td>\r\n\t\t\t\t<td><input dir=ltr type=\"text\" name=\"new_host\" value=\"\" class=\"form-control\" \r\n\t\t\t\t\tplaceholder=\"Like: http://www.host.com or http://www.example-host.net/folder2\" /></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td class=\"center\" colspan=\"2\">\r\n\t\t\t\t\t<button class=\"btn btn-success\" type=\"submit\"><i class=\"icon-floppy\"> </i> Change Icons </button>\t\t\t\t\r\n\t\t\t\t</td>\r\n\t\t\t</tr>\r\n\t\t\t</table>\r\n\t\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function doChangeMoviesURL()
     {
@@ -668,7 +668,7 @@ class Movies_AppAdmin
         }
         $intro->db->query('UPDATE `streams` SET ' . (' stream_source = REPLACE( stream_source, \'' . $old_host . '\', \'' . $new_host . '\' ) ') . (' WHERE `stream_source` LIKE \'%' . $old_host . '%\';'));
         $tot_mv += $intro->db->affected_rows;
-        $this->msg = _obf_0D3D40321528110F062A0B0321102712170C15030F2232(" <h1>\r\n\t\tSuccess: <br/>\r\n\t\tTotcal Changed Movies = " . $tot_mv . " <br/>\r\n\t\tTotcal Changed Series = " . $tot_se . " <br/>\r\n\t\t</h1>", 'success');
+        $this->msg = render_alert(" <h1>\r\n\t\tSuccess: <br/>\r\n\t\tTotcal Changed Movies = " . $tot_mv . " <br/>\r\n\t\tTotcal Changed Series = " . $tot_se . " <br/>\r\n\t\t</h1>", 'success');
         $this->ChangeMoviesURL();
     }
     public function doChangeIconsURL()
@@ -685,7 +685,7 @@ class Movies_AppAdmin
         $tot_se += $intro->db->affected_rows;
         $intro->db->query('UPDATE `streams` SET ' . (' stream_icon = REPLACE( stream_icon, \'' . $old_host . '\', \'' . $new_host . '\' ) ') . (' WHERE `stream_icon` LIKE \'%' . $old_host . '%\';'));
         $tot_mv += $intro->db->affected_rows;
-        $this->msg = _obf_0D3D40321528110F062A0B0321102712170C15030F2232(" <h1>\r\n\t\tSuccess: <br/>\r\n\t\tTotal Changed Movies Icons = " . $tot_mv . " <br/>\r\n\t\tTotal Changed Series Icons = " . $tot_se . " <br/>\r\n\t\t</h1>", 'success');
+        $this->msg = render_alert(" <h1>\r\n\t\tSuccess: <br/>\r\n\t\tTotal Changed Movies Icons = " . $tot_mv . " <br/>\r\n\t\tTotal Changed Series Icons = " . $tot_se . " <br/>\r\n\t\t</h1>", 'success');
         $this->ChangeMoviesURL();
     }
     public function brws()
@@ -716,7 +716,7 @@ class Movies_AppAdmin
     public function brwsDir($server_id, $dir, $defined_ext = null)
     {
         global $intro;
-        $rData = _obf_0D3015381834391534383C26052A360C113F3E3D383B32([
+        $rData = send_stream_server_request([
             'for' => 'viewDir', 
             'server_id' => $server_id, 
             'dir' => $dir
@@ -805,18 +805,18 @@ class Movies_AppAdmin
         }
         $this->nav();
         $direct_source = ($direct_source == '' ? 0 : $direct_source);
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-video"></i> Add Movies from M3U file ', 'info');
-        echo _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911();
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Note: when u add Movies by m3u file, it will use direct source.', 'warning');
+        echo panel_open('<i class="icon-video"></i> Add Movies from M3U file ', 'info');
+        echo take_flash_message();
+        echo render_alert('Note: when u add Movies by m3u file, it will use direct source.', 'warning');
         if( intval($intro->input->get('success')) == 1 ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Movie File Added Success!.', 'success');
+            echo render_alert('Movie File Added Success!.', 'success');
         }
         echo "\r\n\t\t<script>var base = '" . $this->base . "/brws/'; var type='multi';</script>\r\n\t\t<script src=\"" . admin_path . 'style/js/vod.js?v=1"></script>';
         $star = '<span style="color:red">*</span>';
         echo "\r\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doAddByM3u\" enctype=\"multipart/form-data\">\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t\r\n\t\t<tr>\r\n\t\t\t<td>Upload m3u file: " . $star . "</td>\r\n\t\t\t<td><input  type=\"file\" name=\"m3u_file\"  size=\"50\"> <td>\r\n\t\t</tr>\r\n\t\t\r\n\t\t<tr>\r\n\t\t\t<td>" . $intro->lang['movies_catid'] . " :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td>" . $this->form_select_category('category_id', $category_id) . (' ' . $this->error('category_id') . "</td>\r\n\t\t</tr>");
-        echo "\r\n\t\t<tr class=\"direct_source\" stXXXyle=\"display: none;\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'direct_source') . " Use Direct Source & don't restream it: </td>\r\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('direct_source', $direct_source, 'yes') . "</td>\r\n\t\t</tr>\r\n\t\t<tr class=\"redirect_stream\" stXXyle=\"display: none;\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'redirect_stream') . " Redirect Stream to the Original Source:  </td>\r\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('redirect_stream', $redirect_stream, 'yes') . "</td>\r\n\t\t</tr>\r\n\r\n\t\t<tr>\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'load_balancer_servers') . ('Select Load Balancer Servers : ' . $star . "</td>\r\n\t\t\t<td>\r\n\t\t\t") . _obf_0D311A13371B215B013B112303362D1032353D2E344022('server', 'Choose Server', 'streaming_servers', 0, 'id', 'server_name', 'where status=1') . "\r\n\t\t\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Optional: Add  to Bouquet: </td>\r\n\t\t\t<td>" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('bouqet_id', 'Choose bouquet', 'bouquets', $bouqet_id, 'id', 'bouquet_name', ' where bouquet_status=1', ' order by bouquet_name asc') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td>\r\n\t\t\t\t<button class=\"btn btn-success\" type=\"submit\">\r\n\t\t\t\t\t<i class=\"icon-plus-squared\"></i> Add by M3U\r\n\t\t\t\t</button>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t\r\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo "\r\n\t\t<tr class=\"direct_source\" stXXXyle=\"display: none;\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'direct_source') . " Use Direct Source & don't restream it: </td>\r\n\t\t\t<td>" . render_binary_radios('direct_source', $direct_source, 'yes') . "</td>\r\n\t\t</tr>\r\n\t\t<tr class=\"redirect_stream\" stXXyle=\"display: none;\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'redirect_stream') . " Redirect Stream to the Original Source:  </td>\r\n\t\t\t<td>" . render_binary_radios('redirect_stream', $redirect_stream, 'yes') . "</td>\r\n\t\t</tr>\r\n\r\n\t\t<tr>\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'load_balancer_servers') . ('Select Load Balancer Servers : ' . $star . "</td>\r\n\t\t\t<td>\r\n\t\t\t") . render_database_select('server', 'Choose Server', 'streaming_servers', 0, 'id', 'server_name', 'where status=1') . "\r\n\t\t\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Optional: Add  to Bouquet: </td>\r\n\t\t\t<td>" . render_database_select('bouqet_id', 'Choose bouquet', 'bouquets', $bouqet_id, 'id', 'bouquet_name', ' where bouquet_status=1', ' order by bouquet_name asc') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td>\r\n\t\t\t\t<button class=\"btn btn-success\" type=\"submit\">\r\n\t\t\t\t\t<i class=\"icon-plus-squared\"></i> Add by M3U\r\n\t\t\t\t</button>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t\r\n\t\t</form>";
+        echo panel_close();
     }
     public function doAddByM3u()
     {
@@ -847,7 +847,7 @@ class Movies_AppAdmin
             {
                 $msg .= '<li>Please upload m3u file!</li>';
             }
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011($msg, 'danger');
+            set_flash_message($msg, 'danger');
             $this->AddByM3u('add');
             exit();
         }
@@ -856,7 +856,7 @@ class Movies_AppAdmin
             $strms = new M3uParse($m3u_file['tmp_name']);
             if( !is_array($strms->found_titles) ) 
             {
-                _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('<li>Error: nothing found in the uploaded m3u file!</li>', 'danger');
+                set_flash_message('<li>Error: nothing found in the uploaded m3u file!</li>', 'danger');
                 $this->AddByM3u('add');
                 exit();
             }
@@ -879,7 +879,7 @@ class Movies_AppAdmin
                     $intro->db->query('SELECT stream_display_name FROM streams where type=2 AND stream_display_name=\'' . $stream_display_name . '\'');
                     if( $intro->db->returned_rows > 0 ) 
                     {
-                        $msg .= _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Duplicated: ' . $stream_display_name, 'danger');
+                        $msg .= render_alert('Duplicated: ' . $stream_display_name, 'danger');
                         $duplicated_count++;
                     }
                     else
@@ -897,7 +897,7 @@ class Movies_AppAdmin
                         $data['target_container'] = json_encode([$file_ext]);
                         $intro->db->insert('streams', $data);
                         $stream_id = $intro->db->insert_id();
-                        _obf_0D152E0528111E401A021F33243837101D0A2D23141711('add', $stream_id, $server, $direct_source);
+                        sync_vod_servers('add', $stream_id, $server, $direct_source);
                         $task = [];
                         $task['task_for'] = 'movies';
                         $task['task_name'] = 'Add New Movies';
@@ -911,7 +911,7 @@ class Movies_AppAdmin
                         $intro->db->insert('' . PREFIX . '_tasks', $task);
                         array_unshift($bouquet_channels, $stream_id);
                         $success_count++;
-                        $msg .= _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Success: ' . $stream_display_name, 'success');
+                        $msg .= render_alert('Success: ' . $stream_display_name, 'success');
                     }
                 }
             }
@@ -925,13 +925,13 @@ class Movies_AppAdmin
         if( $success_count > 0 || $duplicated_count > 0 ) 
         {
             $this->nav();
-            echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('m3u upload results');
+            echo panel_open('m3u upload results');
             echo '<h1>Total added Streams = ' . $success_count . "</h1>\r\n\t\t\t<h1>Total duplicated Streams = " . $duplicated_count . '</h1>' . $msg;
-            echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+            echo panel_close();
             unset($msg);
             exit();
         }
-        _obf_0D103C08311F24242D2F281F0B3E28333032320A031011($msg, 'success');
+        set_flash_message($msg, 'success');
         $intro->redirect($this->appname, 'AddByM3u', '?t=add');
     }
     public function MassAdd()
@@ -982,15 +982,15 @@ class Movies_AppAdmin
             @extract($_POST);
         }
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-plus-squared"></i> Mass add Movies ', 'info');
-        echo _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911();
+        echo panel_open('<i class="icon-plus-squared"></i> Mass add Movies ', 'info');
+        echo take_flash_message();
         $star = '<span style="color:red">*</span>';
-        echo "\r\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doMassAdd\" enctype=\"multipart/form-data\">\r\n\t\tNote: Currently support adding vod from local server. Don't use Remote in other server now.<br/>\r\n\t\tto select multiple files use Shift Key for range select or Keep pressing Ctrl Key and click on files. \r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t<tr>\r\n\t\t\t<td>" . $intro->lang['movies_catid'] . " :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td>" . $this->form_select_category('category_id', $category_id) . (' ' . $this->error('category_id') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Location:</td>\r\n\t\t\t<td>\r\n\t\t\t\t") . _obf_0D12262623113F1D022A011A3E1D1B253D294027090E01('movie_location', $movie_location) . (' ' . $this->error('stream_display_name') . " \r\n\t\t\t\t<span id=\"local\">\r\n\t\t\t\t\t<button type=\"button\" class=\"btn btn-danger\" id=\"PickFile\">Pick Files</button>\r\n\t\t\t\t</span>\r\n\t\t\t</td>\r\n\t\t</tr>");
-        echo "\r\n\t\t<tr id=\"movie_source_form\">\r\n\t\t\t<td>Movie Source : " . $star . " <span id='total_selected_from_tree'></span></td>\r\n\t\t\t<td><input  type=\"text\" name=\"stream_source\" id=\"stream_source\" value=\"" . $stream_source . '" class=\'form-control\'>' . $this->error('stream_source') . "</td>\r\n\t\t</tr>\r\n\t\t<tr class=\"movie_symlink\" style=\"display: none;\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'movie_symlink') . " Do not encode the VOD, use the source: </td>\r\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('movie_symlink', $movie_symlink, 'yes') . "\r\n\t\t\t\t<div style='color:#888'>  If you choose No - VOD will be downloaded to Server.</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr class=\"direct_source\" style=\"display: none;\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'direct_source') . " Use Direct Source & don't restream it: </td>\r\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('direct_source', $direct_source, 'yes') . "</td>\r\n\t\t</tr>\r\n\t\t<tr class=\"redirect_stream\" style=\"display: none;\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'redirect_stream') . " Redirect Stream to the Original Source:  </td>\r\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('redirect_stream', $redirect_stream, 'yes') . "</td>\r\n\t\t</tr>\r\n\t\t\r\n\t\t<tr id=\"load_balancer\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'load_balancer_servers') . ('Select Load Balancer Servers : ' . $star . "</td>\r\n\t\t\t<td><div>") . _obf_0D31033702041D1F0B1015180339183714070C36032811('load_balancer_servers[]', $load_balancer_servers) . ($this->error('load_balancer_servers') . "</div></td>\r\n\t\t</tr>\r\n\t\t<tr class=\"read_native\" style=\"display: none;\">\r\n\t\t\t<td>") . tooltip('tooltip_streams', 'read_native') . " Read Input Source in Native Frames:  </td>\r\n\t\t\t<td>" . _obf_0D363B0530401A36170C40253C1B2D5C2B1D340A0D3D22('read_native', $read_native, 'yes') . "</td>\r\n\t\t</tr>";
-        echo "\r\n\t\t<tr class='transcode'>\r\n\t\t\t<th colspan=\"2\">Transcode Movie</th>\r\n\t\t</tr>\r\n\t\t<tr class='transcode'>\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'transcode_profile_id') . " Select Transcode Profile: </td>\r\n\t\t\t<td>" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('transcode_profile_id', 'No Transcode', 'transcoding_profiles', $transcode_profile_id, 'profile_id', 'profile_name', '', ' order by profile_name ASC') . "\r\n\t\t\t\t<a href=\"" . $intro->app_url('transcode_profiles', 'index') . "\" target=\"_blank\" class=\"btn btn-default\">Manage</a>\r\n\t\t\t</td>\r\n\t\t</tr>";
-        echo "\r\n\t\t<tr class='transcode'>\r\n\t\t\t<th colspan=\"2\">Bouquet</th>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t\t<td>Optional: Add  to Bouquet: </td>\r\n\t\t\t\t<td>" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('bouqet_id', 'Choose bouquet', 'bouquets', $bouqet_id, 'id', 'bouquet_name', ' where bouquet_status=1', ' order by bouquet_name asc') . "</td>\r\n\t\t</tr>";
+        echo "\r\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doMassAdd\" enctype=\"multipart/form-data\">\r\n\t\tNote: Currently support adding vod from local server. Don't use Remote in other server now.<br/>\r\n\t\tto select multiple files use Shift Key for range select or Keep pressing Ctrl Key and click on files. \r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t<tr>\r\n\t\t\t<td>" . $intro->lang['movies_catid'] . " :  <span style='color:#ff0000'>*</span></td>\r\n\t\t\t<td>" . $this->form_select_category('category_id', $category_id) . (' ' . $this->error('category_id') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Movie Location:</td>\r\n\t\t\t<td>\r\n\t\t\t\t") . render_active_server_select('movie_location', $movie_location) . (' ' . $this->error('stream_display_name') . " \r\n\t\t\t\t<span id=\"local\">\r\n\t\t\t\t\t<button type=\"button\" class=\"btn btn-danger\" id=\"PickFile\">Pick Files</button>\r\n\t\t\t\t</span>\r\n\t\t\t</td>\r\n\t\t</tr>");
+        echo "\r\n\t\t<tr id=\"movie_source_form\">\r\n\t\t\t<td>Movie Source : " . $star . " <span id='total_selected_from_tree'></span></td>\r\n\t\t\t<td><input  type=\"text\" name=\"stream_source\" id=\"stream_source\" value=\"" . $stream_source . '" class=\'form-control\'>' . $this->error('stream_source') . "</td>\r\n\t\t</tr>\r\n\t\t<tr class=\"movie_symlink\" style=\"display: none;\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'movie_symlink') . " Do not encode the VOD, use the source: </td>\r\n\t\t\t<td>" . render_binary_radios('movie_symlink', $movie_symlink, 'yes') . "\r\n\t\t\t\t<div style='color:#888'>  If you choose No - VOD will be downloaded to Server.</div>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr class=\"direct_source\" style=\"display: none;\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'direct_source') . " Use Direct Source & don't restream it: </td>\r\n\t\t\t<td>" . render_binary_radios('direct_source', $direct_source, 'yes') . "</td>\r\n\t\t</tr>\r\n\t\t<tr class=\"redirect_stream\" style=\"display: none;\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'redirect_stream') . " Redirect Stream to the Original Source:  </td>\r\n\t\t\t<td>" . render_binary_radios('redirect_stream', $redirect_stream, 'yes') . "</td>\r\n\t\t</tr>\r\n\t\t\r\n\t\t<tr id=\"load_balancer\">\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'load_balancer_servers') . ('Select Load Balancer Servers : ' . $star . "</td>\r\n\t\t\t<td><div>") . render_server_multiselect('load_balancer_servers[]', $load_balancer_servers) . ($this->error('load_balancer_servers') . "</div></td>\r\n\t\t</tr>\r\n\t\t<tr class=\"read_native\" style=\"display: none;\">\r\n\t\t\t<td>") . tooltip('tooltip_streams', 'read_native') . " Read Input Source in Native Frames:  </td>\r\n\t\t\t<td>" . render_binary_radios('read_native', $read_native, 'yes') . "</td>\r\n\t\t</tr>";
+        echo "\r\n\t\t<tr class='transcode'>\r\n\t\t\t<th colspan=\"2\">Transcode Movie</th>\r\n\t\t</tr>\r\n\t\t<tr class='transcode'>\r\n\t\t\t<td>" . tooltip('tooltip_streams', 'transcode_profile_id') . " Select Transcode Profile: </td>\r\n\t\t\t<td>" . render_database_select('transcode_profile_id', 'No Transcode', 'transcoding_profiles', $transcode_profile_id, 'profile_id', 'profile_name', '', ' order by profile_name ASC') . "\r\n\t\t\t\t<a href=\"" . $intro->app_url('transcode_profiles', 'index') . "\" target=\"_blank\" class=\"btn btn-default\">Manage</a>\r\n\t\t\t</td>\r\n\t\t</tr>";
+        echo "\r\n\t\t<tr class='transcode'>\r\n\t\t\t<th colspan=\"2\">Bouquet</th>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t\t<td>Optional: Add  to Bouquet: </td>\r\n\t\t\t\t<td>" . render_database_select('bouqet_id', 'Choose bouquet', 'bouquets', $bouqet_id, 'id', 'bouquet_name', ' where bouquet_status=1', ' order by bouquet_name asc') . "</td>\r\n\t\t</tr>";
         echo "\t\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td>\r\n\t\t\t\t<button class=\"btn btn-success\" type=\"submit\">\r\n\t\t\t\t\t<i class=\"icon-plus-squared\"></i> Mass add movies\r\n\t\t\t\t</button>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         if( $movie_location == 'remote' ) 
         {
             $js = "\$('#local').hide();\r\n            \$('#fetch_options').hide();\r\n            \$('.direct_source').show();\r\n            \$('.movie_symlink').hide();\r\n\t\t\t\$('#load_balancer_servers').prop('required', false);";
@@ -1092,7 +1092,7 @@ class Movies_AppAdmin
             $i++;
             $intro->db->insert('streams', $data);
             $stream_id = $intro->db->insert_id();
-            _obf_0D152E0528111E401A021F33243837101D0A2D23141711('add', $stream_id, $load_balancer_servers[0], $direct_source);
+            sync_vod_servers('add', $stream_id, $load_balancer_servers[0], $direct_source);
             $task = [];
             $task['task_for'] = 'movies';
             $task['task_name'] = 'Add New Movies';
@@ -1112,7 +1112,7 @@ class Movies_AppAdmin
             $data2['bouquet_channels'] = json_encode($bouquet_channels);
             $intro->db->update('bouquets', $data2, 'id=' . $bouqet_id);
         }
-        _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Success : Total added movies (' . $i . ')', 'success');
+        set_flash_message('Success : Total added movies (' . $i . ')', 'success');
         $intro->redirect($this->appname, 'index/?success=1&from=mass');
     }
     public function StartTask()
@@ -1131,8 +1131,8 @@ class Movies_AppAdmin
         $result = $intro->db->query($query . ' limit ' . $nexlimit . ',' . $rows_per_page);
         $intro->db->query(' ' . $query . ' ');
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-list"></i> Mass Add Movies Task (' . $totalrows . ')', 'info');
+        echo take_flash_message();
+        echo panel_open('<i class="icon-list"></i> Mass Add Movies Task (' . $totalrows . ')', 'info');
         echo "\r\n\t\t<h4>Note: Please don't refresh page , Page will auto refresh.</h4>\r\n\t\t<table class=\" table table-bordered table-hover table-striped\"   >\r\n        <thead>\r\n\t    <tr >\r\n\t\t\t<th>#</th>\r\n\t\t\t<th>ID</th>\r\n\t\t\t<th>Task Name</th>\r\n\t\t\t<th>Task Date</th>\r\n\t\t\t\r\n\t\t\t<th>Movie Title</th>\r\n\t\t\t<th>Commands</th>\r\n\t\t\t<th>TMDB Reuslt</th>\r\n\t\t\t<th>Encode</th>\r\n\t\t\t<th>" . $intro->lang['options'] . "</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
         $i = $server_id = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
@@ -1178,12 +1178,12 @@ class Movies_AppAdmin
         $this->nav();
         if( $intro->option['VodRemoteServer'] != 1 ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('to use this page, please set remote server api in Tools-> Codes Options [Movies/Series Posters]', 'danger');
+            echo render_alert('to use this page, please set remote server api in Tools-> Codes Options [Movies/Series Posters]', 'danger');
             exit();
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-download"></i> Download Poster/Image to Remote Server', 'info');
+        echo panel_open('<i class="icon-download"></i> Download Poster/Image to Remote Server', 'info');
         echo "\r\n\t\t<form method=\"POST\" name=\"form_add\" id=\"form_add\"  action=\"" . $this->base . "/doImageDl\" enctype=\"multipart/form-data\">\r\n\t\t<div class=\"table-responsive\">\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t<tr>\r\n\t\t\t<td>URL : * </td>\r\n\t\t\t<td><input  type=\"text\" name=\"poster\" value=\"" . $poster . '" class="form-control"> ' . $this->error('url') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Rename : </td>\r\n\t\t\t<td><input  type=\"text\" name=\"name\" value=\"" . $name . '" class="form-control"> ' . $this->error('name') . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td>\r\n\t\t\t\t<button type=\"submit\">\r\n\t\t\t\t\t<i class=\"icon-download\"></i> Download to Remote Server\r\n\t\t\t\t</button>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t<div id=\"result\"></div>\r\n\t\t</div>\r\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\r\n\t\t\$(document).ready(function(){\r\n\t\t\t\$(\"#form_add\").submit( function () {   \r\n\t\t\t\t\r\n\t\t\t\t\$('#result').html('loading...');\r\n\t\t\t\t\r\n\t\t\t\t\$.post('" . $this->base . "/doImageDl?NH=1',\$(this).serialize(),function(data){\r\n\t\t\t\t\t\$(\"#result\").html(data)\r\n\t\t\t\t}\r\n\t\t\t\t\r\n\t\t\t  );\r\n\t\t\t  return false;   \r\n\t\t\t});   \r\n\t\t});\r\n\t\t</script>";
     }
     public function doImageDl()
@@ -1195,19 +1195,19 @@ class Movies_AppAdmin
         $name = trim($intro->input->post('name'));
         if( strlen($poster) < 10 ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Please input poster url', 'danger') );
+            exit( render_alert('Error: Please input poster url', 'danger') );
         }
         if( strlen($intro->option['VodRemoteServerAPI']) < 10 ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Please set API url in Tools->  Codes Options [Movies/Series Posters]', 'danger') );
+            exit( render_alert('Error: Please set API url in Tools->  Codes Options [Movies/Series Posters]', 'danger') );
         }
         if( strlen($intro->option['VodRemoteUloadPath']) < 10 ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Please set [Upload Path:] in Tools->  Codes Options [Movies/Series Posters]', 'danger') );
+            exit( render_alert('Error: Please set [Upload Path:] in Tools->  Codes Options [Movies/Series Posters]', 'danger') );
         }
         if( !filter_var($intro->option['VodRemoteUloadPath'], FILTER_VALIDATE_URL) ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Please set correct [Upload Path:] in Tools->  Codes Options [Movies/Series Posters]', 'danger') );
+            exit( render_alert('Error: Please set correct [Upload Path:] in Tools->  Codes Options [Movies/Series Posters]', 'danger') );
         }
         $ex = explode('.', $poster);
         $extension = end($ex);
@@ -1237,11 +1237,11 @@ class Movies_AppAdmin
         if( $rep == 'Success' ) 
         {
             $img = $intro->option['VodRemoteUloadPath'] . $fileName;
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Success. <input class=\'form-control\' value=\'' . $img . '\'/>', 'success');
+            echo render_alert('Success. <input class=\'form-control\' value=\'' . $img . '\'/>', 'success');
         }
         else
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: ' . $rep . ' ', 'danger');
+            echo render_alert('Error: ' . $rep . ' ', 'danger');
         }
     }
     public function TaskStratEncode($vodStratStopEncode, $stream_id, $server_id, $task_id, $field)

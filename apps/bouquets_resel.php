@@ -29,7 +29,7 @@ class Bouquets_resel_AppAdmin
     {
         global $intro;
         global $sess_admin;
-        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . "/index\">\r\n\t\t\t<icon class=\"icon-edit\"></icon>Edit ") . $intro->lang['bouquets_appname'] . "</a> \r\n\t\t\r\n\t\t</div>";
+        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\">\r\n\t\t\t<icon class=\"icon-edit\"></icon>Edit ") . $intro->lang['bouquets_appname'] . "</a> \r\n\t\t\r\n\t\t</div>";
     }
     public function index()
     {
@@ -54,9 +54,9 @@ class Bouquets_resel_AppAdmin
             $max_input_vars = $max_input_vars - 100;
         }
         $this->max_input_vars = $max_input_vars;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<icon class="icon-edit"></icon> Bouquets Oprations', 'danger');
-        echo "\r\n\t\t<form id=\"form_add\" action=\"\" method=\"post\">\r\n\t\t<table class='table table-bordered' style='max-width:600px'>\r\n\t\t<tr>\r\n\t\t\t\t<td>Fullname</td>\r\n\t\t\t\t<td>Use * for wildcards <input type='hidden' name='fullname_op' value='LIKE'></td>\r\n\t\t\t\t<td><input type=\"text\" name=\"fullname\" value=\"\" id=\"fullname\" /> exaple: jhon* or *hon* </td>\r\n\t\t</tr> \r\n\t\t<tr>\r\n\t\t\t\t<td>TransID</td>\r\n\t\t\t\t<td>" . $this->operator('transid') . "</td>\r\n\t\t\t\t<td><input type=\"text\" name=\"transid\" value=\"\" id=\"transid\" /></td>\r\n\t\t</tr> \r\n\r\n\t\t<tr>\r\n\t\t\t\t<td>Days (Months)</td>\r\n\t\t\t\t<td>" . $this->operator('period') . "</td>\r\n\t\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period', $array['period'], '', 'ALL ...') . "</td>\r\n\t\t</tr> \r\n\t\t<tr>\r\n\t\t\t\t<td>Username</td>\r\n\t\t\t\t<td>Use * for wildcards <input type='hidden' name='username_op' value='LIKE'></td>\r\n\t\t\t\t<td><input type=\"text\" name=\"username\" value=\"\" id=\"username\" /></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t\t<td>Status</td>\r\n\t\t\t\t<td>" . $this->operator('status') . "</td>\r\n\t\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('status', $intro->status, '', 'ALL ...') . ("</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t\t<td>Row Limit : " . $max_input_vars . "</td>\r\n\t\t\t\t<td> Example:</td>\r\n\t\t\t\t<td><input type=\"text\" name=\"limit\" value=\"0\" id=\"limit\" size=\"10\" /> 0= unlimited\r\n\t\t\t\t<li>0,1000</li>\r\n\t\t\t\t<li>1000,1000</li>\r\n\t\t\t\t<li>2000,1000</li>\r\n\t\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t\t<td> </td>\r\n\t\t\t\t<td> </td>\r\n\t\t\t\t<td><input name=\"name\" value=\" Search \" type=\"submit\"></td>\r\n\t\t</tr>\t\t\r\n\t\t</table>\r\n\t\t<input type=\"hidden\" name=\"max_input_vars\" value=\"" . $max_input_vars . "\" />\r\n\t\t</form>");
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_open('<icon class="icon-edit"></icon> Bouquets Oprations', 'danger');
+        echo "\r\n\t\t<form id=\"form_add\" action=\"\" method=\"post\">\r\n\t\t<table class='table table-bordered' style='max-width:600px'>\r\n\t\t<tr>\r\n\t\t\t\t<td>Fullname</td>\r\n\t\t\t\t<td>Use * for wildcards <input type='hidden' name='fullname_op' value='LIKE'></td>\r\n\t\t\t\t<td><input type=\"text\" name=\"fullname\" value=\"\" id=\"fullname\" /> exaple: jhon* or *hon* </td>\r\n\t\t</tr> \r\n\t\t<tr>\r\n\t\t\t\t<td>TransID</td>\r\n\t\t\t\t<td>" . $this->operator('transid') . "</td>\r\n\t\t\t\t<td><input type=\"text\" name=\"transid\" value=\"\" id=\"transid\" /></td>\r\n\t\t</tr> \r\n\r\n\t\t<tr>\r\n\t\t\t\t<td>Days (Months)</td>\r\n\t\t\t\t<td>" . $this->operator('period') . "</td>\r\n\t\t\t\t<td>" . render_empty_default_select('period', $array['period'], '', 'ALL ...') . "</td>\r\n\t\t</tr> \r\n\t\t<tr>\r\n\t\t\t\t<td>Username</td>\r\n\t\t\t\t<td>Use * for wildcards <input type='hidden' name='username_op' value='LIKE'></td>\r\n\t\t\t\t<td><input type=\"text\" name=\"username\" value=\"\" id=\"username\" /></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t\t<td>Status</td>\r\n\t\t\t\t<td>" . $this->operator('status') . "</td>\r\n\t\t\t\t<td>" . render_empty_default_select('status', $intro->status, '', 'ALL ...') . ("</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t\t<td>Row Limit : " . $max_input_vars . "</td>\r\n\t\t\t\t<td> Example:</td>\r\n\t\t\t\t<td><input type=\"text\" name=\"limit\" value=\"0\" id=\"limit\" size=\"10\" /> 0= unlimited\r\n\t\t\t\t<li>0,1000</li>\r\n\t\t\t\t<li>1000,1000</li>\r\n\t\t\t\t<li>2000,1000</li>\r\n\t\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t\t<td> </td>\r\n\t\t\t\t<td> </td>\r\n\t\t\t\t<td><input name=\"name\" value=\" Search \" type=\"submit\"></td>\r\n\t\t</tr>\t\t\r\n\t\t</table>\r\n\t\t<input type=\"hidden\" name=\"max_input_vars\" value=\"" . $max_input_vars . "\" />\r\n\t\t</form>");
+        echo panel_close();
         echo "\t\t<script type=\"text/javascript\">\r\n\t\t\$(document).ready(function(){\r\n\t\t\t\$(\"#form_add\").submit( function () {   \r\n\t\t\t\t\$('#result').html('loading...');\r\n\t\t\t\t\$.post('";
         echo $this->base;
         echo "/doSearch?NH=1',\$(this).serialize(),function(data){\r\n\t\t\t\t\t\$(\"#result\").html(data)\r\n\t\t\t\t}\r\n\t\t\t  );\r\n\t\t\t  return false;   \r\n\t\t\t});   \r\n\t\t});\r\n\t\t</script>\r\n\t\t<div id=\"result\"></div>\r\n\t\t";
@@ -89,15 +89,15 @@ class Bouquets_resel_AppAdmin
         $totalrows = $intro->db->returned_rows;
         if( $max_input_vars < $totalrows ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>We found: ' . number_format($totalrows) . (" codes.\r\n\t\t\t<br/>Codes are more than " . $max_input_vars . ", please narrow your search.<br/>\r\n\t\t\tYou can run the following commands on the (") . number_format($totalrows) . ' rows) at once.</h4>', 'info');
+            echo render_alert('<h4>We found: ' . number_format($totalrows) . (" codes.\r\n\t\t\t<br/>Codes are more than " . $max_input_vars . ", please narrow your search.<br/>\r\n\t\t\tYou can run the following commands on the (") . number_format($totalrows) . ' rows) at once.</h4>', 'info');
             $this->sqlCMD($qry, $totalrows);
             exit();
         }
         if( $totalrows > 0 ) 
         {
             echo '<form action="' . $this->base . '/doCMD" method="post" name="fieldsForm"  id="fieldsForm">';
-            echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Found Codes (' . $totalrows . ') ', 'info');
-            echo "\t\t\t\r\n\t\t\t<table class=\"table table-bordered\">\r\n\t\t\t<thead>\r\n\t\t\t<tr>\r\n\t\t\t\t<th> </th>\r\n\t\t\t\t<th>" . $intro->lang['codes_fullname'] . ' ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('fullname', 'index') . " </th>\r\n\t\t\t\t<th>" . $intro->lang['codes_code'] . '  </th>';
+            echo panel_open('Found Codes (' . $totalrows . ') ', 'info');
+            echo "\t\t\t\r\n\t\t\t<table class=\"table table-bordered\">\r\n\t\t\t<thead>\r\n\t\t\t<tr>\r\n\t\t\t\t<th> </th>\r\n\t\t\t\t<th>" . $intro->lang['codes_fullname'] . ' ' . render_sort_links('fullname', 'index') . " </th>\r\n\t\t\t\t<th>" . $intro->lang['codes_code'] . '  </th>';
             if( $intro->input->post('username') != '' ) 
             {
                 echo '<th>Username </th>';
@@ -152,14 +152,14 @@ class Bouquets_resel_AppAdmin
             echo "</tbody>\r\n\t\t\t\t</table>";
             $this->optionCMD();
             echo '</fieldset>';
-            echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+            echo panel_close();
             echo '</form>';
             echo $this->base;
             echo "/doCMD?NH=1',\$(this).serialize(),function(data){\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\$(\"#resultCMD\").html(data)\r\n\t\t\t\t\t}\r\n\t\t\t\t  );\r\n\t\t\t\t  return false;   \r\n\t\t\t\t});\r\n\t\t\t});\r\n\t\t\t</script>\r\n\t\t\t";
         }
         else
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Nothing found.', 'danger');
+            echo render_alert('Nothing found.', 'danger');
         }
     }
     public function _getWhereClause($post)
@@ -219,7 +219,7 @@ class Bouquets_resel_AppAdmin
         global $type;
         global $status;
         $adminid = 0;
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Warning: Warning: Warning: Backup your data first!!! ', 'danger');
+        echo render_alert('Warning: Warning: Warning: Backup your data first!!! ', 'danger');
         echo " \r\n\t\t<table class=\"table table-bordered\" id=\"TableCMD\">\r\n\t\t<tr>\r\n\t\t\t<td style='width:200px'> Change Bouquets:\r\n\t\t\t\t<div>\r\n\t\t\t\t\t   تحديد الكل <input type=\"checkbox\" id=\"checkAll\"/> <b>Check All</b>\r\n\t\t\t\t</div>\r\n\t\t\t\t\r\n\t\t\t</td>\r\n\t\t\t<td id=\"BQ_CHECK_BOXES\" style='width:250px;'>" . bouquets([]) . "</td>\r\n\t\t\t<td style='width:70%'>\r\n\t\t\t\t<table class='table table-bordered'>\r\n\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t<td><input type=\"radio\" name=\"bouquetsOptions\" value=\"all\"/></td>\r\n\t\t\t\t\t\t<td style='color:red;'>(Replace ALL)</td>\r\n\t\t\t\t\t\t<td>This will override all Bouquets for all selected codes.</td>\r\n\t\t\t\t\t</tr>\r\n\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t<td><input type=\"radio\" name=\"bouquetsOptions\" value=\"add\"/></td>\r\n\t\t\t\t\t\t<td style='color:green;'>(Add Selected)</td>\r\n\t\t\t\t\t\t<td>Select the Bouquets to add to codes , this option will keep all packages and add the new ones you select.</td>\r\n\t\t\t\t\t</tr>\r\n\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t<td><input type=\"radio\" name=\"bouquetsOptions\" value=\"remove\"/></td>\r\n\t\t\t\t\t\t<td style='color:blue;'>(Remove Selected)</td>\r\n\t\t\t\t\t\t<td>Remove selected Bouquets, this option will keep all packages and remove the new ones you select.</td>\r\n\t\t\t\t\t</tr>\r\n\t\t\t\t</table>\r\n\t\t\t\t\t\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t\r\n\t\t</table>\r\n\t\t<input class=\"btn btn-danger\" name=\"namesubbtn\" value=\"  " . (($totalrows > 0 ? ' Update All (' . number_format($totalrows) . ') rows Now!' : '  GO  ')) . ' " type="submit" OnClick="return confirm(\'Are you sure? this is final.\');">';
         echo "\r\n\t\t<style>\r\n\t\t\t#TableCMD tr{cursor:pointer}\r\n\t\t</style>\r\n\t\t<script>\r\n\t\t\$(document).ready(function(){\r\n\t\t\t\r\n\t\t\t\r\n\t\t\t\$(\"#checkAll\").change(function () {\r\n\t\t\t\t\$(\"#BQ_CHECK_BOXES input:checkbox\").prop('checked', \$(this).prop(\"checked\"));\r\n\t\t\t});\r\n\t\t});\r\n\t\t</script>";
     }
@@ -233,18 +233,18 @@ class Bouquets_resel_AppAdmin
         $bouquets_post_array = $intro->input->post('bouquets');
         if( !is_array($bouquets_post_array) ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Please choose bouquets', 'danger');
+            echo render_alert('Please choose bouquets', 'danger');
             exit();
         }
         if( !is_array($all_ids) ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Please choose codes', 'danger');
+            echo render_alert('Please choose codes', 'danger');
             exit();
         }
         $bouquets_str = implode(',', $bouquets_post_array);
         if( $bouquetsOptions == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Please choose Replace or Add or Remove bouquets', 'danger');
+            echo render_alert('Please choose Replace or Add or Remove bouquets', 'danger');
             exit();
         }
         $num = $num2 = 0;
@@ -278,7 +278,7 @@ class Bouquets_resel_AppAdmin
             $num2 += $intro->db->affected_rows;
         }
         $xtream = ', Xtream Affected rows (' . $num2 . ') ';
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Affected Rows = (' . $num . ') ' . $xtream, 'success');
+        echo render_alert('Affected Rows = (' . $num . ') ' . $xtream, 'success');
     }
     public function sqlCMD($qry, $totalrows = 0)
     {
@@ -302,13 +302,13 @@ class Bouquets_resel_AppAdmin
         $bouquets_post_array = $intro->input->post('bouquets');
         if( !is_array($bouquets_post_array) ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Please choose bouquets', 'danger');
+            echo render_alert('Please choose bouquets', 'danger');
             exit();
         }
         $bouquets_str = implode(',', $bouquets_post_array);
         if( $bouquetsOptions == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Please choose Replace or Add or Remove bouquets', 'danger');
+            echo render_alert('Please choose Replace or Add or Remove bouquets', 'danger');
             exit();
         }
         $qry = $_POST['qry'];
@@ -343,6 +343,6 @@ class Bouquets_resel_AppAdmin
             $num2 += $intro->db->affected_rows;
         }
         $xtream = ' Xtream Affected rows (' . $num2 . ') ';
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232(' Affected Code Rows = (' . $num . ') ' . $xtream . ' ', 'success');
+        echo render_alert(' Affected Code Rows = (' . $num . ') ' . $xtream . ' ', 'success');
     }
 }

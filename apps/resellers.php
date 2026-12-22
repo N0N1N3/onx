@@ -113,13 +113,13 @@ class Resellers_AppAdmin
         $base = $this->appname;
         $policy = policy($adminid, $base . '.php');
         echo $policy;
-        echo "<div class=\"app_nav\">\n\t\t <a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . (' icon-users" href="' . $this->base . '/index"> ') . _ADMIN_NAME_TITLE . "</a> \n\t\t <a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Form') . (' icon-plus" href="' . $this->base . '/Form?t=add"> ') . _ADMIN_ADD . '</a> ';
+        echo "<div class=\"app_nav\">\n\t\t <a class=\"btn btn-" . action_button_class('index') . (' icon-users" href="' . $this->base . '/index"> ') . _ADMIN_NAME_TITLE . "</a> \n\t\t <a class=\"btn btn-" . action_button_class('Form') . (' icon-plus" href="' . $this->base . '/Form?t=add"> ') . _ADMIN_ADD . '</a> ';
         if( $this->admin['level'] == 1 ) 
         {
-            echo '<a class="btn btn-' . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Groups') . (' icon-list" href="' . $this->base . '/Groups?t=add"> Groups </a> ');
-            echo '<a class="btn btn-' . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('ImportRegUsers') . (' icon-upload" href="' . $this->base . '/ImportRegUsers"> Import Reseller </a> ');
-            echo '<a class="btn btn-' . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('copybq') . (' icon-doc" href="' . $this->base . '/copybq"> Copy Bouquets  </a> ');
-            echo '<a class="btn btn-' . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('UpdateBalance') . (' icon-bug" href="' . $this->base . '/UpdateBalance"> Update Balance </a> ');
+            echo '<a class="btn btn-' . action_button_class('Groups') . (' icon-list" href="' . $this->base . '/Groups?t=add"> Groups </a> ');
+            echo '<a class="btn btn-' . action_button_class('ImportRegUsers') . (' icon-upload" href="' . $this->base . '/ImportRegUsers"> Import Reseller </a> ');
+            echo '<a class="btn btn-' . action_button_class('copybq') . (' icon-doc" href="' . $this->base . '/copybq"> Copy Bouquets  </a> ');
+            echo '<a class="btn btn-' . action_button_class('UpdateBalance') . (' icon-bug" href="' . $this->base . '/UpdateBalance"> Update Balance </a> ');
         }
         echo "\n\t\t</div>";
     }
@@ -160,10 +160,10 @@ class Resellers_AppAdmin
         global $intro;
         global $array;
         global $options;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('', 'success');
+        echo panel_open('', 'success');
         $this->nav();
         _obf_0D29240218250E143407102A213F0D2D3907013C1A3F22();
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function index()
     {
@@ -232,8 +232,8 @@ class Resellers_AppAdmin
         $resultnumm = $intro->db->query('SELECT adminid FROM ' . PREFIX . ('_admin WHERE true ' . $this->qry_admin . ' ' . $qry));
         $totrows = mysqli_num_rows($result);
         $totalrows = mysqli_num_rows($resultnumm);
-        echo _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22(_ADMIN_CURRENT . (' (' . $totalrows . ')'), 'info');
+        echo take_flash_message();
+        echo panel_open(_ADMIN_CURRENT . (' (' . $totalrows . ')'), 'info');
         echo '<form action="' . $this->base . "/index\" method=\"post\">\n\t\t<input type=\"text\" name=\"resel_name\" value=\"" . $resel_name . "\" placeholder=\"Name\" size=\"15\">\n\t\t<input type=\"text\" name=\"user\" value=\"" . $user . "\" placeholder=\"Username\" size=\"15\">\n\t\t<input type=\"hidden\" name=\"maa\" value=\"Main\"> user * for search\n\t\t<input value=\" Search \" type=\"submit\">\n\t\t</form>";
         echo "<table class=\"XDataTable table table-hover table-bordered table-condensed\">\n\t\t<thead>\n\t\t<tr>\n\t\t\t<th class=\"center\"><b>ID</b></th>\n\t\t\t<th>Resellers Group</th> ";
         if( $qry != '' ) 
@@ -271,7 +271,7 @@ class Resellers_AppAdmin
             {
                 echo '<td>' . ((isset($array['admins'][$father]) ? $array['admins'][$father] : '-')) . '</td>';
             }
-            echo '<td>' . $admin_name . ' ' . $sub_a . ' ' . (($can_add_resel == 1 ? '<span class=\'icon-users\' style=\'color:#59b300;\' title=\'can add sub-resellers\'></span>' : '')) . ("</th>\n\t\t\t\t<td>" . $adm_username . "</th>\t\t\t\t\t\t\n\t\t\t\t<td class=\"c\">") . $this->groups[$group_id] . '</th>' . ('<td class="c">' . $tot_users . '</th>') . '<td class="c">' . _obf_0D10361F073B102D294032060E21400727331210083132(strtotime($lastlogin)) . ("</th>\t\t\t\t\t\t\n\t\t\t\t<td class=\"c\">" . $ipaddress . "</th>\t\t\t\t\t\t\n\t\t\t\t<td class=\"c\">" . $num_free . "</th>\t\t\t\t\t\t\n\t\t\t\t<td class=\"c\">") . number_format($balance) . '</th>';
+            echo '<td>' . $admin_name . ' ' . $sub_a . ' ' . (($can_add_resel == 1 ? '<span class=\'icon-users\' style=\'color:#59b300;\' title=\'can add sub-resellers\'></span>' : '')) . ("</th>\n\t\t\t\t<td>" . $adm_username . "</th>\t\t\t\t\t\t\n\t\t\t\t<td class=\"c\">") . $this->groups[$group_id] . '</th>' . ('<td class="c">' . $tot_users . '</th>') . '<td class="c">' . elapsed_time_label(strtotime($lastlogin)) . ("</th>\t\t\t\t\t\t\n\t\t\t\t<td class=\"c\">" . $ipaddress . "</th>\t\t\t\t\t\t\n\t\t\t\t<td class=\"c\">" . $num_free . "</th>\t\t\t\t\t\t\n\t\t\t\t<td class=\"c\">") . number_format($balance) . '</th>';
             if( $this->admin['level'] == 1 && isset($options['opt_activation_count']) && $options['opt_activation_count'] == 'yes' ) 
             {
                 echo '<td class="c"><span class="editInPlace" data-type="text" data-pk="' . $adminid . '" data-name="act_count">' . $act_count . '</span></td>';
@@ -299,8 +299,8 @@ class Resellers_AppAdmin
         echo "\n\t\t\t</tbody>\n\t\t\t</table>";
         $order = str_replace(' desc', '_desc', $order);
         $order = str_replace(' asc', '_asc', $order);
-        echo '<center>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?order=' . $order . $params, $totalrows, $rows_per_page, $page) . '</center>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo '<center>' . render_pagination($this->base . '/index?order=' . $order . $params, $totalrows, $rows_per_page, $page) . '</center>';
+        echo panel_close();
         echo "<script>\n\t\t \$(document).ready(function() {\n\t\t\t \n\t\t\t\$.fn.editable.defaults.mode = 'pop';     \n\t\t\t\$('.editInPlace').editable({\n\t\t\t\turl: '" . $this->base . "/EditInPlace?NH=1',\n\t\t\t\tsuccess: function(response) {\n\t\t\t\t}\n\t\t\t});\n\t\t\t\n\t\t\t \$(\".confirmSuspend_and_Reset\").on(\"click\", function(e) {\n\t\t\t\tvar link = this;\n\t\t\t\tvar link_tr = \$(this).closest('tr');\n\t\t\t\te.preventDefault();\n\t\t\t\t\$.confirm({\n\t\t\t\t\ttext: \"Are you sure you?\",\n\t\t\t\t\ttitle: \"Confirmation required\",\n\t\t\t\t\tconfirm: function(button) {\n\t\t\t\t\t\t\$.get( link.href +'&NH=1', function( data ) {\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\$.each(data, function(key, value) {\n\t\t\t\t\t\t\t\t  \$(\"#\"+key).html(value);\n\t\t\t\t\t\t\t});\n\t\t\t\t\t\t});\n\t\t\t\t\t\treturn false;\n\t\t\t\t\t},\n\t\t\t\t\tcancel: function(button) {\n\t\t\t\t\t},\n\t\t\t\t\tconfirmButton: \"Yes\",\n\t\t\t\t\tcancelButton: \"Cancel\",\n\t\t\t\t\tpost: true,\n\t\t\t\t\tconfirmButtonClass: \"btn-danger\",\n\t\t\t\t\tcancelButtonClass: \"btn-default\",\n\t\t\t\t\tdialogClass: \"modal-dialog modal-lg\"\n\t\t\t\t});\n\t\t\t});\n\t\t });\n\t\t </script>";
     }
     public function EditInPlace()
@@ -331,7 +331,7 @@ class Resellers_AppAdmin
         $name = $array['admins'][$the_adminid];
         if( $this->admin['adminid'] == $the_adminid ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: you can\'t suspend your account.', 'danger') );
+            exit( render_alert('Error: you can\'t suspend your account.', 'danger') );
         }
         if( $this->admin['level'] != 1 ) 
         {
@@ -341,7 +341,7 @@ class Resellers_AppAdmin
         $row = $intro->db->fetch_assoc($sql);
         if( !$row ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: you can\'t suspend this reseller.', 'danger') );
+            exit( render_alert('Error: you can\'t suspend this reseller.', 'danger') );
         }
         $this->nav();
         if( $action == 'sus' ) 
@@ -362,7 +362,7 @@ class Resellers_AppAdmin
             $panel = 'success';
             $on_off = 'off';
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22($txt . ' Reseller: ' . $name, $panel);
+        echo panel_open($txt . ' Reseller: ' . $name, $panel);
         $tot = 0;
         $tot += ($num_users = $intro->db->dcount('id', 'users', 'member_id=' . $the_adminid . ' AND is_mag=0 AND is_e2=0 AND is_code=0'));
         $tot += ($num_mag = $intro->db->dcount('id', 'users', 'member_id=' . $the_adminid . ' AND is_mag=1'));
@@ -378,7 +378,7 @@ class Resellers_AppAdmin
             echo '<a href="' . $this->base . '/doSuspend?id=' . $the_adminid . '&amp;action=resel_and_sub&sus=' . $on_off . '" class=\'btn btn-' . $btn1 . "' \n\t\t\t\t\tOnClick=\"return confirm('Are you Sure?');\">\n\t\t\t\t\t" . $txt . ' (' . $name . ') and his Sub-Resellers! </a> ';
             echo '<a href="' . $this->base . '/doSuspend?id=' . $the_adminid . '&amp;action=all&sus=' . $on_off . '" class=\'btn btn-' . $btn1 . "' \n\t\t\t\t\tOnClick=\"return confirm('Are you Sure?');\">\n\t\t\t\t\t" . $txt . ' reseller (' . $name . ') and All his accounts !!!.</a>';
         }
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function doSuspend()
     {
@@ -390,7 +390,7 @@ class Resellers_AppAdmin
         $qry = '';
         if( $this->admin['adminid'] == $the_adminid ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: you can\'t suspend your account.', 'danger') );
+            exit( render_alert('Error: you can\'t suspend your account.', 'danger') );
         }
         if( $this->admin['level'] != 1 ) 
         {
@@ -400,7 +400,7 @@ class Resellers_AppAdmin
         $row = $intro->db->fetch_assoc($sql);
         if( !$row ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: you can\'t suspend this reseller.', 'danger') );
+            exit( render_alert('Error: you can\'t suspend this reseller.', 'danger') );
         }
         $name = $array['admins'][$adminid];
         $un = '';
@@ -424,7 +424,7 @@ class Resellers_AppAdmin
         if( $action == 'resel_only' ) 
         {
             $sql = $intro->db->query('UPDATE ' . PREFIX . ('_admin SET suspend=' . $suspend . ' WHERE adminid=' . $adminid . ' AND level!=1 ' . $qry . ';'));
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Reseller: ' . $name . ' <b>' . $un . 'suspended!</b>');
+            set_flash_message('Reseller: ' . $name . ' <b>' . $un . 'suspended!</b>');
         }
         else if( $action == 'resel_and_sub' || $action == 'all' ) 
         {
@@ -433,7 +433,7 @@ class Resellers_AppAdmin
             {
                 $sql = $intro->db->query('UPDATE ' . PREFIX . ('_admin SET suspend=' . $suspend . '  WHERE level!=1 AND (father=' . $adminid . ' OR main_father=' . $adminid . ') ;'));
             }
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Reseller: ' . $name . ' <b>' . $un . 'suspended</b> along with his Sub-Resellers.!');
+            set_flash_message('Reseller: ' . $name . ' <b>' . $un . 'suspended</b> along with his Sub-Resellers.!');
         }
         if( $action == 'all' ) 
         {
@@ -441,9 +441,9 @@ class Resellers_AppAdmin
             {
                 $sql = $intro->db->query('UPDATE `users` SET admin_enabled=' . $admin_enabled . '  WHERE member_id=' . $adminid . ' ' . ' OR member_id in (select adminid from ' . PREFIX . ('_admin WHERE level!=1 AND (father=' . $adminid . ' OR main_father=' . $adminid . ') );'));
             }
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('Reseller: ' . $name . ' <b>' . $un . 'suspended</b> along with his Sub-Resellers and all accounts.!');
+            set_flash_message('Reseller: ' . $name . ' <b>' . $un . 'suspended</b> along with his Sub-Resellers and all accounts.!');
         }
-        echo _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911();
+        echo take_flash_message();
     }
     public function Groups()
     {
@@ -489,12 +489,12 @@ class Resellers_AppAdmin
         {
             extract($myrow);
             $i++;
-            echo "\n\t\t\t<tr class=\"" . _obf_0D0E3B292A301E3D17315C402B08361326052C04400E22($i) . ("\">\n\t\t\t\t<td class=\"c\">" . $g_id . "</td>\n\t\t\t\t<td><span class=\"editableGroup\" data-type=\"text\" data-pk=\"" . $g_id . '" data-name="g_name">') . $g_name . ("</span></th>\n\n\t\t\t\t<td class=\"center\"> \n\t\t\t\t\n\t\t\t\t<!--\n\t\t\t\t\t<a class=\"btn btn-danger p_del intro_ui_del\" href=\"" . $this->base . '/Del?g_id=' . $g_id . '"  title="') . $intro->lang['del'] . "\"><i class=\"icon-cancel-circled2\"></i></a>\n\t\t\t\t-->\n\t\t\t\t</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr class=\"" . row_parity_class($i) . ("\">\n\t\t\t\t<td class=\"c\">" . $g_id . "</td>\n\t\t\t\t<td><span class=\"editableGroup\" data-type=\"text\" data-pk=\"" . $g_id . '" data-name="g_name">') . $g_name . ("</span></th>\n\n\t\t\t\t<td class=\"center\"> \n\t\t\t\t\n\t\t\t\t<!--\n\t\t\t\t\t<a class=\"btn btn-danger p_del intro_ui_del\" href=\"" . $this->base . '/Del?g_id=' . $g_id . '"  title="') . $intro->lang['del'] . "\"><i class=\"icon-cancel-circled2\"></i></a>\n\t\t\t\t-->\n\t\t\t\t</td>\n\t\t\t</tr>";
         }
         echo "\n\t\t</tbody>\n\t\t</table>";
         $order = str_replace(' desc', '_desc', $order);
         $order = str_replace(' asc', '_asc', $order);
-        echo '<center>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?search_txt=' . $search_txt . '&order=' . $order, $totalrows, $rows_per_page, $page) . '</center>';
+        echo '<center>' . render_pagination($this->base . '/index?search_txt=' . $search_txt . '&order=' . $order, $totalrows, $rows_per_page, $page) . '</center>';
         echo '</fieldset>';
         echo "<script>\n\t\t\$.fn.editable.defaults.mode = 'inline';     \n\t\t\$('.editableGroup').editable({\n\t\t\turl: '" . $this->base . "/EditInPlaceGroup?NH=1',\n\t\t\tsuccess: function(response) {\n\t\t\talert(response);\n\t\t\t}\n\t\t});\n\t\t</script>";
     }
@@ -615,7 +615,7 @@ class Resellers_AppAdmin
                 6
             ]) ) 
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h3>Danger! you tried to edit admin.</h3>', 'danger');
+                echo render_alert('<h3>Danger! you tried to edit admin.</h3>', 'danger');
                 exit();
             }
             if( $this->admin['level'] == 6 ) 
@@ -630,11 +630,11 @@ class Resellers_AppAdmin
             }
             if( !$row ) 
             {
-                exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: you can\'t edit this reseller.', 'danger') );
+                exit( render_alert('Error: you can\'t edit this reseller.', 'danger') );
             }
             if( $this->admin['level'] != 1 && $this->admin['adminid'] == $the_adminid ) 
             {
-                exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: you can\'t edit your account, please contact admin.', 'danger') );
+                exit( render_alert('Error: you can\'t edit your account, please contact admin.', 'danger') );
             }
             $info_text = 'Edit Reseller ID: <b>' . $adminid . '</b>';
             $info_icon = $this->img_path . '/icons/edit_24.png';
@@ -676,7 +676,7 @@ class Resellers_AppAdmin
         }
         if( is_array($error) && count($error) > 0 ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Please fix the flowing errors', 'danger');
+            echo render_alert('Please fix the flowing errors', 'danger');
             echo '<ul>';
             foreach( $error as $k => $v ) 
             {
@@ -714,56 +714,56 @@ class Resellers_AppAdmin
             {
                 echo '<option value="' . $r['group_id'] . '" ' . (($r['group_id'] == $member_group_id ? 'selected' : '')) . (' style="color:' . $r['group_color'] . '">' . $r['group_name'] . ' </option>');
             }
-            echo "</select>\n\t\t\t\t\n\t\t\t\t\tSet for all sub-resellers? " . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('set_group_for_all', 0, 1, 'Yes', 'No', 'primary') . "\n\t\t\t\t\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Package Override:</td>\n\t\t\t\t<td id=\"OverridePackages\">";
+            echo "</select>\n\t\t\t\t\n\t\t\t\t\tSet for all sub-resellers? " . render_checkbox('set_group_for_all', 0, 1, 'Yes', 'No', 'primary') . "\n\t\t\t\t\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Package Override:</td>\n\t\t\t\t<td id=\"OverridePackages\">";
             $this->OverridePackages($t, $member_group_id, $packages);
             echo "</td>\n\t\t\t</tr>";
         }
         echo "\n\t\t\t<tr>\n\t\t\t\t<th colspan=2>Service :</th>\n\t\t\t</tr>";
         if( $this->admin['level'] == 1 || $this->adminRow['can_add_resel'] == 1 ) 
         {
-            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Add Sub-Resellers? : </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_add_resel', $can_add_resel, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Add Sub-Resellers? : </td>\n\t\t\t\t<td>" . render_checkbox('can_add_resel', $can_add_resel, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['can_add_codes'] == 1 ) 
         {
-            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Add Codes : </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_add_codes', $can_add_codes, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Add Codes : </td>\n\t\t\t\t<td>" . render_checkbox('can_add_codes', $can_add_codes, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['can_add_mac'] == 1 ) 
         {
-            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Add Codes By MAC <span class='icon-maxcdn'></span>: </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_add_mac', $can_add_mac, 1, 'Yes ', 'No', '') . "</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Add Codes By MAC <span class='icon-maxcdn'></span>: </td>\n\t\t\t\t<td>" . render_checkbox('can_add_mac', $can_add_mac, 1, 'Yes ', 'No', '') . "</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['can_add_sn'] == 1 ) 
         {
-            echo "\t\n\t\t\t<tr>\n\t\t\t\t<td>Add Codes By Serial <span class='icon-barcode'></span>: </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_add_sn', $can_add_sn, 1, 'Yes ', 'No', '') . "</td>\n\t\t\t</tr>";
+            echo "\t\n\t\t\t<tr>\n\t\t\t\t<td>Add Codes By Serial <span class='icon-barcode'></span>: </td>\n\t\t\t\t<td>" . render_checkbox('can_add_sn', $can_add_sn, 1, 'Yes ', 'No', '') . "</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['can_add_users'] == 1 ) 
         {
-            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Add Users : </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_add_users', $can_add_users, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Add Users : </td>\n\t\t\t\t<td>" . render_checkbox('can_add_users', $can_add_users, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['can_add_mag'] == 1 ) 
         {
-            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Add MAG : </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_add_mag', $can_add_mag, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Add MAG : </td>\n\t\t\t\t<td>" . render_checkbox('can_add_mag', $can_add_mag, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['can_add_e2'] == 1 ) 
         {
-            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Add Engima2 : </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_add_e2', $can_add_e2, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Add Engima2 : </td>\n\t\t\t\t<td>" . render_checkbox('can_add_e2', $can_add_e2, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 ) 
         {
-            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Set Country : </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_set_country', $can_set_country, 1, 'Yes', 'No', 'primary') . " \n\t\t\t\t(Enable/Disable Override General Country Restriction)</td>\n\t\t\t</tr>";
-            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Set Passwords : </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_set_pass', $can_set_pass, 1, 'Yes', 'No', 'primary') . "\n\t\t\t\t\t(Enable Resller to set password for created users) </td>\n\t\t\t</tr>";
-            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Set MAC Options for Code : </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_set_mac_opt', $can_set_mac_opt, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Set Country : </td>\n\t\t\t\t<td>" . render_checkbox('can_set_country', $can_set_country, 1, 'Yes', 'No', 'primary') . " \n\t\t\t\t(Enable/Disable Override General Country Restriction)</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Set Passwords : </td>\n\t\t\t\t<td>" . render_checkbox('can_set_pass', $can_set_pass, 1, 'Yes', 'No', 'primary') . "\n\t\t\t\t\t(Enable Resller to set password for created users) </td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Set MAC Options for Code : </td>\n\t\t\t\t<td>" . render_checkbox('can_set_mac_opt', $can_set_mac_opt, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['can_m3u'] == 1 ) 
         {
-            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Download <span class='label label-success icon-download'>m3u</span> file <strong>(for Codes only)</strong>: </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_m3u', $can_m3u, 1, 'Yes ', 'No', 'success') . "</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Download <span class='label label-success icon-download'>m3u</span> file <strong>(for Codes only)</strong>: </td>\n\t\t\t\t<td>" . render_checkbox('can_m3u', $can_m3u, 1, 'Yes ', 'No', 'success') . "</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['can_m3u_mag'] == 1 ) 
         {
-            echo "\n\t\t\t<tr>\n\t\t\t\t<td>MAG: Download <span class='label label-success icon-download'>m3u</span> file <strong>(for MAG only)</strong>: </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_m3u_mag', $can_m3u_mag, 1, 'Yes ', 'No', 'success') . "</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr>\n\t\t\t\t<td>MAG: Download <span class='label label-success icon-download'>m3u</span> file <strong>(for MAG only)</strong>: </td>\n\t\t\t\t<td>" . render_checkbox('can_m3u_mag', $can_m3u_mag, 1, 'Yes ', 'No', 'success') . "</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['can_delete'] == 1 ) 
         {
-            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Allow <span class='label label-danger icon-trash'>Delete</span> Codes/Users/MAG: </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_delete', $can_delete, 1, 'Yes ', 'No', 'danger') . "</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr>\n\t\t\t\t<td>Allow <span class='label label-danger icon-trash'>Delete</span> Codes/Users/MAG: </td>\n\t\t\t\t<td>" . render_checkbox('can_delete', $can_delete, 1, 'Yes ', 'No', 'danger') . "</td>\n\t\t\t</tr>";
         }
         echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<th colspan=2>Service Price :</th>\n\t\t\t</tr>\t\n\t\t\t<tr>\n\t\t\t\t<td>Total free Codes/Users/MAG : </td>\n\t\t\t\t<td><input type=\"text\" name=\"num_free\" value=\"" . $num_free . "\" size=\"10\"> \n\t\t\t\t\t " . (($this->admin['level'] == 1 ? '-1 = Unlimited' : ' MAX = ' . $this->adminRow['num_free'])) . ' ' . $this->error('num_free') . "\n\t\t\t\t\t<div id=\"num_free_err_msg\" class=\"label label-danger\"></div></td>\n\t\t\t</tr>";
         if( $this->admin['level'] == 1 ) 
@@ -772,50 +772,50 @@ class Resellers_AppAdmin
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['postpaid'] == 1 ) 
         {
-            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td> Postpaid : </td>\n\t\t\t\t<td> " . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('postpaid', $postpaid, 1, 'Yes', 'No', 'primary') . " (Reseller will pay later. He can add codes/users with Zero balance.)</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td> Postpaid : </td>\n\t\t\t\t<td> " . render_checkbox('postpaid', $postpaid, 1, 'Yes', 'No', 'primary') . " (Reseller will pay later. He can add codes/users with Zero balance.)</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 ) 
         {
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['can_add_free_1'] == 1 ) 
         {
-            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td> Free 1 days : </td>\n\t\t\t\t<td> " . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_add_free_1', $can_add_free_1, 1, 'Yes', 'No', 'primary') . " </td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td> Free 1 days : </td>\n\t\t\t\t<td> " . render_checkbox('can_add_free_1', $can_add_free_1, 1, 'Yes', 'No', 'primary') . " </td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['can_add_free_3'] == 1 ) 
         {
-            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td> Free 3 days : </td>\n\t\t\t\t<td> " . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_add_free_3', $can_add_free_3, 1, 'Yes', 'No', 'primary') . " </td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td> Free 3 days : </td>\n\t\t\t\t<td> " . render_checkbox('can_add_free_3', $can_add_free_3, 1, 'Yes', 'No', 'primary') . " </td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['can_add_free_7'] == 1 ) 
         {
-            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td> Free 7 days : </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_add_free_7', $can_add_free_7, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td> Free 7 days : </td>\n\t\t\t\t<td>" . render_checkbox('can_add_free_7', $can_add_free_7, 1, 'Yes', 'No', 'primary') . "</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['can_add_free_10'] == 1 ) 
         {
-            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td> Free 10 days : </td>\n\t\t\t\t<td> " . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_add_free_10', $can_add_free_10, 1, 'Yes', 'No', 'primary') . " </td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td> Free 10 days : </td>\n\t\t\t\t<td> " . render_checkbox('can_add_free_10', $can_add_free_10, 1, 'Yes', 'No', 'primary') . " </td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['cost_1_enabled'] == 1 ) 
         {
-            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td> 1 Month | Cost: </td>\n\t\t\t\t<td>\n\t\t\t\t\t<input type=\"text\" name=\"cost_1\" value=\"" . $cost_1 . '" size="15"> ' . $this->error('cost_1') . "\n\t\t\t\t\t" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('cost_1_enabled', $cost_1_enabled, 1, 'Enabled ', 'Disabled', 'info') . "\n\t\t\t\t</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td> 1 Month | Cost: </td>\n\t\t\t\t<td>\n\t\t\t\t\t<input type=\"text\" name=\"cost_1\" value=\"" . $cost_1 . '" size="15"> ' . $this->error('cost_1') . "\n\t\t\t\t\t" . render_checkbox('cost_1_enabled', $cost_1_enabled, 1, 'Enabled ', 'Disabled', 'info') . "\n\t\t\t\t</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['cost_3_enabled'] == 1 ) 
         {
-            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td>3 Months | Cost: </td>\n\t\t\t\t<td>\n\t\t\t\t\t<input type=\"text\" name=\"cost_3\" value=\"" . $cost_3 . '" size="15"> ' . $this->error('cost_3') . "\n\t\t\t\t\t" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('cost_3_enabled', $cost_3_enabled, 1, 'Enabled ', 'Disabled', 'info') . "\n\t\t\t\t</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td>3 Months | Cost: </td>\n\t\t\t\t<td>\n\t\t\t\t\t<input type=\"text\" name=\"cost_3\" value=\"" . $cost_3 . '" size="15"> ' . $this->error('cost_3') . "\n\t\t\t\t\t" . render_checkbox('cost_3_enabled', $cost_3_enabled, 1, 'Enabled ', 'Disabled', 'info') . "\n\t\t\t\t</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['cost_6_enabled'] == 1 ) 
         {
-            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td>6 Months |  Cost: </td>\n\t\t\t\t<td>\n\t\t\t\t\t<input type=\"text\" name=\"cost_6\" value=\"" . $cost_6 . '" size="15"> ' . $this->error('cost_6') . "\n\t\t\t\t\t" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('cost_6_enabled', $cost_6_enabled, 1, 'Enabled ', 'Disabled', 'info') . "\n\t\t\t\t</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td>6 Months |  Cost: </td>\n\t\t\t\t<td>\n\t\t\t\t\t<input type=\"text\" name=\"cost_6\" value=\"" . $cost_6 . '" size="15"> ' . $this->error('cost_6') . "\n\t\t\t\t\t" . render_checkbox('cost_6_enabled', $cost_6_enabled, 1, 'Enabled ', 'Disabled', 'info') . "\n\t\t\t\t</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['cost_12_enabled'] == 1 ) 
         {
-            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td>12 Months | Cost: </td>\n\t\t\t\t<td>\n\t\t\t\t\t<input type=\"text\" name=\"cost_12\" value=\"" . $cost_12 . '" size="15"> ' . $this->error('cost_12') . "\n\t\t\t\t\t" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('cost_12_enabled', $cost_12_enabled, 1, 'Enabled ', 'Disabled', 'info') . "\n\t\t\t\t</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td>12 Months | Cost: </td>\n\t\t\t\t<td>\n\t\t\t\t\t<input type=\"text\" name=\"cost_12\" value=\"" . $cost_12 . '" size="15"> ' . $this->error('cost_12') . "\n\t\t\t\t\t" . render_checkbox('cost_12_enabled', $cost_12_enabled, 1, 'Enabled ', 'Disabled', 'info') . "\n\t\t\t\t</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['cost_24_enabled'] == 1 ) 
         {
-            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td>2 Years | Cost: </td>\n\t\t\t\t<td>\n\t\t\t\t\t<input type=\"text\" name=\"cost_24\" value=\"" . $cost_24 . '" size="15"> ' . $this->error('cost_24') . "\n\t\t\t\t\t" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('cost_24_enabled', $cost_24_enabled, 1, 'Enabled ', 'Disabled', 'info') . "\n\t\t\t\t</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td>2 Years | Cost: </td>\n\t\t\t\t<td>\n\t\t\t\t\t<input type=\"text\" name=\"cost_24\" value=\"" . $cost_24 . '" size="15"> ' . $this->error('cost_24') . "\n\t\t\t\t\t" . render_checkbox('cost_24_enabled', $cost_24_enabled, 1, 'Enabled ', 'Disabled', 'info') . "\n\t\t\t\t</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['cost_36_enabled'] == 1 ) 
         {
-            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td>3 Years | Cost: </td>\n\t\t\t\t<td>\n\t\t\t\t\t<input type=\"text\" name=\"cost_36\" value=\"" . $cost_36 . '" size="15"> ' . $this->error('cost_36') . "\n\t\t\t\t\t" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('cost_36_enabled', $cost_36_enabled, 1, 'Enabled ', 'Disabled', 'info') . "\n\t\t\t\t</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td>3 Years | Cost: </td>\n\t\t\t\t<td>\n\t\t\t\t\t<input type=\"text\" name=\"cost_36\" value=\"" . $cost_36 . '" size="15"> ' . $this->error('cost_36') . "\n\t\t\t\t\t" . render_checkbox('cost_36_enabled', $cost_36_enabled, 1, 'Enabled ', 'Disabled', 'info') . "\n\t\t\t\t</td>\n\t\t\t</tr>";
         }
         echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<th colspan=2>Other Options:</th>\n\t\t\t</tr>";
         if( $this->admin['level'] == 1 && isset($options['opt_activation_count']) && $options['opt_activation_count'] == 'yes' ) 
@@ -824,11 +824,11 @@ class Resellers_AppAdmin
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['can_add_free'] == 1 ) 
         {
-            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td>Allow <span class='label label-primary icon-plus'>add</span> Free Codes/Users/MAG: </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_add_free', $can_add_free, 1, 'Yes ', 'No', 'primary') . "</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td>Allow <span class='label label-primary icon-plus'>add</span> Free Codes/Users/MAG: </td>\n\t\t\t\t<td>" . render_checkbox('can_add_free', $can_add_free, 1, 'Yes ', 'No', 'primary') . "</td>\n\t\t\t</tr>";
         }
         if( $this->admin['level'] == 1 || $this->admin['level'] == 6 && $this->adminRow['can_change'] == 1 ) 
         {
-            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td>Allow <span class='label label-info icon-edit'>Change/Edit</span> Codes/Users/MAG: </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('can_change', $can_change, 1, 'Yes ', 'No', 'info') . "</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr class='old'>\n\t\t\t\t<td>Allow <span class='label label-info icon-edit'>Change/Edit</span> Codes/Users/MAG: </td>\n\t\t\t\t<td>" . render_checkbox('can_change', $can_change, 1, 'Yes ', 'No', 'info') . "</td>\n\t\t\t</tr>";
         }
         $all = '';
         if( $this->admin['level'] == 1 ) 
@@ -846,7 +846,7 @@ class Resellers_AppAdmin
         echo "\n\t\t\t\n\t\t\t<tr>\n\t\t\t\t<td>Allowed IPs :</td>\n\t\t\t\t<td>\n\t\t\t\tIf you put here the IPs of reseller, he will only allowed to login from these IPs. <br>\n\t\t\t\tEnter each IP in a separate line. \n\t\t\t\t<textarea name=\"allowed_ips\" class=\"form-control\" style='width:100%;height:70px;'>" . $allowed_ips . "</textarea></td>\n\t\t\t</tr>\n\t\t\t\n\t\t\t<tr>\n\t\t\t\t<td>Message to Reseller:\n\t\t\t\t\t<!--<script src=\"https://code.jquery.com/jquery-3.2.1.slim.min.js\"></script>-->\n\t\t\t\t\t<link href=\"https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.12/summernote-lite.css\" rel=\"stylesheet\">\n\t\t\t\t\t<script src=\"https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.12/summernote-lite.js\"></script>\n\t\t\t\t</td>\n\t\t\t\t<td><textarea id='msg_welcome' name=\"msg_welcome\" class=\"form-control\" style='width:100%;height:80px;'>" . $msg_welcome . "</textarea>\n\t\t\t\t\t<script>\n\t\t\t\t\t  \$('#msg_welcome').summernote({\n\t\t\t\t\t\tplaceholder: 'type here a message to reseller',\n\t\t\t\t\t\ttabsize: 2,\n\t\t\t\t\t\theight: 100,\n\t\t\t\t\t\ttoolbar: [\n\t\t\t\t\t\t\t['style', ['style','bold', 'italic', 'underline', 'clear']],\t\t\t\t\t\t\n\t\t\t\t\t\t\t['fontsize', ['fontsize']],\n\t\t\t\t\t\t\t['color', ['color']],\n\t\t\t\t\t\t\t['para', ['ul', 'ol', 'paragraph']],\n\t\t\t\t\t\t\t['height', ['height']],\n\t\t\t\t\t\t\t['insert', ['link']],\n\t\t\t\t\t\t\t['view', ['fullscreen', 'codeview']]\n\t\t\t\t\t\t  ]\n\t\t\t\t\t  });\n\t\t\t\t\t</script>\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Notes :</td>\n\t\t\t\t<td><textarea name=\"notes\" class=\"form-control\" style='width:100%;height:80px;'>" . $notes . "</textarea></td>\n\t\t\t</tr>";
         if( $this->admin['level'] == 1 ) 
         {
-            echo "\n\t\t\t<tr>\n\t\t\t\t<th colspan=2>Manage Movies/Series/Streams</th>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Manage Movies/Series: </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('manage_vod', $manage_vod, 1, 'Yes ', 'No', 'info') . "</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Manage Streams: </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('manage_streams', $manage_streams, 1, 'Yes ', 'No', 'info') . "</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Manage Bouquets: </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('manage_bq', $manage_bq, 1, 'Yes ', 'No', 'info') . "</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Manage Categories: </td>\n\t\t\t\t<td>" . _obf_0D0E0C021E271714230F1135191C022F35343836305C01('manage_cats', $manage_cats, 1, 'Yes ', 'No', 'info') . "</td>\n\t\t\t</tr>";
+            echo "\n\t\t\t<tr>\n\t\t\t\t<th colspan=2>Manage Movies/Series/Streams</th>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Manage Movies/Series: </td>\n\t\t\t\t<td>" . render_checkbox('manage_vod', $manage_vod, 1, 'Yes ', 'No', 'info') . "</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Manage Streams: </td>\n\t\t\t\t<td>" . render_checkbox('manage_streams', $manage_streams, 1, 'Yes ', 'No', 'info') . "</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Manage Bouquets: </td>\n\t\t\t\t<td>" . render_checkbox('manage_bq', $manage_bq, 1, 'Yes ', 'No', 'info') . "</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Manage Categories: </td>\n\t\t\t\t<td>" . render_checkbox('manage_cats', $manage_cats, 1, 'Yes ', 'No', 'info') . "</td>\n\t\t\t</tr>";
         }
         echo "\n\t\t\t<tr>\n\t\t\t<td class=\"center\" colspan=\"2\">\n\t\t\t\t<input type=\"hidden\" name=\"old_group_id\"  value=\"" . $group_id . "\">\n\t\t\t\t<input type=\"hidden\" name=\"maa\"  value=\"" . $action . "\">\n\t\t\t\t<input type=\"hidden\" name=\"t\"  value=\"" . $t . "\">\n\t\t\t\t<input type=\"hidden\" name=\"the_adminid\"  value=\"" . $the_adminid . "\">\n\t\t\t\t<input class=" . $class . ' id=\'btnAddEditAdmin\' type="submit" value=" ' . $btn_submit . " \" name=\"B1\">\t\t\t\t\n\t\t\t</td>\n\t\t</tr>\n\t\t</table>\n\t\t</form>\n\t\t</fieldset>\n\t\t<br/><br/><br/>";
         $js = '';
@@ -1033,8 +1033,8 @@ class Resellers_AppAdmin
         $data['cost_36_enabled'] = intval($intro->input->post('cost_36_enabled'));
         $data['num_free'] = intval($intro->input->post('num_free'));
         $data['act_count'] = intval($intro->input->post('act_count'));
-        $data['notes'] = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('notes'), '{ar}\n ');
-        $data['allowed_ips'] = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('allowed_ips'), '.\n');
+        $data['notes'] = filter_alphanumeric($intro->input->post('notes'), '{ar}\n ');
+        $data['allowed_ips'] = filter_alphanumeric($intro->input->post('allowed_ips'), '.\n');
         $data['msg_welcome'] = strip_tags($intro->input->post('msg_welcome'), '<h1><h2><h3><h4><p><a><b><i><span><div>');
         if( $this->admin['level'] == 6 ) 
         {
@@ -1115,7 +1115,7 @@ class Resellers_AppAdmin
         {
             $rOverride = [];
         }
-        $AllPkgs = _obf_0D1D0D3E131403283E0110300F230D3D195B38065B3711($member_group_id);
+        $AllPkgs = packages_by_member_group($member_group_id);
         if( count($AllPkgs) == 0 ) 
         {
             return null;
@@ -1380,8 +1380,8 @@ class Resellers_AppAdmin
         {
             unset($data['father']);
         }
-        $data['notes'] = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('notes'), '{ar}\n ');
-        $data['allowed_ips'] = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($intro->input->post('allowed_ips'), '.\n');
+        $data['notes'] = filter_alphanumeric($intro->input->post('notes'), '{ar}\n ');
+        $data['allowed_ips'] = filter_alphanumeric($intro->input->post('allowed_ips'), '.\n');
         $data['msg_welcome'] = strip_tags($intro->input->post('msg_welcome'), '<h1><h2><h3><h4><p><a><b><i><span><div>');
         if( $this->admin['level'] == 6 ) 
         {
@@ -1405,7 +1405,7 @@ class Resellers_AppAdmin
                 'after' => (isset($data[$key]) ? $data[$key] : '')
             ];
         }
-        _obf_0D0D330C0B172A3C08290D16362D1A5C131A1A22091222($this->appname, 'edit_resel', 'ReselID=' . $adminid . '|name=' . $admin_name . '|user=' . $adm_username . ' <hr>' . json_encode($ar));
+        log_admin_action($this->appname, 'edit_resel', 'ReselID=' . $adminid . '|name=' . $admin_name . '|user=' . $adm_username . ' <hr>' . json_encode($ar));
         //_obf_0D29240218250E143407102A213F0D2D3907013C1A3F22();
         if( $this->admin['level'] == 1 ) 
         {
@@ -1442,7 +1442,7 @@ class Resellers_AppAdmin
         if( $the_adminid == $this->admin['adminid'] ) 
         {
             $this->nav();
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h3>Sorry: you can\'t delete your account.</h3>', 'danger');
+            echo render_alert('<h3>Sorry: you can\'t delete your account.</h3>', 'danger');
             exit();
         }
         $intro->db->query('DELETE FROM ' . PREFIX . ('_trans where admin=' . $the_adminid . ';'));
@@ -1466,7 +1466,7 @@ class Resellers_AppAdmin
         if( $the_adminid == $this->admin['adminid'] ) 
         {
             $this->nav();
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h3>Sorry: you can\'t delete your account.</h3>', 'danger');
+            echo render_alert('<h3>Sorry: you can\'t delete your account.</h3>', 'danger');
             exit();
         }
         if( $del == 'ok' ) 
@@ -1479,12 +1479,12 @@ class Resellers_AppAdmin
                 $intro->db->query('DELETE FROM `users` where member_id=' . $the_adminid . ';');
             }
             $intro->db->query('DELETE FROM ' . PREFIX . ('_admin WHERE adminid=\'' . $the_adminid . '\' and adminid !=1 '));
-            _obf_0D103C08311F24242D2F281F0B3E28333032320A031011('<h3>The reseller (' . $name . ') has been deleted successfully.</h3>', 'success');
+            set_flash_message('<h3>The reseller (' . $name . ') has been deleted successfully.</h3>', 'success');
             $intro->redirect($this->appname);
             exit();
         }
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Delete Reseller: ' . $name, 'danger');
+        echo panel_open('Delete Reseller: ' . $name, 'danger');
         $tot = 0;
         $tot += ($num_users = $intro->db->dcount('id', 'users', 'member_id=' . $the_adminid . ' AND is_mag=0 AND is_e2=0'));
         $tot += ($num_mag = $intro->db->dcount('id', 'users', 'member_id=' . $the_adminid . ' AND is_mag=1'));
@@ -1505,9 +1505,9 @@ class Resellers_AppAdmin
         }
         else
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("<h3>Sorry: you can't delete this reseller. <br/>\n\t\t\tPlease first delete the found records.<br/>" . $delBTN . '</h3>', 'danger');
+            echo render_alert("<h3>Sorry: you can't delete this reseller. <br/>\n\t\t\tPlease first delete the found records.<br/>" . $delBTN . '</h3>', 'danger');
         }
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function FixActCount()
     {
@@ -1566,9 +1566,9 @@ class Resellers_AppAdmin
         $resel_bouquets = $this->bq();
         if( $intro->input->get('save') == 'yes' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h3>Update Success. Please don\'t refresh page.</h3>', 'success');
+            echo render_alert('<h3>Update Success. Please don\'t refresh page.</h3>', 'success');
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Import Registered Users form Xtream Code panel', 'info');
+        echo panel_open('Import Registered Users form Xtream Code panel', 'info');
         echo '<a class="btn btn-danger icon-upload" href="' . $this->base . '/ImportRegUsers/?save=yes" OnClick="return confirm(\'Danger! Danger! Danger! Dont click this button. You will change all resellers users.\');"> Update All New Resellers </a> ';
         echo "<table class='table table-bordered table-hover table-condensed'>\n\t\t<tr>\n\t\t\t<th>ID</th>\n\t\t\t<th>username</th>\n\t\t\t<th>email</th>\n\t\t\t<th>XC Balance</th>\n\t\t\t<th>CurBal</th>\n\t\t\t<th>Sub accounts</th>\n\t\t\n\t\t\t<th>Total Users</th>\n\t\t</tr>";
         $sql = $intro->db->query('SELECT *  ,(select count(id) from users where member_id=reg.id) AS tot_member_users  ,(select count(id) from users where created_by=reg.id) AS tot_createdby_users  FROM reg_users reg where owner_id=0 order by id ASC');
@@ -1684,7 +1684,7 @@ class Resellers_AppAdmin
             echo '<td class=\'c\'>' . $tot_member_users . ' ' . (($tot_createdby_users != $tot_member_users ? '|' . $tot_createdby_users : '')) . "</td>\n\t\t\t</tr>";
         }
         echo '</table>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function doImportRegUsers()
     {
@@ -1755,32 +1755,32 @@ class Resellers_AppAdmin
                 $intro->db->query('update ' . PREFIX . ('_admin SET level=6 WHERE adminid=' . $father));
             }
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<h1>Import success. don\'t refresh page.</h1>');
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_open('<h1>Import success. don\'t refresh page.</h1>');
+        echo panel_close();
     }
     public function UpdateBalance()
     {
         global $intro;
         global $array;
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22(' Update Balance ');
+        echo panel_open(' Update Balance ');
         _obf_0D29240218250E143407102A213F0D2D3907013C1A3F22();
         $sql = $intro->db->query('SELECT adminid FROM ' . PREFIX . '_admin ');
         while( $row = $intro->db->fetch_assoc($sql) ) 
         {
             $adminid = intval($row['adminid']);
-            $bal = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($adminid);
+            $bal = calculate_admin_balance($adminid);
             $intro->db->query('UPDATE ' . PREFIX . '_admin set balance=' . floatval($bal) . (' WHERE adminid=' . $adminid . ';'));
         }
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h3>Update Success. Please wait ... </h3>');
+        echo render_alert('<h3>Update Success. Please wait ... </h3>');
         echo '<meta http-equiv = "refresh" content = "3; url = ' . $this->base . '/index" />';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function no_invoice()
     {
         global $intro;
         global $array;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('no_invoice');
+        echo panel_open('no_invoice');
         $sql = $intro->db->query('SELECT * FROM ' . PREFIX . '_admin where no_invoice=1');
         while( $row = $intro->db->fetch_assoc($sql) ) 
         {
@@ -1789,7 +1789,7 @@ class Resellers_AppAdmin
         }
         $intro->db->query('update ' . PREFIX . '_admin set no_invoice=0');
         echo 'AFF=(' . $intro->db->affected_rows . ')';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function Report()
     {
@@ -1815,15 +1815,15 @@ class Resellers_AppAdmin
         $cr = number_format($row['tot_cr']);
         $de = number_format(floatval($row['tot_de']));
         $bal = number_format(floatval($row['bal']));
-        $html = _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Balance');
+        $html = panel_open('Balance');
         $html .= ("<table class=\"table\">\n\t\t\t<tr>\n\t\t\t\t<td class='danger text-center'>Invoices : </td>\n\t\t\t\t<td  class='text-center'>" . $de . "</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td class='success text-center'>Payments : </td>\n\t\t\t\t<td class='text-center'>" . $cr . "</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td  class='success text-center'>Balance : </td>\n\t\t\t\t<td  class='text-center' style='background:#" . (($bal > 0 ? '006619' : 'ff0000')) . (';color:#ffff00\'>' . $bal . "</td>\n\t\t\t</tr>\n\t\t</table>"));
-        $html .= _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        $html .= panel_close();
         return $html;
     }
     public function codes($adminid)
     {
         global $intro;
-        $html = _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Codes');
+        $html = panel_open('Codes');
         $html .= '<table class="table">';
         $sql = $intro->db->query('SELECT period,count(*) as tot FROM ' . PREFIX . '_codes ' . (' where adminid=' . $adminid . ' GROUP BY period ORDER BY period ASC;'));
         while( $row = $intro->db->fetch_assoc($sql) ) 
@@ -1833,13 +1833,13 @@ class Resellers_AppAdmin
             $html .= ("\n\t\t\t\t<tr>\n\t\t\t\t\t<td class='success'>" . period($period) . ("</td>\n\t\t\t\t\t<td class='text-center'>" . $tot . "</td>\n\t\t\t\t</tr>"));
         }
         $html .= '</table>';
-        $html .= _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        $html .= panel_close();
         return $html;
     }
     public function codesByInput($adminid)
     {
         global $intro;
-        $html = _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Codes By Type');
+        $html = panel_open('Codes By Type');
         $html .= '<table class="table">';
         $tt = [
             'Code', 
@@ -1855,7 +1855,7 @@ class Resellers_AppAdmin
             $html .= ("\n\t\t\t\t<tr>\n\t\t\t\t\t<td class=success>" . period($period) . "</td>\n\t\t\t\t\t<td class='success'>" . $tt[$inputBy] . ("</td>\n\t\t\t\t\t<td class='text-center'>" . $tot . "</td>\n\t\t\t\t</tr>"));
         }
         $html .= '</table>';
-        $html .= _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        $html .= panel_close();
         return $html;
     }
     public function update()
@@ -1878,28 +1878,28 @@ class Resellers_AppAdmin
     public function qry()
     {
         global $intro;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22(' Qry ', 'info');
+        echo panel_open(' Qry ', 'info');
         echo '<form action="' . $this->base . "/doQry\" method=\"post\">\n\t\t<input type=\"text\" name=\"qry\" value=\"\" placeholder=\"Name\" size=\"100\">\n\t\t<br>\n\t\t<input value=\" Submit Query \" type=\"submit\">\n\t\t</form>";
     }
     public function doQry()
     {
         global $intro;
-        $html = _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('fix admind+1000');
+        $html = panel_open('fix admind+1000');
         if( $this->admin['level'] != 1 ) 
         {
             exit( 'error: no perms' );
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22(' Qry ', 'info');
+        echo panel_open(' Qry ', 'info');
         $qry = trim($intro->input->post('qry'));
         $sql = $intro->db->query((string)$qry);
         echo '<h1> ' . $qry . ' </h1>';
         echo '<h1>aff=' . $intro->db->affected_rows . '</h1>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function fix_id()
     {
         global $intro;
-        $html = _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('fix admind+1000');
+        $html = panel_open('fix admind+1000');
         if( $this->admin['level'] != 1 ) 
         {
             exit( 'error: no perms' );
@@ -1919,9 +1919,9 @@ class Resellers_AppAdmin
         global $sucsess;
         $sucsess = trim($intro->input->get('sucsess'));
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22(' Copy Bouquets from One Reseller to all ', 'info');
-        echo '<form method="POST" name="form_add"  action="' . $this->base . "/docopybq\" enctype=\"multipart/form-data\">\n\t\t\t<center><font color=green size=5>" . $sucsess . "</font></center>\n\t\t\t\n\t\t\t<table class=\"table table-striped table-hover table-bordered\">\n\t\t\t<tr>\t\n\t\t\t\t<td>Choose Reseller to Copy Bouquets from his panel to all:</td>\n\t\t\t</tr>\t\n\t\t\t<tr>\t\n\t\t\t\t<td>" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('id', 'Choose Resller to copy Bouquets from', 'solus_admin', 0, 'adminid', 'adm_username') . (' ' . $this->error('id') . "</td>\n\t\t\t</tr>\t\n\t\t\t<tr>\n\t\t\t\t<td>\n\t\t\t\t\t<button class=\"btn btn-success\" type=\"submit\">\n\t\t\t\t\t<i class=\"icon-doc\"></i> Copy Bouquets to all other resellers\n\t\t\t\t\t</button>\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t\t</table>\n\t\t\t\n\t\t\t</form>");
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_open(' Copy Bouquets from One Reseller to all ', 'info');
+        echo '<form method="POST" name="form_add"  action="' . $this->base . "/docopybq\" enctype=\"multipart/form-data\">\n\t\t\t<center><font color=green size=5>" . $sucsess . "</font></center>\n\t\t\t\n\t\t\t<table class=\"table table-striped table-hover table-bordered\">\n\t\t\t<tr>\t\n\t\t\t\t<td>Choose Reseller to Copy Bouquets from his panel to all:</td>\n\t\t\t</tr>\t\n\t\t\t<tr>\t\n\t\t\t\t<td>" . render_database_select('id', 'Choose Resller to copy Bouquets from', 'solus_admin', 0, 'adminid', 'adm_username') . (' ' . $this->error('id') . "</td>\n\t\t\t</tr>\t\n\t\t\t<tr>\n\t\t\t\t<td>\n\t\t\t\t\t<button class=\"btn btn-success\" type=\"submit\">\n\t\t\t\t\t<i class=\"icon-doc\"></i> Copy Bouquets to all other resellers\n\t\t\t\t\t</button>\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t\t</table>\n\t\t\t\n\t\t\t</form>");
+        echo panel_close();
     }
     public function docopybq()
     {
@@ -1958,10 +1958,10 @@ class Resellers_AppAdmin
         global $sucsess;
         $sucsess = trim($intro->input->get('sucsess'));
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Copy Users');
+        echo panel_open('Copy Users');
         echo '<fieldset><legend>Copy Users </legend>';
-        echo '<form method="POST" name="form_add"  action="' . $this->base . "/docopy\" enctype=\"multipart/form-data\">\n\t\t\t<center><font color=green size=5>" . $sucsess . "</font></center>\n\t\t\t<table align=\"center\" border=\"1\" width=\"100%\" id=\"table1\" cellpadding=\"2\" bordercolor=\"#C0C0C0\" class=\"table table-striped table-hover table-bordered\">\n\t\t\t<tr>\n\t\t\t\t<td>Copy users from XC</td>\n\t\t\t\t<td><center>To</center></td>\n\t\t\t\t<td>Active Code Resellers</td>\n\t\t\t</tr>\t\n\t\t\t<tr>\n\t\t\t\t<td>" . _obf_0D311A13371B215B013B112303362D1032353D2E344022('old', 'XC Members', 'reg_users', 0, 'id', 'username') . (' ' . $this->error('old') . "</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>") . _obf_0D311A13371B215B013B112303362D1032353D2E344022('new', 'Active Code resellers', 'solus_admin', 0, 'adminid', 'adm_username') . (' ' . $this->error('new') . "</td>\n\t\t\t</tr>\t\n\t\t\t<tr>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td><input type=\"hidden\" name=\"app_name\"  value=\"" . $this->base . "/docopy\">\n\t\t\t\t\t<button class=\"btn btn-success\" type=\"submit\" name=\"app_action\" value=\"docopy\">\n\t\t\t\t\t<i class=\"icon-plus-squared\"></i> Save\n\t\t\t\t\t</button>\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t\t</table>\n\t\t\t</form>");
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo '<form method="POST" name="form_add"  action="' . $this->base . "/docopy\" enctype=\"multipart/form-data\">\n\t\t\t<center><font color=green size=5>" . $sucsess . "</font></center>\n\t\t\t<table align=\"center\" border=\"1\" width=\"100%\" id=\"table1\" cellpadding=\"2\" bordercolor=\"#C0C0C0\" class=\"table table-striped table-hover table-bordered\">\n\t\t\t<tr>\n\t\t\t\t<td>Copy users from XC</td>\n\t\t\t\t<td><center>To</center></td>\n\t\t\t\t<td>Active Code Resellers</td>\n\t\t\t</tr>\t\n\t\t\t<tr>\n\t\t\t\t<td>" . render_database_select('old', 'XC Members', 'reg_users', 0, 'id', 'username') . (' ' . $this->error('old') . "</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>") . render_database_select('new', 'Active Code resellers', 'solus_admin', 0, 'adminid', 'adm_username') . (' ' . $this->error('new') . "</td>\n\t\t\t</tr>\t\n\t\t\t<tr>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td><input type=\"hidden\" name=\"app_name\"  value=\"" . $this->base . "/docopy\">\n\t\t\t\t\t<button class=\"btn btn-success\" type=\"submit\" name=\"app_action\" value=\"docopy\">\n\t\t\t\t\t<i class=\"icon-plus-squared\"></i> Save\n\t\t\t\t\t</button>\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t\t</table>\n\t\t\t</form>");
+        echo panel_close();
     }
     public function docopy()
     {
@@ -1990,7 +1990,7 @@ class Resellers_AppAdmin
     {
         global $intro;
         global $error;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Import Credit');
+        echo panel_open('Import Credit');
         $sql = $intro->db->query('SELECT * FROM `reg_users`  WHERE credits != 0 ');
         $i = 0;
         while( $row = $intro->db->fetch_assoc($sql) ) 
@@ -2022,6 +2022,6 @@ class Resellers_AppAdmin
                 echo ' Inserted(' . $id . ') ';
             }
         }
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
 }

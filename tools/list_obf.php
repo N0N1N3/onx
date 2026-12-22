@@ -8,14 +8,13 @@
  */
 
 $root = isset($argv[1]) ? rtrim($argv[1], '/') : dirname(__DIR__);
-$targets = [
-    $root . '/load.php',
-    $root . '/load2.php',
+$targets = array_merge(glob($root . '/*.php') ?: [], [
     $root . '/includes',
     $root . '/apps',
     $root . '/api',
+    $root . '/style',
     $root . '/V6'
-];
+]);
 
 $phpFiles = [];
 foreach( $targets as $target ) 
@@ -51,44 +50,36 @@ foreach( $phpFiles as $file )
     }
     $rel = ltrim(str_replace($root, '', $file), '/');
 
-    if( preg_match_all('/function\\s+(_obf_[A-Za-z0-9_]+)\\s*\\(([^)]*)\\)/', $content, $m, PREG_OFFSET_CAPTURE) ) 
-    {
-        foreach( $m[1] as $idx => $hit ) 
-        {
-            $name = $hit[0];
-            $offset = $hit[1];
-            $line = 1 + substr_count(substr($content, 0, $offset), "\n");
-            $args = trim($m[2][$idx][0]);
-            $argCount = ($args === '' ? 0 : count(array_filter(array_map('trim', explode(',', $args)))));
-            if( !isset($defs[$name]) ) 
-            {
+    $previous = null;
+    $pending = null;
+    $offset = 0;
+    foreach (token_get_all($content) as $token) {
+        $type = is_array($token) ? $token[0] : $token;
+        $text = is_array($token) ? $token[1] : $token;
+        $offset += strlen($text);
+        if (in_array($type, [T_COMMENT, T_DOC_COMMENT, T_WHITESPACE], true)) {
+            continue;
+        }
+        if ($pending !== null && $type === '(') {
+            list($name, $line, $definition) = $pending;
+            if ($definition) {
+                $args = trim(explode(')', substr($content, $offset), 2)[0]);
                 $defs[$name] = [
-                    'name' => $name,
                     'defined_in' => $rel,
                     'defined_line' => $line,
-                    'arg_count' => $argCount,
+                    'arg_count' => $args === '' ? 0 : count(explode(',', $args)),
                     'args_raw' => $args
                 ];
+            } else {
+                $uses[$name][] = ['file' => $rel, 'line' => $line];
             }
         }
-    }
-
-    if( preg_match_all('/\\b(_obf_[A-Za-z0-9_]+)\\s*\\(/', $content, $u, PREG_OFFSET_CAPTURE) ) 
-    {
-        foreach( $u[1] as $hit ) 
-        {
-            $name = $hit[0];
-            $offset = $hit[1];
-            $line = 1 + substr_count(substr($content, 0, $offset), "\n");
-            if( !isset($uses[$name]) ) 
-            {
-                $uses[$name] = [];
-            }
-            $uses[$name][] = [
-                'file' => $rel,
-                'line' => $line
-            ];
+        $pending = null;
+        if ($type === T_STRING && stripos($text, '_obf_') === 0
+            && $previous !== T_OBJECT_OPERATOR && $previous !== T_DOUBLE_COLON) {
+            $pending = [$text, $token[2], $previous === T_FUNCTION];
         }
+        $previous = $type;
     }
 }
 

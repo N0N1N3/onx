@@ -51,7 +51,7 @@ class Statement_AppAdmin
         global $sess_admin;
         global $options;
         $addnew = '';
-        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-calendar\">Statement</icon></a> \r\n\t\t\t" . $addnew . "\t \t\t \r\n\t\t</div>");
+        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-calendar\">Statement</icon></a> \r\n\t\t\t" . $addnew . "\t \t\t \r\n\t\t</div>");
     }
     public function index()
     {
@@ -68,9 +68,9 @@ class Statement_AppAdmin
         $admin = intval($intro->input->get_post('admin'));
         $depit = $intro->input->get_post('depit');
         $depit = ($depit != '' ? floatval($depit) : '');
-        $Notes = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($Notes, ' ');
-        $date1 = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($date1, '-');
-        $date2 = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($date2, '-');
+        $Notes = filter_alphanumeric($Notes, ' ');
+        $date1 = filter_alphanumeric($date1, '-');
+        $date2 = filter_alphanumeric($date2, '-');
         $this->nav();
         $rows_per_page = '100';
         if( $Notes != '' ) 
@@ -126,7 +126,7 @@ class Statement_AppAdmin
         $totrows = $intro->db->returned_rows;
         $sql_all_rows = $intro->db->query('SELECT trans_id from ' . PREFIX . ('_trans t where true ' . $qry . ' ' . $this->qry_admin));
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Statement  ' . $txt, 'info');
+        echo panel_open('Statement  ' . $txt, 'info');
         if( $date1 == '' ) 
         {
             $date1 = date('Y-01-01');
@@ -144,7 +144,7 @@ class Statement_AppAdmin
             echo "<td>Reseller:</td>\r\n\t\t\t\t<td>" . form_resellers('admin', $admin, 'All Resellers', $this->qry_sub_for_dropdown) . '</td>';
         }
         echo "\r\n\t\t\t<td>Date:</td>\r\n\t\t\t<td>\r\n\t\t\t\t<input type=\"text\" name=\"date1\" value=\"" . $date1 . "\" class=\"date_picker\" placeholder='From' class='form-control form-inline' style='width:100px;'>\r\n\t\t\t\t<input type=\"text\" name=\"date2\" value=\"" . $date2 . "\" class=\"date_picker\" placeholder='To' class='form-control form-inline' style='width:100px;'>\r\n\t\t\t</td>\r\n\t\t\t<td></td>\r\n\t\t\t<td></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Notes:</td>\r\n\t\t\t<td><input type=\"text\" name=\"Notes\" value=\"" . $Notes . "\" placeholder='Notes' class='form-control'></td>\r\n\t\t\t<td></td>\r\n\t\t\t<td><input type=\"submit\" value=\" View \" class='btn btn-default'></td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t</form>";
-        echo "\t\t\t\r\n\t\t<form action=\"" . $this->base . "/index\" method=\"post\" name=\"fieldsForm\"  id=\"fieldsForm\">\r\n\r\n\t\t<table class=\"table table-hover table-striped table-bordered table-condensed\" id=\"table_trans\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>ID " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('trans_id', 'index', $params) . "</th>\r\n\t\t\t<th> Type " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('type', 'index', $params) . "</th>\r\n\t\t\t<th>Date " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('dateadded', 'index', $params) . "</th>\r\n\t\t\t<th>Reseller   " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('adminid', 'index', $params) . " </th>\r\n\t\t\t<th>Period   " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('period', 'index', $params) . " </th>\r\n\t\t\t<th>Credit <br/> (Payment) " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('credit', 'index', $params) . " </th>\r\n\t\t\t<th>Debit <br/>(Invoice) " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('depit', 'index', $params) . " </th>\r\n\t\t\t\r\n\t\t\t<th>Notes " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('Notes', 'index', $params) . " </th>\r\n\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
+        echo "\t\t\t\r\n\t\t<form action=\"" . $this->base . "/index\" method=\"post\" name=\"fieldsForm\"  id=\"fieldsForm\">\r\n\r\n\t\t<table class=\"table table-hover table-striped table-bordered table-condensed\" id=\"table_trans\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>ID " . render_sort_links('trans_id', 'index', $params) . "</th>\r\n\t\t\t<th> Type " . render_sort_links('type', 'index', $params) . "</th>\r\n\t\t\t<th>Date " . render_sort_links('dateadded', 'index', $params) . "</th>\r\n\t\t\t<th>Reseller   " . render_sort_links('adminid', 'index', $params) . " </th>\r\n\t\t\t<th>Period   " . render_sort_links('period', 'index', $params) . " </th>\r\n\t\t\t<th>Credit <br/> (Payment) " . render_sort_links('credit', 'index', $params) . " </th>\r\n\t\t\t<th>Debit <br/>(Invoice) " . render_sort_links('depit', 'index', $params) . " </th>\r\n\t\t\t\r\n\t\t\t<th>Notes " . render_sort_links('Notes', 'index', $params) . " </th>\r\n\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
         $i = 0;
         $totCr = $totDr = $totAmount = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
@@ -160,14 +160,14 @@ class Statement_AppAdmin
             {
                 $tt = $intro->pay_method[$method];
             }
-            echo "\r\n\t\t\t<tr class=\"" . _obf_0D0E3B292A301E3D17315C402B08361326052C04400E22($i) . ("\">\r\n\t\t\t\t<td class=\"center\">" . $trans_id . "</td>\r\n\t\t\t\t<td class=\"center\">" . $tt . "</td>\r\n\t\t\t\t<td class=\"center\">") . $dateadded . "</td>\r\n\t\t\t\t<td class=\"center\">" . $array['admins'][$admin] . "</td>\r\n\t\t\t\t<td class=\"center\">" . (($pkg > 0 ? $intro->packages[$pkg] : period($period, 0))) . ("</td>\r\n\t\t\t\t<td class=\"center\">" . $credit . "</td>\r\n\t\t\t\t<td class=\"center\">" . $depit . "</td>\r\n\t\t\t\t\r\n\t\t\t\t<td>" . $Notes . "</td>\r\n\t\t\t\t\r\n\t\t\t</tr>");
+            echo "\r\n\t\t\t<tr class=\"" . row_parity_class($i) . ("\">\r\n\t\t\t\t<td class=\"center\">" . $trans_id . "</td>\r\n\t\t\t\t<td class=\"center\">" . $tt . "</td>\r\n\t\t\t\t<td class=\"center\">") . $dateadded . "</td>\r\n\t\t\t\t<td class=\"center\">" . $array['admins'][$admin] . "</td>\r\n\t\t\t\t<td class=\"center\">" . (($pkg > 0 ? $intro->packages[$pkg] : period($period, 0))) . ("</td>\r\n\t\t\t\t<td class=\"center\">" . $credit . "</td>\r\n\t\t\t\t<td class=\"center\">" . $depit . "</td>\r\n\t\t\t\t\r\n\t\t\t\t<td>" . $Notes . "</td>\r\n\t\t\t\t\r\n\t\t\t</tr>");
             $totCr += floatval($credit);
             $totDr += floatval($depit);
         }
         $bal = $totCr - $totDr;
         echo "</tbody>\r\n\t\t\t<tfoot>\r\n\t\t\t<tr style='border-top:2px solid #333'>\r\n\t\t\t\t<td class=\"center\"></td>\r\n\t\t\t\t<td class=\"center\"></td>\r\n\t\t\t\t<td class=\"center\"></td>\r\n\t\t\t\t<td class=\"center\"></td>\r\n\t\t\t\t<td class=\"center\">Page Totals:</td>\r\n\t\t\t\t<td class=\"center\">" . number_format($totCr, 2) . "</td>\r\n\t\t\t\t<td class=\"center\">" . number_format($totDr, 2) . "</td>\r\n\t\t\t\t<td class=\"center\"></td>\r\n\t\t\t\t\r\n\t\t\t</tr>\r\n\r\n\t\t\t<tr style='border-top:2px solid #333'>\r\n\t\t\t\t<td class=\"center\"></td>\r\n\t\t\t\t<td class=\"center\"></td>\r\n\t\t\t\t<td class=\"center\"></td>\r\n\t\t\t\t<td class=\"center\"></td>\r\n\t\t\t\t<td class=\"center\"></td>\r\n\t\t\t\t<td class=\"center\">Balance:</td>\r\n\t\t\t\t<td class=\"center " . (($bal > 0 ? 'success' : 'danger')) . '"><b>' . number_format($bal, 2) . "</b></td>\r\n\t\t\t\t<td class=\"center\"></td>\r\n\t\t\t\r\n\t\t\t</tr>\r\n\t\t\t</tfoot>\r\n\t\t\t</table>";
         $order = str_replace(' ', ':', $order);
-        $page = _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?order=' . $order . $params, $totalrows, $rows_per_page, $page);
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411($page);
+        $page = render_pagination($this->base . '/index?order=' . $order . $params, $totalrows, $rows_per_page, $page);
+        echo panel_close($page);
     }
 }

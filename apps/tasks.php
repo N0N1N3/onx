@@ -22,7 +22,7 @@ class Tasks_AppAdmin
         global $intro;
         global $sess_admin;
         echo policy($sess_admin['adminid'], $this->appname . '.php');
-        echo "\r\n\t\t<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-tasks\"></icon>Tasks</a> \r\n\t\t \t\t \r\n\t\t</div>");
+        echo "\r\n\t\t<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-tasks\"></icon>Tasks</a> \r\n\t\t \t\t \r\n\t\t</div>");
         $result = $intro->db->query('SELECT `task_id` FROM `solus_tasks` WHERE `task_for`=\'streams\';');
         $totrows = $intro->db->returned_rows;
         if( $totrows > 0 ) 
@@ -36,8 +36,8 @@ class Tasks_AppAdmin
         global $array;
         $qry = $params = '';
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-tasks"></i> Tasks', 'info');
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_open('<i class="icon-tasks"></i> Tasks', 'info');
+        echo panel_close();
     }
     public function StartTask()
     {
@@ -56,8 +56,8 @@ class Tasks_AppAdmin
         $result = $intro->db->query($query . ' limit ' . $nexlimit . ',' . $rows_per_page);
         $intro->db->query(' ' . $query . ' ');
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D0713255B04072D042B135C2E233E1902393B0C1B2911();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-list"></i> Streams Tasks (' . $totalrows . ')', 'info');
+        echo take_flash_message();
+        echo panel_open('<i class="icon-list"></i> Streams Tasks (' . $totalrows . ')', 'info');
         echo "\r\n\t\t<h4>Note: Please don't refresh page , Page will auto refresh.</h4>\r\n\t\t<table class=\" table table-bordered table-hover table-striped\"   >\r\n        <thead>\r\n\t    <tr >\r\n\t\t\t<th>#</th>\r\n\t\t\t<th>ID</th>\r\n\t\t\t<th>Task Name</th>\r\n\t\t\t<th>Task Date</th>\r\n\t\t\t\r\n\t\t\t<th>Stream Name</th>\r\n\t\t\t<th>Commands</th>\r\n\t\t\t<th>Reuslt</th>\r\n\t\t\t<th></th>\r\n\t\t\t<th>" . $intro->lang['options'] . "</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
         $i = $server_id = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 

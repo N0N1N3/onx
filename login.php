@@ -79,7 +79,7 @@ class Login
         }
         if ($intro->auth->check_admin_and_login($admin_name, $intro->pwd($password))) {
             $USER_AGENT = $_SERVER["HTTP_USER_AGENT"];
-            _obf_0D0D330C0B172A3C08290D16362D1A5C131A1A22091222($this->appname, "login_success", (string) $USER_AGENT, $admin_name);
+            log_admin_action($this->appname, "login_success", (string) $USER_AGENT, $admin_name);
             $_SESSION["cokl"] = "";
             unset($_SESSION["cokl"]);
             $intro->redirect("home", "index");
@@ -88,7 +88,7 @@ class Login
             $this->error["pass"] = "";
             $this->error["user"] = $this->error["pass"];
             $this->LoginTries($admin_name);
-            _obf_0D0D330C0B172A3C08290D16362D1A5C131A1A22091222($this->appname, "login_fail", "User=" . $admin_name . "<br/>Pass=" . $password, $admin_name);
+            log_admin_action($this->appname, "login_fail", "User=" . $admin_name . "<br/>Pass=" . $password, $admin_name);
             unset($password);
             $this->Login();
             exit;
@@ -113,7 +113,7 @@ class Login
             $row = $intro->db->fetch_assoc($sql);
             if (time() < $row["timeDiff"]) {
                 $this->htmlHeader();
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232("Your IP (" . $ip . ") is blocked for 30 minutes. Please contact system admin to unblock your IP.", "danger");
+                echo render_alert("Your IP (" . $ip . ") is blocked for 30 minutes. Please contact system admin to unblock your IP.", "danger");
                 exit;
             }
         }
@@ -127,7 +127,7 @@ class Login
         global $intro;
         $sess_admin = $intro->auth->sess_admin();
         $admin = $sess_admin["admin_name"];
-        _obf_0D0D330C0B172A3C08290D16362D1A5C131A1A22091222($this->appname, "logout", "", $admin);
+        log_admin_action($this->appname, "logout", "", $admin);
         $sess_admin = $intro->auth->logout();
         $ip = $intro->input->ip_address();
         $intro->sess->stop();

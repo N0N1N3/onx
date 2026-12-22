@@ -21,7 +21,7 @@ class Commands_AppAdmin
         $this->admin = $intro->auth->sess_admin();
         if( $this->admin['level'] != 1 ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Sorry: no access!!!', 'danger') );
+            exit( render_alert('Sorry: no access!!!', 'danger') );
         }
     }
     public function error($index = '')
@@ -34,7 +34,7 @@ class Commands_AppAdmin
         global $intro;
         global $sess_admin;
         echo policy($sess_admin['adminid'], $this->appname . '.php');
-        echo "\n\t\t<div class=\"app_nav\">\n\t\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $intro->app_url('commands', 'index') . "\">\n\t\t\t\t<icon class=\"icon-code\"></icon>\n\t\t\t\tBulk Commands for Codes\n\t\t\t</a>\n\t\t\t\n\t\t\t<a class=\"btn btn-default\" href=\"" . $intro->app_url('commands_users', 'index') . "\">\n\t\t\t\t<icon class=\"icon-list\"></icon>\n\t\t\t\tBulk Commands for Users\n\t\t\t</a>\n\t\t</div>");
+        echo "\n\t\t<div class=\"app_nav\">\n\t\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $intro->app_url('commands', 'index') . "\">\n\t\t\t\t<icon class=\"icon-code\"></icon>\n\t\t\t\tBulk Commands for Codes\n\t\t\t</a>\n\t\t\t\n\t\t\t<a class=\"btn btn-default\" href=\"" . $intro->app_url('commands_users', 'index') . "\">\n\t\t\t\t<icon class=\"icon-list\"></icon>\n\t\t\t\tBulk Commands for Users\n\t\t\t</a>\n\t\t</div>");
     }
     public function index()
     {
@@ -83,13 +83,13 @@ class Commands_AppAdmin
             $max_input_vars = $max_input_vars - 100;
         }
         $this->max_input_vars = $max_input_vars;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Codes Oprations', 'danger');
-        echo "\n\t\t<form id=\"form_add\" action=\"\" method=\"post\">\n\t\t<table class='table table-bordered' style='max-width:600px'>\n\t\t<tr>\n\t\t\t\t<td>Code</td>\n\t\t\t\t<td><input type='hidden' name='code_op' value='='></td>\n\t\t\t\t<td><input type=\"text\" name=\"code\" value=\"\" id=\"code\" /></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td>Bulk Codes</td>\n\t\t\t\t<td><input type='hidden' name='bulk_codes_op' value='='></td>\n\t\t\t\t<td><textarea style=\"width:500px;height:50px\" name=\"bulk_codes\" value=\"\" id=\"bulk_codes\"></textarea>\n\t\t\t\t<br/>Put each code in separate line.\n\t\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td>Fullname</td>\n\t\t\t\t<td>Use * for wildcards <input type='hidden' name='fullname_op' value='LIKE'></td>\n\t\t\t\t<td><input type=\"text\" name=\"fullname\" value=\"\" id=\"fullname\" /> exaple: jhon* or *hon* </td>\n\t\t</tr> \n\t\t<tr>\n\t\t\t\t<td>TransID</td>\n\t\t\t\t<td>" . $this->operator('transid') . "</td>\n\t\t\t\t<td><input type=\"text\" name=\"transid\" value=\"\" id=\"transid\" /></td>\n\t\t</tr> \n\t\t<tr>\n\t\t\t\t<td>Reseller ID</td>\n\t\t\t\t<td>" . $this->operator('adminid') . "</td>\n\t\t\t\t<td>" . $this->form_resellers('adminid', 'ALL ...') . "</td>\n\t\t</tr> \n\t\t<tr>\n\t\t\t\t<td>Days (Months)</td>\n\t\t\t\t<td>" . $this->operator('period') . "</td>\n\t\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period', $array['period'], '', 'ALL ...') . "</td>\n\t\t</tr> \n\t\t<tr>\n\t\t\t\t<td>Username</td>\n\t\t\t\t<td>Use * for wildcards <input type='hidden' name='username_op' value='LIKE'></td>\n\t\t\t\t<td><input type=\"text\" name=\"username\" value=\"\" id=\"username\" /></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td>Status</td>\n\t\t\t\t<td>" . $this->operator('status') . "</td>\n\t\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('status', $intro->status, '', 'ALL ...') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td>Input By:</td>\n\t\t\t\t<td><input type='hidden' name='inputBy_op' value='='></td>\n\t\t\t\t<td>" . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('inputBy', [
+        echo panel_open('Codes Oprations', 'danger');
+        echo "\n\t\t<form id=\"form_add\" action=\"\" method=\"post\">\n\t\t<table class='table table-bordered' style='max-width:600px'>\n\t\t<tr>\n\t\t\t\t<td>Code</td>\n\t\t\t\t<td><input type='hidden' name='code_op' value='='></td>\n\t\t\t\t<td><input type=\"text\" name=\"code\" value=\"\" id=\"code\" /></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td>Bulk Codes</td>\n\t\t\t\t<td><input type='hidden' name='bulk_codes_op' value='='></td>\n\t\t\t\t<td><textarea style=\"width:500px;height:50px\" name=\"bulk_codes\" value=\"\" id=\"bulk_codes\"></textarea>\n\t\t\t\t<br/>Put each code in separate line.\n\t\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td>Fullname</td>\n\t\t\t\t<td>Use * for wildcards <input type='hidden' name='fullname_op' value='LIKE'></td>\n\t\t\t\t<td><input type=\"text\" name=\"fullname\" value=\"\" id=\"fullname\" /> exaple: jhon* or *hon* </td>\n\t\t</tr> \n\t\t<tr>\n\t\t\t\t<td>TransID</td>\n\t\t\t\t<td>" . $this->operator('transid') . "</td>\n\t\t\t\t<td><input type=\"text\" name=\"transid\" value=\"\" id=\"transid\" /></td>\n\t\t</tr> \n\t\t<tr>\n\t\t\t\t<td>Reseller ID</td>\n\t\t\t\t<td>" . $this->operator('adminid') . "</td>\n\t\t\t\t<td>" . $this->form_resellers('adminid', 'ALL ...') . "</td>\n\t\t</tr> \n\t\t<tr>\n\t\t\t\t<td>Days (Months)</td>\n\t\t\t\t<td>" . $this->operator('period') . "</td>\n\t\t\t\t<td>" . render_empty_default_select('period', $array['period'], '', 'ALL ...') . "</td>\n\t\t</tr> \n\t\t<tr>\n\t\t\t\t<td>Username</td>\n\t\t\t\t<td>Use * for wildcards <input type='hidden' name='username_op' value='LIKE'></td>\n\t\t\t\t<td><input type=\"text\" name=\"username\" value=\"\" id=\"username\" /></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td>Status</td>\n\t\t\t\t<td>" . $this->operator('status') . "</td>\n\t\t\t\t<td>" . render_empty_default_select('status', $intro->status, '', 'ALL ...') . "</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td>Input By:</td>\n\t\t\t\t<td><input type='hidden' name='inputBy_op' value='='></td>\n\t\t\t\t<td>" . render_empty_default_select('inputBy', [
             'code', 
             'MAC', 
             'Serial'
         ], '', 'ALL ...') . ("</td>\n\t\t</tr> \n\t\t\n\t\t<tr>\n\t\t\t\t<td>MAC:</td>\n\t\t\t\t<td>Use * for wildcards <input type='hidden' name='mac_op' value='LIKE'></td>\n\t\t\t\t<td><input type=\"text\" name=\"mac\" value=\"\" id=\"mac\" /></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td>Serial:</td>\n\t\t\t\t<td>Use * for wildcards <input type='hidden' name='serial_op' value='LIKE'></td>\n\t\t\t\t<td><input type=\"text\" name=\"serial\" value=\"\" id=\"serial\" /></td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t\t<td>Bulk MACs:</td>\n\t\t\t\t<td><input type='hidden' name='bulkCMD' value='mac'></td>\n\t\t\t\t<td><textarea style=\"width:500px;height:80px\" name=\"bulk_mac\" value=\"\" id=\"bulk_mac\"></textarea></td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t\t<td>Row Limit : " . $max_input_vars . "</td>\n\t\t\t\t<td> Example:</td>\n\t\t\t\t<td><input type=\"text\" name=\"limit\" value=\"0\" id=\"limit\" size=\"10\" /> 0= unlimited\n\t\t\t\t<li>0,1000</li>\n\t\t\t\t<li>1000,1000</li>\n\t\t\t\t<li>2000,1000</li>\n\t\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td> </td>\n\t\t\t\t<td> </td>\n\t\t\t\t<td><input name=\"name\" value=\" Search Codes\" type=\"submit\"></td>\n\t\t</tr>\t\t\n\t\t</table>\n\t\t<input type=\"hidden\" name=\"max_input_vars\" value=\"" . $max_input_vars . "\" />\n\t\t</form>");
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "\t\t<script type=\"text/javascript\">\n\t\t\$(document).ready(function(){\n\t\t\t\$(\"#form_add\").submit( function () {   \n\t\t\t\t\$('#result').html('loading...');\n\t\t\t\t\$.post('";
         echo $this->base;
         echo "/doSearch?NH=1',\$(this).serialize(),function(data){\n\t\t\t\t\t\$(\"#result\").html(data)\n\t\t\t\t}\n\t\t\t  );\n\t\t\t  return false;   \n\t\t\t});   \n\t\t});\n\t\t</script>\n\t\t<div id=\"result\"></div>\n\t\t";
@@ -107,7 +107,7 @@ class Commands_AppAdmin
             $code = trim($_POST['code']);
             if( strlen($code) < 8 ) 
             {
-                exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Please input Code.', 'danger') );
+                exit( render_alert('Error: Please input Code.', 'danger') );
             }
             if( count($data) > 1 ) 
             {
@@ -216,15 +216,15 @@ class Commands_AppAdmin
         $totalrows = $intro->db->returned_rows;
         if( $max_input_vars < $totalrows ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>We found: ' . number_format($totalrows) . (" codes.\n\t\t\t<br/>Codes are more than " . $max_input_vars . ", please narrow your search.<br/>\n\t\t\tYou can run the following commands on the (") . number_format($totalrows) . ' rows) at once.</h4>', 'info');
+            echo render_alert('<h4>We found: ' . number_format($totalrows) . (" codes.\n\t\t\t<br/>Codes are more than " . $max_input_vars . ", please narrow your search.<br/>\n\t\t\tYou can run the following commands on the (") . number_format($totalrows) . ' rows) at once.</h4>', 'info');
             $this->sqlCMD($qry, $totalrows);
             exit();
         }
         if( $totalrows > 0 ) 
         {
             echo '<form action="' . $this->base . '/doCMD" method="post" name="fieldsForm"  id="fieldsForm">';
-            echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Found Codes (' . $totalrows . ') ', 'info');
-            echo "\t\t\t\n\t\t\t<table class=\"table table-bordered\" id='CodesTable'>\n\t\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th> </th>\n\t\t\t\t<th>" . $intro->lang['codes_fullname'] . ' ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('fullname', 'index') . " </th>\n\t\t\t\t<th>" . $intro->lang['codes_code'] . '  </th>';
+            echo panel_open('Found Codes (' . $totalrows . ') ', 'info');
+            echo "\t\t\t\n\t\t\t<table class=\"table table-bordered\" id='CodesTable'>\n\t\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th> </th>\n\t\t\t\t<th>" . $intro->lang['codes_fullname'] . ' ' . render_sort_links('fullname', 'index') . " </th>\n\t\t\t\t<th>" . $intro->lang['codes_code'] . '  </th>';
             if( $intro->input->post('username') != '' ) 
             {
                 echo '<th>Username </th>';
@@ -280,7 +280,7 @@ class Commands_AppAdmin
             echo "</tbody>\n\t\t\t\t</table>";
             $this->optionCMD();
             echo '</fieldset>';
-            echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+            echo panel_close();
             echo "\n\t\t\t<input type='hidden' name='status' value='" . intval($intro->input->post('status')) . ("'>\n\t\t\t<input type='hidden' name='totalrows' value='" . $totalrows . "'>\n\t\t\t<input type='hidden' name='inputBy' value='" . $inputBy . "'>\n\t\t\t</form>");
             echo '<div id="resultCMD"></div>';
             echo $this->base;
@@ -288,7 +288,7 @@ class Commands_AppAdmin
         }
         else
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Nothing found.', 'danger');
+            echo render_alert('Nothing found.', 'danger');
         }
     }
     public function doCMD()
@@ -299,7 +299,7 @@ class Commands_AppAdmin
         $totalrows = intval($intro->input->post('totalrows'));
         if( !is_array($selected_fld) || count($selected_fld) <= 0 ) 
         {
-            exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Please select codes', 'danger') );
+            exit( render_alert('Error: Please select codes', 'danger') );
         }
         $IDs = implode(',', $selected_fld);
         $qry = ' WHERE id IN (' . $IDs . ')';
@@ -316,9 +316,9 @@ class Commands_AppAdmin
         global $type;
         global $status;
         $adminid = 0;
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Warning: Warning: Warning: Backup your data first!!! ', 'danger');
+        echo render_alert('Warning: Warning: Warning: Backup your data first!!! ', 'danger');
         $i = 1;
-        echo " \n\t\t<table class=\"table table-bordered\" id=\"TableCMD\">\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"delete\"/>\n\t\t\t<td style=\"width:250px\">" . $i++ . "- Delete Codes from Database.</td>\n\t\t\t<td> </td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"renew\"/></td>\n\t\t\t<td>" . $i++ . "- Renew For: </td>\n\t\t\t<td> " . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('renew_val', $array['period'], '') . " this will renew all and extend expire date. </td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"fix_expire\"/></td>\n\t\t\t<td>" . $i++ . "- Fix expire date: </td>\n\t\t\t<td> it will calculate from start date. </td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"date_expire\"/></td>\n\t\t\t<td>" . $i++ . "- Update Expire Date (End Date): </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"date_expire_val\" value=\"\" maxlength=\"10\" placeholder=\"yyyy-mm-dd\" /></td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"change_master\"/></td>\n\t\t\t<td>" . $i++ . "- Change Master Code: </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"master_code\" value=\"\" maxlength=\"30\" placeholder=\"\" /> for MAC and Serials Only</td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"adminid\"/></td>\n\t\t\t<td>" . $i++ . "- Change (Reseller): </td>\n\t\t\t<td> " . form_resellers('adminid_val', $adminid) . " </td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"status\"/></td>\n\t\t\t<td>" . $i++ . "- Change Status: </td>\n\t\t\t<td> " . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('status_val', $intro->status, $status) . "</td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"unsuspend\"/></td>\n\t\t\t<td>" . $i++ . "- Unsuspend </td>\n\t\t\t<td> This will unsuspend all suspended codes.</td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"period\"/></td>\n\t\t\t<td>" . $i++ . "- Change Days (Months): </td>\n\t\t\t<td> " . _obf_0D25032D2B210E1538102515291B2D08111A1816070622('period_val', $array['period'], '') . " this will change the Period only and will not change expire date. </td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"transid\"/></td>\n\t\t\t<td>" . $i++ . "- Change TransID: </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"transid_val\" value=\"\" maxlength=\"10\" /></td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"forced_country\"/></td>\n\t\t\t<td>" . $i++ . "- Override General Country Restriction : </td>\n\t\t\t<td>" . forced_country('') . "</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"bouquets\"/></td>\n\t\t\t<td>" . $i++ . "- Change Bouquets:\n\t\t\t\t<div>\n\t\t\t\t\t   <input type=\"checkbox\" id=\"checkAll\"/> <b>Check All</b>\n\t\t\t\t</div>\n\t\t\t\t<h3>Choose from the following:</h3>\n\t\t\t\t<div style='color:red;'>\n\t\t\t\t\t<input type=\"radio\" name=\"bouquetsOptions\" value=\"all\"/>\n\t\t\t\t\t(Replace ALL) This will override all Bouquets for all selected codes.\n\t\t\t\t</div>\n\t\t\t\t<div style='color:green;'>\n\t\t\t\t\t<input type=\"radio\" name=\"bouquetsOptions\" value=\"add\"/>\n\t\t\t\t\t(Add Selected) Select the Bouquets to add to codes , this option will keep all packages and add the new ones you select.\n\t\t\t\t</div>\n\t\t\t\t<div style='color:blue;'>\n\t\t\t\t\t<input type=\"radio\" name=\"bouquetsOptions\" value=\"remove\"/>\n\t\t\t\t\t(Remove Selected) Remove selected Bouquets, this option will keep all packages and remove the new ones you select.\n\t\t\t\t</div>\n\t\t\t</td>\n\t\t\t<td id=\"BQ_CHECK_BOXES\">" . bouquets([]) . "</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"changeUser\"/></td>\n\t\t\t<td>" . $i++ . "- Change MAC/Serial Username: </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"username_val\" value=\"\" maxlength=\"15\" /> \n\t\t\t\tStarting From: <input dir=ltr type=\"text\" name=\"startNumber\" value=\"1\" size='10' maxlength=\"10\" /> </td>\n\t\t</tr>\n\t\t\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"fullname\"/></td>\n\t\t\t<td>" . $i++ . "- Change Fullname: </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"fullname_val\" value=\"\" maxlength=\"50\" size='40' /></td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"useragent\"/></td>\n\t\t\t<td>" . $i++ . "- Change Useragent: </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"useragent_val\" value=\"\" maxlength=\"150\" size='40' placeholder='Useragent' /></td>\n\t\t</tr>";
+        echo " \n\t\t<table class=\"table table-bordered\" id=\"TableCMD\">\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"delete\"/>\n\t\t\t<td style=\"width:250px\">" . $i++ . "- Delete Codes from Database.</td>\n\t\t\t<td> </td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"renew\"/></td>\n\t\t\t<td>" . $i++ . "- Renew For: </td>\n\t\t\t<td> " . render_empty_default_select('renew_val', $array['period'], '') . " this will renew all and extend expire date. </td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"fix_expire\"/></td>\n\t\t\t<td>" . $i++ . "- Fix expire date: </td>\n\t\t\t<td> it will calculate from start date. </td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"date_expire\"/></td>\n\t\t\t<td>" . $i++ . "- Update Expire Date (End Date): </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"date_expire_val\" value=\"\" maxlength=\"10\" placeholder=\"yyyy-mm-dd\" /></td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"change_master\"/></td>\n\t\t\t<td>" . $i++ . "- Change Master Code: </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"master_code\" value=\"\" maxlength=\"30\" placeholder=\"\" /> for MAC and Serials Only</td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"adminid\"/></td>\n\t\t\t<td>" . $i++ . "- Change (Reseller): </td>\n\t\t\t<td> " . form_resellers('adminid_val', $adminid) . " </td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"status\"/></td>\n\t\t\t<td>" . $i++ . "- Change Status: </td>\n\t\t\t<td> " . render_empty_default_select('status_val', $intro->status, $status) . "</td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"unsuspend\"/></td>\n\t\t\t<td>" . $i++ . "- Unsuspend </td>\n\t\t\t<td> This will unsuspend all suspended codes.</td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"period\"/></td>\n\t\t\t<td>" . $i++ . "- Change Days (Months): </td>\n\t\t\t<td> " . render_empty_default_select('period_val', $array['period'], '') . " this will change the Period only and will not change expire date. </td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"transid\"/></td>\n\t\t\t<td>" . $i++ . "- Change TransID: </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"transid_val\" value=\"\" maxlength=\"10\" /></td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"forced_country\"/></td>\n\t\t\t<td>" . $i++ . "- Override General Country Restriction : </td>\n\t\t\t<td>" . forced_country('') . "</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"bouquets\"/></td>\n\t\t\t<td>" . $i++ . "- Change Bouquets:\n\t\t\t\t<div>\n\t\t\t\t\t   <input type=\"checkbox\" id=\"checkAll\"/> <b>Check All</b>\n\t\t\t\t</div>\n\t\t\t\t<h3>Choose from the following:</h3>\n\t\t\t\t<div style='color:red;'>\n\t\t\t\t\t<input type=\"radio\" name=\"bouquetsOptions\" value=\"all\"/>\n\t\t\t\t\t(Replace ALL) This will override all Bouquets for all selected codes.\n\t\t\t\t</div>\n\t\t\t\t<div style='color:green;'>\n\t\t\t\t\t<input type=\"radio\" name=\"bouquetsOptions\" value=\"add\"/>\n\t\t\t\t\t(Add Selected) Select the Bouquets to add to codes , this option will keep all packages and add the new ones you select.\n\t\t\t\t</div>\n\t\t\t\t<div style='color:blue;'>\n\t\t\t\t\t<input type=\"radio\" name=\"bouquetsOptions\" value=\"remove\"/>\n\t\t\t\t\t(Remove Selected) Remove selected Bouquets, this option will keep all packages and remove the new ones you select.\n\t\t\t\t</div>\n\t\t\t</td>\n\t\t\t<td id=\"BQ_CHECK_BOXES\">" . bouquets([]) . "</td>\n\t\t</tr>\n\t\t\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"changeUser\"/></td>\n\t\t\t<td>" . $i++ . "- Change MAC/Serial Username: </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"username_val\" value=\"\" maxlength=\"15\" /> \n\t\t\t\tStarting From: <input dir=ltr type=\"text\" name=\"startNumber\" value=\"1\" size='10' maxlength=\"10\" /> </td>\n\t\t</tr>\n\t\t\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"fullname\"/></td>\n\t\t\t<td>" . $i++ . "- Change Fullname: </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"fullname_val\" value=\"\" maxlength=\"50\" size='40' /></td>\n\t\t</tr>\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"useragent\"/></td>\n\t\t\t<td>" . $i++ . "- Change Useragent: </td>\n\t\t\t<td> <input dir=ltr type=\"text\" name=\"useragent_val\" value=\"\" maxlength=\"150\" size='40' placeholder='Useragent' /></td>\n\t\t</tr>";
         echo "\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"free_days\"/></td>\n\t\t\t<td>" . $i++ . " - Add Free Days: </td>\n\t\t\t<td><input type=\"text\" name=\"free_days_val\" value=\"\" maxlength=\"10\" size='15' /></td>\n\t\t</tr>";
         echo "\n\t\t<tr>\t\n\t\t\t<td> <input type=\"radio\" name=\"maa\" value=\"reset_mac_sn\"/></td>\n\t\t\t<td>" . $i++ . " - Reset MAC and Serial : </td>\n\t\t\t<td>for Normal codes only. (Input by MACs and Serials are not reset.)</td>\n\t\t</tr>";
         echo "\n\t\t<tr>\t\n\t\t\t<td> </td>\n\t\t\t<td> <input class=\"btn btn-danger\" name=\"namesubbtn\" \n\t\t\t\t\tvalue=\"  " . (($totalrows > 0 ? ' Update All (' . number_format($totalrows) . ') rows Now!' : '  GO  ')) . " \" \n\t\t\t\t\ttype=\"submit\" OnClick=\"return confirm('Are you sure? this is final.');\"></td>\n\t\t\t<td> </td>\n\t\t</tr>\n\t\t</table>";
@@ -353,19 +353,19 @@ class Commands_AppAdmin
         }
         if( $maa == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Please choose command. ', 'danger');
+            echo render_alert('Error: Please choose command. ', 'danger');
             exit();
         }
         $qry = $_POST['qry'];
         if( $qry == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Unknown Query !!! ', 'danger');
+            echo render_alert('Error: Unknown Query !!! ', 'danger');
             exit();
         }
         $qry = preg_replace('/AND/', 'WHERE', $qry, 1);
         if( $qry == '' ) 
         {
-            echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: Please choose command. ', 'danger');
+            echo render_alert('Error: Please choose command. ', 'danger');
             exit();
         }
         $num = $num2 = 0;
@@ -430,7 +430,7 @@ class Commands_AppAdmin
             }
             else
             {
-                exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('ERROR: choose the period : 1 or 3 or 6 or 16 months etc... ', 'danger') );
+                exit( render_alert('ERROR: choose the period : 1 or 3 or 6 or 16 months etc... ', 'danger') );
             }
         }
         else if( $maa == 'change_master' ) 
@@ -439,7 +439,7 @@ class Commands_AppAdmin
             $inputBy = intval($_POST['inputBy']);
             if( $inputBy == 0 ) 
             {
-                exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: master code change is for MACs and Serials only.', 'danger') );
+                exit( render_alert('Error: master code change is for MACs and Serials only.', 'danger') );
             }
             $intro->db->query('UPDATE ' . PREFIX . ('_codes set code=\'' . $value . '\' ' . $qry . ' AND inputBy!=0;'));
             $num = $intro->db->affected_rows;
@@ -561,7 +561,7 @@ class Commands_AppAdmin
         {
             if( $status != 1 ) 
             {
-                echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232(' Error, you can reset Active Codes only. set (status=1).', 'danger');
+                echo render_alert(' Error, you can reset Active Codes only. set (status=1).', 'danger');
                 exit( '' );
             }
             $intro->db->query('UPDATE ' . PREFIX . '_codes set ' . (' mac=\'reset_me\',mac2=\'\',serial=\'reset_me\' ' . $qry . ' AND inputBy=0 AND is_mag=0;'));
@@ -582,7 +582,7 @@ class Commands_AppAdmin
         {
             $xtream = '';
         }
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232(' Affected Code Rows = (' . $num . ') ' . $xtream . ' ', 'success');
+        echo render_alert(' Affected Code Rows = (' . $num . ') ' . $xtream . ' ', 'success');
     }
     public function fix_expire_date($period, $expire, $status)
     {
@@ -644,9 +644,9 @@ class Commands_AppAdmin
     {
         global $intro;
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Delete MACs', 'danger');
+        echo panel_open('Delete MACs', 'danger');
         echo "\n\t\t<form id=\"form_add\" action=\"" . $this->base . "/doDelMACs\" method=\"post\">\n\t\t<table class='table table-bordered' style='max-width:800px'>\n\t\t<tr>\n\t\t\t\t<td>MACs</td>\n\t\t\t\t<td><textarea name=\"all_macs\" style='width:90%;height:250px;'></textarea></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t\t<td> </td>\n\t\t\t\t<td><input name=\"name\" value=\" Delete MACs \" type=\"submit\"></td>\n\t\t</tr>\t\t\n\t\t</table>\n\t\t\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function doDelMACs()
     {
@@ -673,7 +673,7 @@ class Commands_AppAdmin
             $numCode += $intro->db->affected_rows;
         }
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Delete MACs', 'danger');
+        echo panel_open('Delete MACs', 'danger');
         echo ' <h3>deleted codes = ' . $numCode . '</h3>';
         echo ' <h3>deleted xtrea users = ' . $numX . '</h3>';
         if( $notFoundNum > 0 ) 
@@ -681,6 +681,6 @@ class Commands_AppAdmin
             echo ' <h3>Not Found MACS = ' . $notFoundNum . '</h3>';
             echo $not_found;
         }
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
 }

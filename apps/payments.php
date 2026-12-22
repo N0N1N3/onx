@@ -64,11 +64,11 @@ class Payments_AppAdmin
             6
         ]) ) 
         {
-            $addnew .= ('<a class="btn btn-' . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index_sub') . (' p_view" href="' . $this->base . '/index_sub"><icon class="icon-list"> Sub-Resel Payments</icon></a>  '));
-            $addnew .= ('<a class="btn btn-' . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Form') . (' p_add" href="' . $this->base . '/Form?t=add&amp;goto=' . $this->goto . '"><icon class="icon-plus-squared"> Addd New</icon></a>  '));
-            $addnew .= ('<a class="btn btn-' . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Transfer') . (' p_add" href="' . $this->base . '/Transfer"><icon class="icon-exchange">Transfer Credit</icon></a>  '));
+            $addnew .= ('<a class="btn btn-' . action_button_class('index_sub') . (' p_view" href="' . $this->base . '/index_sub"><icon class="icon-list"> Sub-Resel Payments</icon></a>  '));
+            $addnew .= ('<a class="btn btn-' . action_button_class('Form') . (' p_add" href="' . $this->base . '/Form?t=add&amp;goto=' . $this->goto . '"><icon class="icon-plus-squared"> Addd New</icon></a>  '));
+            $addnew .= ('<a class="btn btn-' . action_button_class('Transfer') . (' p_add" href="' . $this->base . '/Transfer"><icon class="icon-exchange">Transfer Credit</icon></a>  '));
         }
-        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-list\">Payments</icon></a> \r\n\t\t\t" . $addnew . "\t \r\n\t\t<!--<a class=\"btn btn-success\" href=\"" . $this->base . "/SendMoney\"><icon class=\"icon-mail\">Send Money</icon></a> -->\t\t \r\n\t\t</div>");
+        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\"><icon class=\"icon-list\">Payments</icon></a> \r\n\t\t\t" . $addnew . "\t \r\n\t\t<!--<a class=\"btn btn-success\" href=\"" . $this->base . "/SendMoney\"><icon class=\"icon-mail\">Send Money</icon></a> -->\t\t \r\n\t\t</div>");
     }
     public function index()
     {
@@ -88,9 +88,9 @@ class Payments_AppAdmin
         $method = intval($intro->input->get_post('method'));
         $depit = $intro->input->get_post('depit');
         $depit = ($depit != '' ? floatval($depit) : '');
-        $Notes = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($Notes, ' ');
-        $date1 = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($date1, '-');
-        $date2 = _obf_0D162C393D0808073D1A062223322C0919102C28242A11($date2, '-');
+        $Notes = filter_alphanumeric($Notes, ' ');
+        $date1 = filter_alphanumeric($date1, '-');
+        $date2 = filter_alphanumeric($date2, '-');
         $this->nav();
         $rows_per_page = '30';
         if( $admin != 0 ) 
@@ -130,7 +130,7 @@ class Payments_AppAdmin
         $totrows = $intro->db->returned_rows;
         $sql_all_rows = $intro->db->query('SELECT trans_id from ' . PREFIX . '_trans ' . (' where type=2 ' . $qry . ' ' . $this->qry_admin));
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Payments/Credits (' . $totalrows . ')</legend>', 'success');
+        echo panel_open('Payments/Credits (' . $totalrows . ')</legend>', 'success');
         if( $date1 == '' ) 
         {
             $date1 = date('Y-01-01');
@@ -152,8 +152,8 @@ class Payments_AppAdmin
             }
             echo "<td>Reseller:</td>\r\n\t\t\t\t<td>" . form_resellers('admin', $admin, 'All Resellers', ' ' . $qry . ' ' . $this->qry_sub_for_dropdown) . '</td>';
         }
-        echo "\r\n\t\t\t<td>Date:</td>\r\n\t\t\t<td>\r\n\t\t\t\t<input type=\"text\" name=\"date1\" value=\"" . $date1 . "\" class=\"date_picker\" placeholder='From' class='form-control form-inline' style='width:100px;'>\r\n\t\t\t\t<input type=\"text\" name=\"date2\" value=\"" . $date2 . "\" class=\"date_picker\" placeholder='To' class='form-control form-inline' style='width:100px;'>\r\n\t\t\t</td>\r\n\t\t\t<td></td>\r\n\t\t\t<td></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Type:</td>\r\n\t\t\t<td>" . _obf_0D1029270D2B062E351F39253F1B39061037400E130401('method', $this->method, $method, 'All') . ("</td>\r\n\t\t\t<td></td>\r\n\t\t\t<td></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Notes:</td>\r\n\t\t\t<td><input type=\"text\" name=\"Notes\" value=\"" . $Notes . "\" placeholder='Notes' class='form-control'></td>\r\n\t\t\t<td></td>\r\n\t\t\t<td><input type=\"submit\" value=\" View \" class='btn btn-default'></td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t</form>");
-        echo "\r\n\r\n\t\t<table class=\"table table-striped table-bordered\" id=\"table_trans\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>ID " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('trans_id', 'index', $params) . "</th>\r\n\t\t\t<th> " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('method', 'index', $params) . "</th>\r\n\t\t\t<th>Date " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('dateadded', 'index', $params) . "</th>\r\n\t\t\t<th>Reseller  " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('adminid', 'index', $params) . " </th>\r\n\t\t\t<th>Amount " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('credit', 'index', $params) . " </th>\r\n\t\t\t<th>Notes " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('Notes', 'index', $params) . " </th>\r\n\t\t\t<th>Options</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
+        echo "\r\n\t\t\t<td>Date:</td>\r\n\t\t\t<td>\r\n\t\t\t\t<input type=\"text\" name=\"date1\" value=\"" . $date1 . "\" class=\"date_picker\" placeholder='From' class='form-control form-inline' style='width:100px;'>\r\n\t\t\t\t<input type=\"text\" name=\"date2\" value=\"" . $date2 . "\" class=\"date_picker\" placeholder='To' class='form-control form-inline' style='width:100px;'>\r\n\t\t\t</td>\r\n\t\t\t<td></td>\r\n\t\t\t<td></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Type:</td>\r\n\t\t\t<td>" . render_searchable_select('method', $this->method, $method, 'All') . ("</td>\r\n\t\t\t<td></td>\r\n\t\t\t<td></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Notes:</td>\r\n\t\t\t<td><input type=\"text\" name=\"Notes\" value=\"" . $Notes . "\" placeholder='Notes' class='form-control'></td>\r\n\t\t\t<td></td>\r\n\t\t\t<td><input type=\"submit\" value=\" View \" class='btn btn-default'></td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t</form>");
+        echo "\r\n\r\n\t\t<table class=\"table table-striped table-bordered\" id=\"table_trans\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>ID " . render_sort_links('trans_id', 'index', $params) . "</th>\r\n\t\t\t<th> " . render_sort_links('method', 'index', $params) . "</th>\r\n\t\t\t<th>Date " . render_sort_links('dateadded', 'index', $params) . "</th>\r\n\t\t\t<th>Reseller  " . render_sort_links('adminid', 'index', $params) . " </th>\r\n\t\t\t<th>Amount " . render_sort_links('credit', 'index', $params) . " </th>\r\n\t\t\t<th>Notes " . render_sort_links('Notes', 'index', $params) . " </th>\r\n\t\t\t<th>Options</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
         $i = $tot_credit = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
         {
@@ -174,7 +174,7 @@ class Payments_AppAdmin
             {
                 $credit = $depit * -1;
             }
-            echo "\r\n\t\t\t<tr class=\"" . _obf_0D0E3B292A301E3D17315C402B08361326052C04400E22($i) . ("\">\r\n\t\t\t\t<td class=\"center\">" . $trans_id . "</td>\r\n\t\t\t\t<td class=\"center\">") . $intro->pay_method[$method] . "</td>\r\n\t\t\t\t<td class=\"center\">" . $dateadded . "</td>\r\n\t\t\t\t<td class=\"center\">" . $array['admins'][$admin] . "</td>\r\n\t\t\t\t<td class='c'>" . number_format($credit) . ("</td>\r\n\t\t\t\t<td>" . $Notes . "</td>\r\n\t\t\t\t<td class=\"center\"> ");
+            echo "\r\n\t\t\t<tr class=\"" . row_parity_class($i) . ("\">\r\n\t\t\t\t<td class=\"center\">" . $trans_id . "</td>\r\n\t\t\t\t<td class=\"center\">") . $intro->pay_method[$method] . "</td>\r\n\t\t\t\t<td class=\"center\">" . $dateadded . "</td>\r\n\t\t\t\t<td class=\"center\">" . $array['admins'][$admin] . "</td>\r\n\t\t\t\t<td class='c'>" . number_format($credit) . ("</td>\r\n\t\t\t\t<td>" . $Notes . "</td>\r\n\t\t\t\t<td class=\"center\"> ");
             if( $this->admin['level'] == 1 && $method == 1 ) 
             {
                 echo '<a class="btn btn-info btn-xs p_edit" href="' . $this->base . '/Form?t=edit&trans_id=' . $trans_id . '" title="' . $intro->lang['edit'] . ("\"><i class=\"icon-edit\"></i></a>\r\n\t\t\t\t\t" . $delbtn);
@@ -188,7 +188,7 @@ class Payments_AppAdmin
         }
         echo '</table>';
         $order = str_replace(' ', ':', $order);
-        _obf_0D011E16010C0A3322370E3E072C312F130B400C152411('<center>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index?' . $params . '&order=' . $order, $totalrows, $rows_per_page, $page) . '</center>');
+        panel_close('<center>' . render_pagination($this->base . '/index?' . $params . '&order=' . $order, $totalrows, $rows_per_page, $page) . '</center>');
     }
     public function index_sub()
     {
@@ -238,19 +238,19 @@ class Payments_AppAdmin
         }
         echo "\r\n\t\t<fieldset><legend><i class=\"icon-list\"></i> Sub-Resellers Payments (" . $totalrows . ')</legend>';
         echo "<form action=\"\" method=\"GET\">\r\n\t\t\t" . form_resellers('admin', $admin, 'All Resellers', $sub_resel_qry) . " \r\n\t\t\t<input type=\"submit\" class=\"btn btn-success\" value=\" Search! \" class='btn btn-default'>\r\n\t\t\t</form>";
-        echo "\r\n\r\n\t\t<table class=\"table table-striped table-bordered\" id=\"table_trans\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>ID " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('trans_id', 'index') . "</th>\r\n\t\t\t<th> " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('method', 'index') . "</th>\r\n\t\t\t<th>Date " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('dateadded', 'index') . '</th>';
+        echo "\r\n\r\n\t\t<table class=\"table table-striped table-bordered\" id=\"table_trans\">\r\n        <thead>\r\n\t    <tr>\r\n\t\t\t<th>ID " . render_sort_links('trans_id', 'index') . "</th>\r\n\t\t\t<th> " . render_sort_links('method', 'index') . "</th>\r\n\t\t\t<th>Date " . render_sort_links('dateadded', 'index') . '</th>';
         if( $this->admin['level'] == 1 ) 
         {
-            echo '<th>Father  ' . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('admin_father', 'index') . ' </th>';
+            echo '<th>Father  ' . render_sort_links('admin_father', 'index') . ' </th>';
         }
-        echo "\r\n\t\t\t<th>Reseller  " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('admin', 'index') . " </th>\r\n\t\t\t<th>Amount " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('depit', 'index') . " </th>\r\n\t\t\t<th>Notes " . _obf_0D0E3B101F1F141B17071E30192721091B1E0922351901('depit', 'index') . " </th>\r\n\t\t\t<th>Options</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
+        echo "\r\n\t\t\t<th>Reseller  " . render_sort_links('admin', 'index') . " </th>\r\n\t\t\t<th>Amount " . render_sort_links('depit', 'index') . " </th>\r\n\t\t\t<th>Notes " . render_sort_links('depit', 'index') . " </th>\r\n\t\t\t<th>Options</th>\r\n\t    </tr>\r\n\t\t</thead>\r\n\t\t\r\n\t\t<tbody>";
         $i = $tot_credit = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
         {
             @extract($myrow);
             $i++;
             $tot_credit += $credit;
-            echo "\r\n\t\t\t<tr class=\"" . _obf_0D0E3B292A301E3D17315C402B08361326052C04400E22($i) . ("\">\r\n\t\t\t\t<td class=\"center\">" . $trans_id . "</td>\r\n\t\t\t\t<td class=\"center\">") . $intro->pay_method[$method] . "</td>\r\n\t\t\t\t<td class=\"center\">" . $dateadded . '</td>';
+            echo "\r\n\t\t\t<tr class=\"" . row_parity_class($i) . ("\">\r\n\t\t\t\t<td class=\"center\">" . $trans_id . "</td>\r\n\t\t\t\t<td class=\"center\">") . $intro->pay_method[$method] . "</td>\r\n\t\t\t\t<td class=\"center\">" . $dateadded . '</td>';
             if( $this->admin['level'] == 1 ) 
             {
                 echo '<td>' . $array['admins'][$admin_father] . '</td>';
@@ -264,7 +264,7 @@ class Payments_AppAdmin
         }
         echo '</table>';
         $order = str_replace(' ', ':', $order);
-        echo '<center>' . _obf_0D310332094006251F2A1D300709060C1C245B0E110B32($this->base . '/index_sub?' . $params . '&order=' . $order, $totalrows, $rows_per_page, $page) . '</center>';
+        echo '<center>' . render_pagination($this->base . '/index_sub?' . $params . '&order=' . $order, $totalrows, $rows_per_page, $page) . '</center>';
         echo '</fieldset>';
     }
     public function Form($t = '')
@@ -330,12 +330,12 @@ class Payments_AppAdmin
                 $admin = $intro->input->get_post('adminid');
             }
         }
-        $cur_bal = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($this->admin['adminid']);
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'success');
+        $cur_bal = calculate_admin_balance($this->admin['adminid']);
+        echo panel_open('<i class="' . $btn['legend_icon'] . '"></i> ' . $btn['legend_name'] . ' ', 'success');
         echo "\r\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $btn['action'] . "\" enctype=\"multipart/form-data\">\r\n\t\t<table class='table table-bordered table-hover'>\r\n\t\t<tr>\r\n\t\t\t<td>Reseller : </td>\r\n\t\t\t<td>";
         if( $t == 'add' ) 
         {
-            echo _obf_0D311A13371B215B013B112303362D1032353D2E344022('adminid', 'Choose Reseller', 'solus_admin', $admin, 'adminid', 'admin_name', $this->qryWhereFather);
+            echo render_database_select('adminid', 'Choose Reseller', 'solus_admin', $admin, 'adminid', 'admin_name', $this->qryWhereFather);
             echo $this->error('adminid') . ' ';
         }
         else
@@ -358,7 +358,7 @@ class Payments_AppAdmin
             echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Added By: </td>\r\n\t\t\t\t<td> " . $array['admins'][$admin_add] . (' On ' . $time_add . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Last edit By: </td>\r\n\t\t\t\t<td> ") . $array['admins'][$admin_edit] . (' On ' . $time_edit . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Edit Reason: </td>\r\n\t\t\t\t<td>" . $edit_reason . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Edit History: </td>\r\n\t\t\t\t<td>" . $edit_log . "</td>\r\n\t\t\t</tr>");
         }
         echo "\r\n\t\t</table>\r\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function doAdd()
     {
@@ -371,8 +371,8 @@ class Payments_AppAdmin
         $dateadded = trim($intro->input->post('dateadded'));
         $Notes = trim($intro->input->post('Notes'));
         $time = date('Y-m-d H:i:s');
-        $admin_bal = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($this->admin['adminid']);
-        $target_adm_balance = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($adminid);
+        $admin_bal = calculate_admin_balance($this->admin['adminid']);
+        $target_adm_balance = calculate_admin_balance($adminid);
         if( $adminid == 0 || $amount <= 0 && $this->admin['level'] != 1 || $this->admin['level'] == 6 && $admin_bal < $amount || $this->admin['level'] != 1 && $this->adminRow['member_group_id'] > 0 && $admin_bal < $amount ) 
         {
             if( $adminid == 0 ) 
@@ -412,7 +412,7 @@ class Payments_AppAdmin
         $data['admin_edit'] = 0;
         $data['time_add'] = $time;
         $intro->db->insert(PREFIX . '_trans', $data);
-        _obf_0D2B32145C223B0E151F22302C132E2A0A0539333E3722($adminid, $amount, '+');
+        adjust_admin_balance($adminid, $amount, '+');
         if( $this->admin['level'] == 6 && $intro->option['CreditSystem'] == 'restrict' || $this->admin['level'] != 1 && $this->adminRow['member_group_id'] > 0 ) 
         {
             $data = [];
@@ -424,7 +424,7 @@ class Payments_AppAdmin
             $data['amount'] = $amount;
             $data['depit'] = $amount;
             $intro->db->insert(PREFIX . '_trans', $data);
-            _obf_0D2B32145C223B0E151F22302C132E2A0A0539333E3722($this->admin['adminid'], $amount, '-');
+            adjust_admin_balance($this->admin['adminid'], $amount, '-');
         }
         $intro->redirect($this->appname, $intro->input->post('goto'));
     }
@@ -468,7 +468,7 @@ class Payments_AppAdmin
         if( $this->admin['level'] == 1 ) 
         {
             $intro->db->update(PREFIX . '_trans', $data, 'trans_id=' . $trans_id . ';');
-            _obf_0D1A103E0E3F192D062A303301251B141F191A0D390432($row['adminid']);
+            refresh_admin_balance($row['adminid']);
         }
         $intro->redirect($this->appname, $intro->input->post('goto'));
     }
@@ -508,7 +508,7 @@ class Payments_AppAdmin
         $trans_id = intval($intro->input->get_post('trans_id'));
         $t = ($t == '' ? $intro->input->get_post('t') : $t);
         $this->nav();
-        $balance = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($this->admin['adminid']);
+        $balance = calculate_admin_balance($this->admin['adminid']);
         _obf_0D29240218250E143407102A213F0D2D3907013C1A3F22();
         _obf_0D1C142634050E01362131030D39111708241D3E3B1932();
         $qry = '';
@@ -517,9 +517,9 @@ class Payments_AppAdmin
             $qry = ' WHERE ' . $this->qry_sub_for_dropdown;
         }
         $action = 'doTransfer';
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-main"></i> Transfer Credit to another Reseller ', 'primary');
+        echo panel_open('<i class="icon-main"></i> Transfer Credit to another Reseller ', 'primary');
         echo "\r\n\t\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . '/' . $action . "\" enctype=\"multipart/form-data\">\r\n\t\t\t<table class=\"table table-bordered table-hover table-stripped\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Your Balance: </td>\r\n\t\t\t\t<td>" . $balance . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>From Reseller: *</td>\r\n\t\t\t\t<td>" . form_resellers('from', $intro->input->post('from'), 'From', $qry, 'view_bal') . (' ' . $this->error('from') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Reseller Credit:</td>\r\n\t\t\t\t<td id='credit'></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Credit : *</td>\r\n\t\t\t\t<td><input dir=\"ltr\" type=\"text\" name=\"amount\" value=\"" . $intro->input->post('amount') . '" required=\'\' size="30">' . $this->error('amount') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>To Reseller: *</td>\r\n\t\t\t\t<td>") . form_resellers('to', $intro->input->post('to'), 'To', $qry, 'view_bal') . (' ' . $this->error('to') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Notes  : (optional)</td>\r\n\t\t\t\t<td><textarea cols=35 rows= 5 name='Notes'>" . $intro->input->post('Notes') . '</textarea> ' . $this->error('Notes') . "</td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td></td>\r\n\t\t\t\t<td><button type=\"submit\" class='btn btn-success'><span class=\"icon-exchange\"> Transfer Credit  </span></button></td>\r\n\t\t\t</tr>\r\n\t\t\t</table>\r\n\t\t\t</form>");
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "<script>\r\n\t\t\$('documnet').ready(function(){\r\n\r\n\r\n\t\t\t\$(\"select[name='from']\").change(function() {\r\n\t\t\t \r\n\t\t\t\t\$('#credit').load('" . $this->base . "/getCredit?NH=1&_x=' + \$(this).val() , function(data) {\r\n\t\t\t\t  \r\n\t\t\t\t});\r\n\r\n\t\t\t});\r\n\r\n\t\t});\r\n\t\t</script>";
     }
     public function getCredit()
@@ -537,7 +537,7 @@ class Payments_AppAdmin
         if( $row ) 
         {
             extract($row);
-            $bal = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($id);
+            $bal = calculate_admin_balance($id);
             if( $bal > 0 ) 
             {
                 $cr = '<span class=\'badge badge-success\'>' . $bal . '</span>';
@@ -550,7 +550,7 @@ class Payments_AppAdmin
         }
         else
         {
-            _obf_0D0D330C0B172A3C08290D16362D1A5C131A1A22091222($this->appname, 'credit_transfer', 'Try to add credit to: ' . $id . '. and he is not in his panel.');
+            log_admin_action($this->appname, 'credit_transfer', 'Try to add credit to: ' . $id . '. and he is not in his panel.');
         }
     }
     public function doTransfer()
@@ -586,7 +586,7 @@ class Payments_AppAdmin
         $row_from = $intro->db->fetch_assoc($sql);
         $sql = $intro->db->query('SELECT * FROM ' . PREFIX . ('_admin WHERE adminid=' . $to . ';'));
         $row_to = $intro->db->fetch_assoc($sql);
-        $balance_from = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($from);
+        $balance_from = calculate_admin_balance($from);
         if( $balance_from < $amount ) 
         {
             if( $balance_from < $amount ) 

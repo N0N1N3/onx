@@ -37,10 +37,10 @@ class Streams_radio_AppAdmin extends AdminStreams
         global $intro;
         global $sess_admin;
         echo policy($sess_admin['adminid'], $this->appname . '.php');
-        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('index') . ('" href="' . $this->base . '/index"><icon class="' . $this->app_icon . '"></icon>' . $this->app_name . '</a> ');
+        echo "<div class=\"app_nav\">\r\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . '/index"><icon class="' . $this->app_icon . '"></icon>' . $this->app_name . '</a> ');
         if( $this->admin['level'] == 1 ) 
         {
-            echo '<a class="btn btn-' . _obf_0D112A0B38292C2D10301E34042E37091B2A160D5B2501('Form') . (' p_add" href="#' . $this->base . '/Form?t=add" OnClick="alert(\'soon...\');"><icon class="icon-plus-squared"></icon>' . $this->app_add . '</a>');
+            echo '<a class="btn btn-' . action_button_class('Form') . (' p_add" href="#' . $this->base . '/Form?t=add" OnClick="alert(\'soon...\');"><icon class="icon-plus-squared"></icon>' . $this->app_add . '</a>');
         }
         echo "\r\n\t\t</div>";
     }
@@ -50,7 +50,7 @@ class Streams_radio_AppAdmin extends AdminStreams
         global $array;
         $source = trim($intro->input->get_post('source'));
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-trash"></i> del source', 'info');
+        echo panel_open('<i class="icon-trash"></i> del source', 'info');
         $result = $intro->db->query('SELECT * from `streams` ' . (' WHERE type=1 and stream_source LIKE \'%' . $source . '%\' order by `order` ASC'));
         $totrows = $intro->db->returned_rows;
         $i = 0;
@@ -85,7 +85,7 @@ class Streams_radio_AppAdmin extends AdminStreams
             }
             $intro->db->query('UPDATE `streams` SET stream_source=\'' . $new_source . '\' WHERE id = ' . $id . ';');
         }
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function Report()
     {
@@ -133,7 +133,7 @@ class Streams_radio_AppAdmin extends AdminStreams
         }
         $result = $intro->db->query('SELECT * from `streams` WHERE type=1 ' . $qry . ' order by `order` ASC');
         $totrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-list"></i> Streams (' . $totrows . ')', 'info');
+        echo panel_open('<i class="icon-list"></i> Streams (' . $totrows . ')', 'info');
         $i = 0;
         $ar = $arPath = [];
         while( $row = $intro->db->fetch_assoc($result) ) 
@@ -223,7 +223,7 @@ class Streams_radio_AppAdmin extends AdminStreams
             echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>" . $x . "</td>\r\n\t\t\t\t<td>\r\n\t\t\t\t\t" . $source . ' <a target=\'_blank\' href="' . $this->base . '/index/?source=' . urlencode($source) . ("\">Edit</a>\r\n\t\t\t\t\t" . $txt . "\r\n\t\t\t\t</td>\r\n\t\t\t\t<td>") . count($streams) . ("</td>\r\n\t\t\t\t<td><div style=\"max-height:200px;overflow: auto;\">" . $html . "</div></td>\r\n\t\t\t\t<td></td>\r\n\t\t\t</tr>");
         }
         echo '</table>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function Token()
     {
@@ -243,14 +243,14 @@ class Streams_radio_AppAdmin extends AdminStreams
         {
             $old_red_tokens .= ('<li>' . $row['old_red_tokens'] . '</li>');
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-exchange"></i> Key Change ', 'info');
+        echo panel_open('<i class="icon-exchange"></i> Key Change ', 'info');
         echo $this->error('msg');
         echo "\r\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doKey\" enctype=\"multipart/form-data\">\r\n\t\t<div class=\"table-responsive\">\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t<tr>\r\n\t\t\t<td>Old key=  </td>\r\n\t\t\t<td>" . $old_tokens . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td><b>New ?key=: </b></td>\r\n\t\t\t<td><input  type=\"text\" name=\"new\" value=\"?key=\" class='form-control'></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td>\r\n\t\t\t\t<button type=\"submit\">\r\n\t\t\t\t\t<i class=\"icon-exchange\"></i> Update key\r\n\t\t\t\t</button>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t</div>\r\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-exchange"></i> Token CHange ', 'warning');
+        echo panel_close();
+        echo panel_open('<i class="icon-exchange"></i> Token CHange ', 'warning');
         echo $this->error('msg2');
         echo "\r\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doToken\" enctype=\"multipart/form-data\">\r\n\t\t<div class=\"table-responsive\">\r\n\t\t<table class=\"table table-bordered table-hover table-striped\">\r\n\t\t<tr>\r\n\t\t\t<td>Old  Token : </td>\r\n\t\t\t<td>" . $old_red_tokens . "</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td><b>New Token ?token=  </b></td>\r\n\t\t\t<td><input  type=\"text\" name=\"new_red\" value=\"\" class='form-control'></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td>\r\n\t\t\t\t<button type=\"submit\">\r\n\t\t\t\t\t<i class=\"icon-exchange\"></i> Update Token\r\n\t\t\t\t</button>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t</div>\r\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function ChangeDNS()
     {
@@ -279,20 +279,20 @@ class Streams_radio_AppAdmin extends AdminStreams
             }
         }
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Change Stream URL/USER/PASS/String ', 'primary');
+        echo panel_open('Change Stream URL/USER/PASS/String ', 'primary');
         if( $this->msg != '' ) 
         {
             echo $this->msg;
         }
         echo "\r\n\t\t\t<h2>Warning: this could damage your links!!! Please backup first. </h2>\r\n\t\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doChangeDNS\">\r\n\t\t\t<table class=\"table table-bordered table-hover\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Streams URLs:</td>\r\n\t\t\t\t<td><div class=\"json\" style=\"height:100px;overflow: scroll;\">" . $mov . "</div></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>OLD Host:</td>\r\n\t\t\t\t<td><input dir=ltr type=\"text\" name=\"old_host\" value=\"\" class=\"form-control\" \r\n\t\t\t\t\tplaceholder=\"like: http://www.example-host.net or http://www.example-host.net/folder1\" /></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>NEW Host:</td>\r\n\t\t\t\t<td><input dir=ltr type=\"text\" name=\"new_host\" value=\"\" class=\"form-control\" \r\n\t\t\t\t\tplaceholder=\"Like: http://www.host.com or http://www.example-host.net/folder2\" /></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td class=\"center\" colspan=\"2\">\r\n\t\t\t\t\t<button class=\"btn btn-success\" type=\"submit\">\r\n\t\t\t\t\t\t<i class=\"icon-floppy\"> </i> Change Source Stream DNS </button>\t\t\t\t\r\n\t\t\t\t</td>\r\n\t\t\t</tr>\r\n\t\t\t</table>\r\n\t\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Change Stream Icons DNS ', 'info');
+        echo panel_close();
+        echo panel_open('Change Stream Icons DNS ', 'info');
         if( $this->msg != '' ) 
         {
             echo $this->msg;
         }
         echo "\r\n\t\t\t<h2>Warning: this could damage your links!!! Please backup first. </h2>\r\n\t\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doChangeIconsDNS\">\r\n\t\t\t<table class=\"table table-bordered table-hover\">\r\n\t\t\t<tr>\r\n\t\t\t\t<td>OLD Host:</td>\r\n\t\t\t\t<td><input dir=ltr type=\"text\" name=\"old_host\" value=\"\" class=\"form-control\" \r\n\t\t\t\t\tplaceholder=\"like: www.example-host.net or www.example-host.net/folder1\" /></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td>NEW Host:</td>\r\n\t\t\t\t<td><input dir=ltr type=\"text\" name=\"new_host\" value=\"\" class=\"form-control\" \r\n\t\t\t\t\tplaceholder=\"Like: www.host.com or www.example-host.net/folder2\" /></td>\r\n\t\t\t</tr>\r\n\t\t\t<tr>\r\n\t\t\t\t<td class=\"center\" colspan=\"2\">\r\n\t\t\t\t\t<button class=\"btn btn-success\" type=\"submit\" name=\"app_action\" value=\"doEdit\"><i class=\"icon-floppy\"> </i> Change Stream Icons DNS </button>\t\t\t\t\r\n\t\t\t\t</td>\r\n\t\t\t</tr>\r\n\t\t\t</table>\r\n\t\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function doChangeDNS()
     {
@@ -306,7 +306,7 @@ class Streams_radio_AppAdmin extends AdminStreams
         }
         $intro->db->query('UPDATE `streams` SET ' . (' stream_source = REPLACE( stream_source, \'' . $old_host . '\', \'' . $new_host . '\' ) ') . (' WHERE `stream_source` LIKE \'%' . $old_host . '%\';'));
         $tot = $intro->db->affected_rows;
-        $this->msg = _obf_0D3D40321528110F062A0B0321102712170C15030F2232(" <h1>\r\n\t\tSuccess: <br/>\r\n\t\tTotcal Changed Streams = " . $tot . " <br/>\r\n\t\t</h1>", 'success');
+        $this->msg = render_alert(" <h1>\r\n\t\tSuccess: <br/>\r\n\t\tTotcal Changed Streams = " . $tot . " <br/>\r\n\t\t</h1>", 'success');
         $this->ChangeDNS();
     }
     public function doChangeIconsDNS()
@@ -321,7 +321,7 @@ class Streams_radio_AppAdmin extends AdminStreams
         }
         $intro->db->query('UPDATE `streams` SET ' . (' stream_icon = REPLACE( stream_icon, \'' . $old_host . '\', \'' . $new_host . '\' ) ') . (' WHERE `stream_icon` LIKE \'%' . $old_host . '%\';'));
         $tot = $intro->db->affected_rows;
-        $this->msg = _obf_0D3D40321528110F062A0B0321102712170C15030F2232(" <h1>\r\n\t\tSuccess: <br/>\r\n\t\tTotal Changed Icons = " . $tot . " <br/>\r\n\t\t</h1>", 'success');
+        $this->msg = render_alert(" <h1>\r\n\t\tSuccess: <br/>\r\n\t\tTotal Changed Icons = " . $tot . " <br/>\r\n\t\t</h1>", 'success');
         $this->ChangeDNS();
     }
     public function ReplaceString()
@@ -331,7 +331,7 @@ class Streams_radio_AppAdmin extends AdminStreams
         global $error;
         $html = '';
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Replace URL/USER/PASS/String/.ts ', 'primary');
+        echo panel_open('Replace URL/USER/PASS/String/.ts ', 'primary');
         if( $this->msg != '' ) 
         {
             echo $this->msg;
@@ -360,13 +360,13 @@ class Streams_radio_AppAdmin extends AdminStreams
             echo "\r\n\t\t\t<tr>\r\n\t\t\t\t<td>Remove This:</td>\r\n\t\t\t\t<td><input dir=ltr type=\"text\" name=\"remove\" value=\"\" class=\"form-control\" placeholder=\"Like: .ts\" /></td>\r\n\t\t\t</tr>";
         }
         echo "<tr>\r\n\t\t\t\t<td class=\"center\" colspan=\"2\">\r\n\t\t\t\t\t<button class=\"btn btn-success\" type=\"submit\">  " . $submit . " </button>\t\t\t\t\r\n\t\t\t\t</td>\r\n\t\t\t</tr>\r\n\t\t\t</table>\r\n\t\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function doReplaceString()
     {
         global $intro;
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Results ', 'success');
+        echo panel_open('Results ', 'success');
         $search_for = trim($intro->input->get_post('search_for'));
         $remove = trim($intro->input->get_post('remove'));
         $affected_rows = 0;
@@ -401,7 +401,7 @@ class Streams_radio_AppAdmin extends AdminStreams
                 }
             }
         }
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411('<h3>Affected rows = ' . $affected_rows . '</h3>');
+        echo panel_close('<h3>Affected rows = ' . $affected_rows . '</h3>');
     }
     public function doKey()
     {
@@ -411,11 +411,11 @@ class Streams_radio_AppAdmin extends AdminStreams
         $new = trim($intro->input->get_post('new'));
         if( !preg_match('/\?key=/i', $new) || $new == '' ) 
         {
-            $error['msg'] = _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h3>Error: please input new key with: <b>?key=</b></h3>', 'danger');
+            $error['msg'] = render_alert('<h3>Error: please input new key with: <b>?key=</b></h3>', 'danger');
             $this->Token();
             exit();
         }
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h3>Success key=: <b>' . $tot . '</b> <br/><br/>' . $str . '</h3>', 'success');
+        echo render_alert('<h3>Success key=: <b>' . $tot . '</b> <br/><br/>' . $str . '</h3>', 'success');
         exit();
     }
     public function doToken()
@@ -427,13 +427,13 @@ class Streams_radio_AppAdmin extends AdminStreams
         $red_token = $new_red;
         if( strlen($new_red) <= 10 ) 
         {
-            $error['msg2'] = _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h3>Error: please input new token</h3>', 'danger');
+            $error['msg2'] = render_alert('<h3>Error: please input new token</h3>', 'danger');
             $this->Token();
             exit();
         }
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-exchange"></i> Token change result', 'success');
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h3>Success token=: <b>' . $num . '</b> <br/><br/>' . $str . '</h3>', 'success');
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_open('<i class="icon-exchange"></i> Token change result', 'success');
+        echo render_alert('<h3>Success token=: <b>' . $num . '</b> <br/><br/>' . $str . '</h3>', 'success');
+        echo panel_close();
     }
     public function curl($url, $strip = false)
     {
@@ -459,7 +459,7 @@ class Streams_radio_AppAdmin extends AdminStreams
         $this->nav();
         $result = $intro->db->query('select stream_id,st.stream_display_name, count(stream_id) as tot ,(select ROUND(AVG(bitrate)) from streams_sys where stream_id=st.id ) as avgbitrate  FROM user_activity_now nn , streams st  where nn.stream_id=st.id group by stream_id order by tot DESC LIMIT 0,100');
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Top 100 Streams (' . $totalrows . ')');
+        echo panel_open('Top 100 Streams (' . $totalrows . ')');
         echo "\r\n\t\t\r\n\t\t<table class=\"table table-bordered table-hover table-condensed\">\r\n            <tr>\r\n\t\t\t\t<th>#</th>\r\n\t\t\t\t<th>ID</th>\r\n\t\t\t\t<th>Stream Name</th>\r\n\t\t\t\t<th>Bit Rate</th>\r\n\t\t\t\t<th>Total Users</th>\r\n\t\t\t\t<th> </th>\r\n\t\t\t\r\n\t    </tr>";
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
@@ -472,7 +472,7 @@ class Streams_radio_AppAdmin extends AdminStreams
             echo "<tr>\r\n\t\t\t\t\t<td class=\"center\">" . $i . "</td>\r\n\t\t\t\t\t<td class=\"center\">" . $stream_id . "</td>\r\n\t\t\t\t\t<td class=\"center\">" . $stream_display_name . "</td>\r\n                     <td class=\"center\">" . $avgbitrate . "K</th>\r\n                     <td class=\"center\">" . $tot . "</th>\r\n                     <td class=\"center\">" . $this->formatBytes($bit, 2) . "</th>\r\n     \r\n                     <td> </th>     \r\n\t\t </tr>";
         }
         echo '</table>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function Highrate()
     {
@@ -480,7 +480,7 @@ class Streams_radio_AppAdmin extends AdminStreams
         $this->nav();
         $result = $intro->db->query('select st.id,st.stream_display_name,sys.bitrate  ,(select count(*) from user_activity_now where stream_id=st.id) as tot  FROM `streams` st, `streams_sys` sys  where st.id=sys.stream_id group by sys.stream_id order by sys.bitrate DESC LIMIT 0,100');
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('High BitRate Streams (' . $totalrows . ')');
+        echo panel_open('High BitRate Streams (' . $totalrows . ')');
         echo "\r\n\t\t\r\n\t\t<table class=\"table table-bordered table-hover table-condensed\">\r\n            <tr>\r\n\t\t\t\t<th>#</th>\r\n\t\t\t\t<th>ID</th>\r\n\t\t\t\t<th>Stream Name</th>\r\n\t\t\t\t<th>Bit Rate</th>\r\n\t\t\t\t<th>Total Users</th>\r\n\t\t\t\t<th> </th>\r\n\t\t\t\r\n\t    </tr>";
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
@@ -493,7 +493,7 @@ class Streams_radio_AppAdmin extends AdminStreams
             echo "<tr>\r\n\t\t\t\t\t<td class=\"center\">" . $i . "</td>\r\n\t\t\t\t\t<td class=\"center\">" . $id . "</td>\r\n\t\t\t\t\t<td class=\"center\">" . $stream_display_name . "</td>\r\n                     <td class=\"center\">" . $bitrate . "K</th>\r\n                     <td class=\"center\">" . $tot . "</th>\r\n                     <td class=\"center\">" . $this->formatBytes($bit, 2) . "</th>\r\n     \r\n                     <td> </th>     \r\n\t\t </tr>";
         }
         echo '</table>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function SortOrder()
     {
@@ -501,7 +501,7 @@ class Streams_radio_AppAdmin extends AdminStreams
         $result = $intro->db->query('select id,stream_display_name  ,`order` as view_order FROM `streams` WHERE type=1 ORDER BY `order` ASC ');
         $totalrows = $intro->db->returned_rows;
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Sort Streams (' . $totalrows . ')');
+        echo panel_open('Sort Streams (' . $totalrows . ')');
         echo "\r\n\t\t<a href=\"" . $this->base . "/doSortOrder\" class=\"btn btn-danger btn-lg pull-right\">Click her to auto sort streams</a>\r\n\t\t<table border=1>\r\n            <tr>\r\n\t\t\t\t<th> Sort </th>\r\n\t\t\r\n\t\t\t\t<th>Stream Name</th>\r\n\t\t\t\r\n\t\t\t\t<th> </th>\r\n\t    </tr>";
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
@@ -511,7 +511,7 @@ class Streams_radio_AppAdmin extends AdminStreams
             echo "<tr>\r\n\t\t\t\t\t<td class=\"center\">" . $view_order . "</td>\r\n\t\t\t\t\t<td>" . $stream_display_name . "</td>\r\n                    <td> </th>     \r\n\t\t </tr>";
         }
         echo '</table>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function getAllStreams()
     {
@@ -529,7 +529,7 @@ class Streams_radio_AppAdmin extends AdminStreams
     {
         global $intro;
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Sorting Streams ');
+        echo panel_open('Sorting Streams ');
         $AllStreams = $this->getAllStreams();
         echo '<ul>';
         $sql = $intro->db->query('SELECT * from bouquets WHERE bouquet_status=1 order by view_order ASC;');
@@ -561,7 +561,7 @@ class Streams_radio_AppAdmin extends AdminStreams
             echo '</li>';
         }
         echo '</ul>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function Abusers()
     {
@@ -587,7 +587,7 @@ class Streams_radio_AppAdmin extends AdminStreams
         $result = $intro->db->query($SQL . '  order by user_ip ASC');
         $resultnumm = $intro->db->query($SQL);
         $totalrows = $intro->db->returned_rows;
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22(' Abusers with more than one ip (' . $totalrows . ')', 'success');
+        echo panel_open(' Abusers with more than one ip (' . $totalrows . ')', 'success');
         echo "\r\n\t  <table dir=ltr class=\"table table-bordered table-condensed table-hover\">\r\n            <tr>\r\n\t\t\t\t<th class='c'>User</th>\r\n\t\t\t\t<th class='c'>Resel</th>\r\n\t\t\t\t<th class='c'>Stream</th>\r\n\t\t\t\t<th class='c'>Server</th>\r\n\t\t\t\t<th class='c'>UserAgent</th>\r\n\t\t\t\t<th class='c'></th>\r\n\t\t\t\t<th class='c'>IP</th>\r\n\t\t\t\t<th class='c'>Container</th>\r\n\t\t\t\t<th class='c'>Uptime</th>\r\n\t\t\t\t\r\n\t\t\t</tr>";
         $i = 0;
         $now = new DateTime('now');
@@ -610,13 +610,13 @@ class Streams_radio_AppAdmin extends AdminStreams
             echo "\r\n\t\t </tr>";
         }
         echo '</table>';
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function ReplaceID()
     {
         global $intro;
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-edit"></i> Replace streams IDs ', 'info');
+        echo panel_open('<i class="icon-edit"></i> Replace streams IDs ', 'info');
         if( $this->error != '' ) 
         {
             echo $this->error;
@@ -628,7 +628,7 @@ class Streams_radio_AppAdmin extends AdminStreams
             echo "\r\n\t\t<tr>\r\n\t\t\t<td style=\"width:25%;\">Paste all IDs here, line by line :  <span style='color:#ff0000'>*</span>\r\n\t\t\t\r\n\t\t\t</br>\r\n\t\t\tExample: <br/><b>\r\n\t\t\t1<br/>\r\n\t\t\t15<br/>\r\n\t\t\t16<br/>\r\n\t\t\t145</b><br/>\r\n\t\t\t... etc\r\n\t\t\t</td>\r\n\t\t\t<td> <textarea style=\"width:100%;height:200px;\" name=\"ids\"></textarea></td>\r\n\t\t</tr>";
         }
         echo "\r\n\t\t<tr>\r\n\t\t\t<td></td>\r\n\t\t\t<td>\r\n\r\n\t\t\t\t<button type=\"submit\">\r\n\t\t\t\t\tSearch \r\n\t\t\t\t</button>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t</div>\r\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function doReplaceID()
     {
@@ -649,7 +649,7 @@ class Streams_radio_AppAdmin extends AdminStreams
         }
         if( count($ar) == 0 ) 
         {
-            $this->error = _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Error: nothing entered!', 'danger');
+            $this->error = render_alert('Error: nothing entered!', 'danger');
             $this->ReplaceID();
             exit();
         }
@@ -660,7 +660,7 @@ class Streams_radio_AppAdmin extends AdminStreams
         $result = $intro->db->query('select id,stream_display_name ' . (' ,`order` as view_order FROM `streams` WHERE id IN (' . $db_ids . ') ORDER BY `order` ASC '));
         $totalrows = $intro->db->returned_rows;
         $this->nav();
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('Found streams (' . $totalrows . ') from (' . count($ar) . ')');
+        echo panel_open('Found streams (' . $totalrows . ') from (' . count($ar) . ')');
         echo "\r\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/doReplaceID\" enctype=\"multipart/form-data\">\r\n\t\t<table border=1>\r\n            <tr>\r\n\t\t\t\t<th> Old ID </th>\r\n\t\t\r\n\t\t\t\t<th>Stream Name</th>\r\n\t\t\t\r\n\t\t\t\t<th> New ID</th>\r\n\t    </tr>";
         $i = 0;
         while( $myrow = $intro->db->fetch_assoc($result) ) 
@@ -690,7 +690,7 @@ class Streams_radio_AppAdmin extends AdminStreams
             echo '<button type="submit" class="icon-floppy btn btn-danger" OnClick="return confirm(\'Are you sure?\');"> Do Replace </button></td>';
         }
         echo "\r\n\t\t\t<td></td>\r\n\t\t</tr>\r\n\t\t</table>\r\n\t\t<input type=\"hidden\" name=\"ids\"  value=\"" . $ids . "\">\r\n\t\t<input type=\"hidden\" name=\"maa\"  value=\"run\">\r\n\t\t</form>";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
     }
     public function formatBytes($size, $precision = 0)
     {
@@ -716,13 +716,13 @@ class Streams_radio_AppAdmin extends AdminStreams
         global $intro;
         $this->nav();
         $action = $this->base . '/doSortStreams';
-        echo _obf_0D032526222A033D1A2F331C092F2C3636101E15182F22('<i class="icon-list"></i> Sort Streams ', 'info');
+        echo panel_open('<i class="icon-list"></i> Sort Streams ', 'info');
         echo '<form method="POST" id=\'drag\' enctype="multipart/form-data">';
         echo $this->Stream_Chanels();
         echo "\t\t\t\t</select>\r\n\t\t\t\t<input type='hidden' name='select1' id='select1' value=''> \r\n\t\t\t\t<input type='hidden' name='select2' id='select2' value=''> \r\n\t\t\t</td>\r\n\t\t\t<td style=\"width: 50%;\">\r\n\t\t\t\t<select style=\"width:100%;height:400px;\" id=\"vod_order_selection\" name=\"vod_order_selection[]\" multiple=\"multiple\">\r\n\t\t\t\t";
         echo $this->vedios_Chanels();
         echo "\t\t\t\t</select>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td colspan=\"2\">\r\n\t\t\t\t<button type=\"submit\" class=\"btn btn-success\">\r\n\t\t\t\t<i class=\"icon-floppy\"></i> Save Streams Order\r\n\t\t\t\t</button>\r\n\t\t\t</td>\r\n\t\t</tr>\r\n\t\t</tbody>\r\n\t\t</table>\r\n\t\t<div id=result></div>\r\n\t\t</form>\r\n\t\t";
-        echo _obf_0D011E16010C0A3322370E3E072C312F130B400C152411();
+        echo panel_close();
         echo "\t\t<script>\r\n\t\t\$(document).ready(function() {\r\n\t\t\t\$(\"#drag\").submit(function(e) {\r\n\t\t\t\te.preventDefault();\r\n\t\t\t\t\$( \"#result\" ).html('Please wait. Loading ... ' );\r\n\t\t\t\tvar x = \"\";\r\n\t\t\t\t\$('#stream_order_selection > option').each((index, obj) => {\r\n\t\t\t\t\tx = x+ \$(obj).val()+',' ;\r\n\t\t\t\t\t\$(\"#select1\" ).val(x);\r\n\t\t\t\t});\r\n\r\n\t\t\t\tvar ved = \"\";\r\n\t\t\t\t\$('#vod_order_selection > option').each((index, obj) => {\r\n\t\t\t\t\tved = ved+ \$(obj).val()+',' ;\r\n\t\t\t\t\t\$(\"#select2\" ).val(ved);\r\n\t\t\t\t});\r\n\r\n\t\t\t\tvar form = \$(this);\r\n\t\t\t\t\$.ajax({\r\n\t\t\t\t\ttype: \"POST\",\r\n\t\t\t\t\turl: '";
         echo $action;
         echo "?NH=1',\r\n\t\t\t\t\tdata: form.serialize(),\r\n\t\t\t\t\tsuccess: function(data)\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\$( \"#result\" ).html(data );\r\n\t\t\t\t\t}\r\n\t\t\t\t});\r\n\r\n\r\n\t\t\t});\r\n\t\t\t\r\n\t\t\t\$('#sbtn-up').bind('click', function() {\r\n\r\n\t\t\t\t\$('#stream_order_selection option:selected').each( function() {\r\n\t\t\t\t\tvar newPos = \$('#stream_order_selection option').index(this) - 1;\r\n\t\t\t\t\tif (newPos > -1) {\r\n\t\t\t\t\t\t\$('#stream_order_selection option').eq(newPos).before(\"<option value='\"+\$(this).val()+\"' selected='selected'>\"+\$(this).text()+\"</option>\");\r\n\t\t\t\t\t\t\$(this).remove();\r\n\t\t\t\t\t}\r\n\t\t\t\t});\r\n\t\t\t});\r\n\r\n\t\t\t\$('#sbtn-down').bind('click', function() {\r\n\t\t\t\tvar countOptions = \$('#stream_order_selection option').size();\r\n\t\t\t\tvar countSelected = \$('#stream_order_selection option:selected').size();\r\n\t\t\t\t\$('#stream_order_selection option:selected').each( function() {\r\n\t\t\t\t\tvar newPos = \$('#stream_order_selection option').index(this) + countSelected;\r\n\t\t\t\t\tif (newPos < countOptions) {\r\n\t\t\t\t\t\t\$('#stream_order_selection option').eq(newPos).after(\"<option value='\"+\$(this).val()+\"' selected='selected'>\"+\$(this).text()+\"</option>\");\r\n\t\t\t\t\t\t\$(this).remove();\r\n\t\t\t\t\t}\r\n\t\t\t\t});\r\n\t\t\t});\r\n\r\n\r\n\t\t\t\$('#vbtn-up').bind('click', function() {\r\n\r\n\t\t\t\t\$('#vod_order_selection option:selected').each( function() {\r\n\t\t\t\t\tvar newPos = \$('#vod_order_selection option').index(this) - 1;\r\n\t\t\t\t\tif (newPos > -1) {\r\n\t\t\t\t\t\t\$('#vod_order_selection option').eq(newPos).before(\"<option value='\"+\$(this).val()+\"' selected='selected'>\"+\$(this).text()+\"</option>\");\r\n\t\t\t\t\t\t\$(this).remove();\r\n\t\t\t\t\t}\r\n\t\t\t\t});\r\n\t\t\t});\r\n\r\n\t\t\t\$('#vbtn-down').bind('click', function() {\r\n\t\t\tvar countOptions = \$('#vod_order_selection option').size();\r\n\t\t\tvar countSelected = \$('#vod_order_selection option:selected').size();\r\n\t\t\t\$('#vod_order_selection option:selected').each( function() {\r\n\t\t\tvar newPos = \$('#vod_order_selection option').index(this) + countSelected;\r\n\t\t\tif (newPos < countOptions) {\r\n\t\t\t\$('#vod_order_selection option').eq(newPos).after(\"<option value='\"+\$(this).val()+\"' selected='selected'>\"+\$(this).text()+\"</option>\");\r\n\t\t\t\$(this).remove();\r\n\t\t\t}\r\n\t\t\t});\r\n\t\t\t});\t\t\r\n\t\t});\r\n\t\t</script> \r\n\t\t";
@@ -769,6 +769,6 @@ class Streams_radio_AppAdmin extends AdminStreams
             $val = intval($val);
             $intro->db->query_fast('update `streams` set `order`=\'' . $i . '\' WHERE  id=' . $val . ';');
         }
-        echo _obf_0D3D40321528110F062A0B0321102712170C15030F2232('Streams Order Saved.', 'success');
+        echo render_alert('Streams Order Saved.', 'success');
     }
 }

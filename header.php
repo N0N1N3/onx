@@ -13,7 +13,7 @@ if( $rowadmin['logo'] != '' )
 {
     $logo = 'data:image/png;base64,' . base64_encode(stripslashes($rowadmin['logo']));
 }
-$balance = _obf_0D3B1A30163C23381912245B381E2D3F0B0B340C070901($sess_admin['adminid']);
+$balance = calculate_admin_balance($sess_admin['adminid']);
 if( $sess_admin['level'] == 1 || $sess_admin['level'] == 9 || $rowadmin['manage_vod'] == 1 || $rowadmin['manage_streams'] == 1 ) 
 {
     global $options;

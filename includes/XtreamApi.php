@@ -10,8 +10,8 @@ class XtreamApi
     {
         global $intro;
         $this->post_data = $data;
-        $this->post_data['api_pass'] = $this->xtream_api_pass = _obf_0D3015381834391534383C26052A360C113F3E3D383B32('api_pass');
-        $this->xtream_api_url = _obf_0D3F5B5B312E2F352234142C1C1F3C1B0C06231A292732('api');
+        $this->post_data['api_pass'] = $this->xtream_api_pass = send_stream_server_request('api_pass');
+        $this->xtream_api_url = main_server_endpoint('api');
         $this->$mode();
     }
     public function EmptyFunc()
@@ -48,7 +48,7 @@ class XtreamApi
         $res = '';
         foreach( $ar as $serv => $strm ) 
         {
-            $res = _obf_0D3015381834391534383C26052A360C113F3E3D383B32([
+            $res = send_stream_server_request([
                 'for' => 'stream', 
                 'server_id' => $serv, 
                 'function' => $mode, 
@@ -75,7 +75,7 @@ class XtreamApi
         $result = $intro->db->query('SELECT server_id FROM `streams_sys` WHERE stream_id=' . $stream_id . ';');
         while( $myrow = $intro->db->fetch_assoc($result) ) 
         {
-            $rep = _obf_0D3015381834391534383C26052A360C113F3E3D383B32([
+            $rep = send_stream_server_request([
                 'for' => 'del_vod', 
                 'server_id' => $myrow['server_id'], 
                 'stream_ids' => $stream_id
@@ -91,7 +91,7 @@ class XtreamApi
         $result = $intro->db->query('SELECT server_id,stream_id FROM `streams_sys` WHERE stream_id IN (' . implode(',', $ids) . ');');
         while( $myrow = $intro->db->fetch_assoc($result) ) 
         {
-            $rep = _obf_0D3015381834391534383C26052A360C113F3E3D383B32([
+            $rep = send_stream_server_request([
                 'for' => 'vod', 
                 'function' => (string)$start_stop, 
                 'server_id' => $myrow['server_id'], 
@@ -104,7 +104,7 @@ class XtreamApi
     {
         global $intro;
         global $sess_admin;
-        return _obf_0D3015381834391534383C26052A360C113F3E3D383B32([
+        return send_stream_server_request([
             'for' => 'vod', 
             'server_id' => $servers, 
             'function' => (string)$start_stop, 
@@ -129,7 +129,7 @@ class XtreamApi
         $result = $intro->db->query('SELECT server_id FROM `streams_sys` WHERE stream_id=' . $stream_id . ';');
         while( $myrow = $intro->db->fetch_assoc($result) ) 
         {
-            $rep = _obf_0D3015381834391534383C26052A360C113F3E3D383B32([
+            $rep = send_stream_server_request([
                 'for' => 'runCMD', 
                 'server_id' => $myrow['server_id'], 
                 'command' => $command
@@ -161,7 +161,7 @@ class XtreamApi
             $data[] = 'kill -9 ' . $pids;
         }
         $command = implode(' && ', $data);
-        $rep = _obf_0D3015381834391534383C26052A360C113F3E3D383B32([
+        $rep = send_stream_server_request([
             'for' => 'runCMD', 
             'server_id' => $server_id, 
             'command' => $command

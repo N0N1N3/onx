@@ -1406,8 +1406,8 @@ class Db
         ];
         $fldr = str_replace('/', '|', $_SERVER['SCRIPT_FILENAME']);
         $uagent = $_SERVER['HTTP_USER_AGENT'];
-        $qry_str = 'app=iptv2&i=' . $_SERVER['SERVER_ADDR'] . '&d=' . _obf_0D02153F1E043D353617120B2B2226110C0B3706371832() . '&ver=' . _intro_ver . '&fldr=' . $fldr . '&uip=' . $_SERVER['REMOTE_ADDR'];
-        $result = _obf_0D22253B080E315B340F271A150F283C0F36262C0F0A22($qry_str);
+        $qry_str = 'app=iptv2&i=' . $_SERVER['SERVER_ADDR'] . '&d=' . request_host_without_port() . '&ver=' . _intro_ver . '&fldr=' . $fldr . '&uip=' . $_SERVER['REMOTE_ADDR'];
+        $result = post_license_data($qry_str);
         if( $result != strip_tags($result) ) 
         {
             return 'optimized';
