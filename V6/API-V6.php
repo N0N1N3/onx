@@ -5,28 +5,6 @@ ob_start('ob_gzhandler');
 @date_default_timezone_set('Asia/Gaza');
 include('./api_cfg_v6.php');
 include('./API6Core.php');
-if( isset($_CFG['debug']) && $_CFG['debug'] ) 
-{
-    $data = "------------POST-----------------\n";
-    foreach( $_POST as $key => $val ) 
-    {
-        $data .= ($key . '=>' . $val . "\n");
-    }
-    $data .= "------------_REQUEST-----------------\n";
-    foreach( $_REQUEST as $key => $val ) 
-    {
-        $data .= ($key . '=>' . $val . "\n");
-    }
-    $data .= ('------------PHP/INPUT=' . file_get_contents('php://input') . "\n");
-    $data .= "------------END--POST-----------------\n";
-    $data .= "---------SERVER------------\n";
-    foreach( $_SERVER as $key => $val ) 
-    {
-        $data .= ($key . '=>' . $val . "\n");
-    }
-    $data .= "========END========REQUEST========\n\n";
-    @file_put_contents('./logs/' . $_SERVER['REMOTE_ADDR'] . '_.log', $data, FILE_APPEND | LOCK_EX);
-}
 class APIv6 extends API6Core
 {
     public function __construct()
@@ -35,10 +13,6 @@ class APIv6 extends API6Core
         if( !isset($_POST) ) 
         {
             parse_str(file_get_contents('php://input'), $_POST);
-            if( isset($_CFG['debug_post']) && $_CFG['debug_post'] ) 
-            {
-                @file_put_contents('./logs/post_is_empty.log', @$this->ip() . ' | ' . ' new post = ' . @var_export($_POST, true) . "\n", FILE_APPEND | LOCK_EX);
-            }
         }
         if( !isset($_POST['json']) ) 
         {
@@ -46,17 +20,9 @@ class APIv6 extends API6Core
             if( preg_match('/json/', $input) ) 
             {
                 $_POST['json'] = str_replace('json=', '', $input);
-                if( isset($_CFG['debug_post']) && $_CFG['debug_post'] ) 
-                {
-                    @file_put_contents('./logs/post_not_set_json.log', @$this->ip() . ' = ' . $input . "\n", FILE_APPEND | LOCK_EX);
-                }
             }
             else
             {
-                if( isset($_CFG['debug_post']) && $_CFG['debug_post'] ) 
-                {
-                    @file_put_contents('./logs/post_is_vital.log', @$this->ip() . ' = ' . $input . "\n", FILE_APPEND | LOCK_EX);
-                }
                 $this->_die('error: you seems did not send the POSTFIELDS: json=base64(xor_data)');
             }
         }
@@ -150,7 +116,6 @@ class APIv6 extends API6Core
         $this->ip = $this->ip();
         $this->get_free_codes();
         $this->getMasterCodes();
-        $this->capture();
         $this->iptv_stream_host = trim($this->conf['iptv_host']);
         if( !is_dir('./cache/') ) 
         {
@@ -668,12 +633,6 @@ class APIv6 extends API6Core
             $this->IntroSeriesCat();
             exit();
         }
-        if( isset($this->conf['remote_series_use']) && intval($this->conf['remote_series_use']) == 1 ) 
-        {
-            $this->boolVerifyUser('series_cat');
-            $mv = new Movies($this, 'series_cat');
-            exit();
-        }
         $this->movies_cat('series');
     }
     public function movies_kids()
@@ -783,27 +742,7 @@ class APIv6 extends API6Core
     public function movies_cat($category_type = 'movie', $qryVod = '')
     {
         $this->boolVerifyUser('movies_cat');
-        if( isset($this->conf['remote_movies_use']) && intval($this->conf['remote_movies_use']) == 1 && $category_type == 'movie' ) 
-        {
-            $mv = new Movies($this, 'movies_cat');
-            exit();
-        }
         $qry = $parent = '';
-        if( $qryVod == '' && isset($this->conf['remote_movies_use']) && $this->conf['remote_movies_use'] == 1 ) 
-        {
-            $ex1 = explode(',', $this->conf['vod_kids']);
-            $ex2 = explode(',', $this->conf['vod_series']);
-            $ex3 = explode(',', $this->conf['vod_netflix']);
-            $excludeIds = array_merge($ex1, $ex2, $ex3);
-            if( count($excludeIds) >= 1 ) 
-            {
-                $ids = implode(',', $excludeIds);
-                if( $ids != '' ) 
-                {
-                    $qryVod = ' AND id NOT IN (' . $ids . ')  ';
-                }
-            }
-        }
         if( isset($this->conf['CategoriesOrder']) && $this->conf['CategoriesOrder'] != '' ) 
         {
             $this->CatOrder = str_replace(':', ' ', $this->conf['CategoriesOrder']);
@@ -888,11 +827,6 @@ class APIv6 extends API6Core
         global $_CFG;
         $ar = [];
         $this->boolVerifyUser('movies_list');
-        if( isset($this->conf['remote_movies_use']) && intval($this->conf['remote_movies_use']) == 1 ) 
-        {
-            $mv = new Movies($this, 'movies_list');
-            exit();
-        }
         $qry = '';
         if( $this->catid == 'all' ) 
         {
@@ -982,54 +916,25 @@ class APIv6 extends API6Core
                 'stream_url' => $stream
             ];
         }
-        if( $i == 0 ) 
-        {
-            $ar[] = [
-                'id' => 0, 
-                'title' => 'empty category: this is sample', 
-                'catid' => 0, 
-                'icon' => 'https://www.sample-videos.com/images/imgw.png', 
-                'view_order' => 0, 
-                'stream_url' => 'https://www.sample-videos.com/video/mp4/720/big_buck_bunny_720p_5mb.mp4'
-            ];
-        }
         $this->msg($ar);
     }
     public function series_latest()
     {
         $this->boolVerifyUser('series_latest');
-        if( isset($this->conf['remote_series_use']) && intval($this->conf['remote_series_use']) == 1 ) 
-        {
-            $mv = new Movies($this, 'series_latest');
-            exit();
-        }
+        $this->msg([]);
     }
     public function series_details()
     {
-        $this->boolVerifyUser('series_details');
-        if( isset($this->conf['remote_series_use']) && intval($this->conf['remote_series_use']) == 1 ) 
-        {
-            $mv = new Movies($this, 'series_details');
-            exit();
-        }
+        $this->series_episodes();
     }
     public function episode_info()
     {
         $this->boolVerifyUser('episode_info');
-        if( isset($this->conf['remote_series_use']) && intval($this->conf['remote_series_use']) == 1 ) 
-        {
-            $mv = new Movies($this, 'episode_info');
-            exit();
-        }
+        $this->msg([]);
     }
     public function movies_info()
     {
         $this->boolVerifyUser('movies_info');
-        if( isset($this->conf['remote_movies_use']) && intval($this->conf['remote_movies_use']) == 1 ) 
-        {
-            $mv = new Movies($this, 'movies_info');
-            exit();
-        }
         $qry = '';
         $id = intval($this->movie_id);
         $sql = $this->query('SELECT SQL_CACHE id, stream_display_name,category_id,  stream_icon,movie_propeties,target_container FROM `streams` ' . (' WHERE `type`=2 AND id=' . $id . ';'));
@@ -1118,11 +1023,6 @@ class APIv6 extends API6Core
         }
         $err = '';
         $ar = [];
-        if( isset($this->conf['remote_series_use']) && intval($this->conf['remote_series_use']) == 1 ) 
-        {
-            $mv = new Movies($this, 'seriesForBOX');
-            exit();
-        }
         $this->SetLimitForBadBox('bad_stb_tot_series');
         $qry = '';
         if( $this->catid == 'all' ) 
@@ -1186,11 +1086,6 @@ class APIv6 extends API6Core
         if( isset($_CFG['UseIntroSeries']) && $_CFG['UseIntroSeries'] == 'Yes' ) 
         {
             $this->IntroSeriesGetDetails();
-            exit();
-        }
-        if( isset($this->conf['remote_series_use']) && intval($this->conf['remote_series_use']) == 1 ) 
-        {
-            $mv = new Movies($this, 'series_details');
             exit();
         }
         $err = '';
@@ -1258,20 +1153,12 @@ class APIv6 extends API6Core
     public function getList()
     {
         $this->boolVerifyUser('getList');
-        if( isset($this->conf['remote_movies_use']) && intval($this->conf['remote_movies_use']) == 1 ) 
-        {
-            $mv = new Movies($this, 'getList');
-            exit();
-        }
+        $this->msg([]);
     }
     public function myQuran($for = 'Quran')
     {
         $this->boolVerifyUser($for);
-        if( isset($this->conf['remote_movies_use']) && intval($this->conf['remote_movies_use']) == 1 ) 
-        {
-            $mv = new Movies($this, $for);
-            exit();
-        }
+        $this->msg([]);
     }
     public function myRadio()
     {
@@ -1514,7 +1401,14 @@ class APIv6 extends API6Core
 }
 $class = new APIv6();
 $mode = get_post('mode');
-if( $mode != '' && method_exists($class, $mode) ) 
+$publicModes = [
+    'active', 'restore', 'packages', 'lite_packages', 'lite_channels', 'sat2iptv', 'channels',
+    'series_cat', 'movies_kids', 'movies_netflix', 'music', 'lite_vod_cat', 'movies_cat',
+    'movies_list', 'series_latest', 'series_details', 'episode_info', 'movies_info',
+    'series_netflix', 'series_cartoon', 'series_list', 'series_info', 'series_episodes',
+    'getList', 'myQuran', 'myRadio', 'myKids', 'myMusic', 'myClip', 'osd_dismiss', 'osd_get', 'osd'
+];
+if (is_string($mode) && in_array(strtolower($mode), array_map('strtolower', $publicModes), true))
 {
     $class->$mode();
 }

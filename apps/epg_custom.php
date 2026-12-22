@@ -30,7 +30,7 @@ class Epg_AppAdmin
         global $intro;
         global $sess_admin;
         echo policy($sess_admin['adminid'], $this->appname . '.php');
-        echo "\n\t\t<div class=\"app_nav\">\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\">\n\t\t\t<icon class=\"icon-list\">EPG</icon>\n\t\t</a>\n\t\t<a class=\"btn btn-success\" href=\"" . $this->base . "/Form?t=add\">Add New Channel</a>\n\t\t<a class=\"btn btn-warning\" href=\"" . $this->base . "/Import\"><i class='icon-up'></i> Import New EPG file</a>\n\t\t<br/>\n\t\t<a target='_blanck' class=\"btn btn-danger\" href=\"http://ipsat2017.com/movie/epg/epg.php\"><i class='icon-eye'></i>View EPG</a>\n\t\t</div>");
+        echo "\n\t\t<div class=\"app_nav\">\n\t\t<a class=\"btn btn-" . action_button_class('index') . ('" href="' . $this->base . "/index\">\n\t\t\t<icon class=\"icon-list\">EPG</icon>\n\t\t</a>\n\t\t<a class=\"btn btn-success\" href=\"" . $this->base . "/Form?t=add\">Add New Channel</a>\n\t\t<a class=\"btn btn-warning\" href=\"" . $this->base . "/Import\"><i class='icon-up'></i> Import New EPG file</a>\n\t\t<br/>\n\t\t\n\t\t</div>");
     }
     public function index()
     {
@@ -241,7 +241,7 @@ class Epg_AppAdmin
             $this->Import();
             exit();
         }
-        if( $xml = simplexml_load_file($_FILES['epg']['tmp_name']) ) 
+        if( $xml = is_uploaded_file($_FILES['epg']['tmp_name']) ? simplexml_load_file($_FILES['epg']['tmp_name'], 'SimpleXMLElement', LIBXML_NONET) : false )
         {
             $intro->db->query_fast('TRUNCATE ' . PREFIX . '_epg_prog;');
         }

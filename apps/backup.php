@@ -61,34 +61,11 @@ class Backup_AppAdmin
     }
     public function options()
     {
-        global $intro;
-        global $array;
-        $sql = $intro->db->query('select * from ' . PREFIX . '_options');
-        while( $row = $intro->db->fetch_assoc($sql) ) 
-        {
-            $op_name = trim($row['name']);
-            $options[$op_name] = trim($row['val']);
-        }
-        $this->nav();
-        echo panel_open('<i class="icon-cog"></i> Remote FTP Backup Options');
-        echo "\n\t\t<form method=\"POST\" name=\"form_add\"  action=\"" . $this->base . "/Save\" enctype=\"multipart/form-data\">\n\t\t<table class=\"table table-bordered table-condensed\">\n\t\t<tr>\n\t\t\t<td>FTP Host:</td>\n\t\t\t<td><input type=\"text\" name=\"ftp_host\" value=\"" . $options['ftp_host'] . "\" size=\"30\" /> like: www.example.com</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>FTP Username;</td>\n\t\t\t<td><input type=\"text\" name=\"ftp_user\" value=\"" . $options['ftp_user'] . "\" size=\"20\" /></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>FTP Password:</td>\n\t\t\t<td><input type=\"text\" name=\"ftp_pass\" value=\"" . $options['ftp_pass'] . "\" size=\"20\" /></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>FTP Folder:</td>\n\t\t\t<td><input type=\"text\" name=\"ftp_folder\" value=\"" . $options['ftp_folder'] . "\" size=\"20\" /> Default is /</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td class=\"center\" colspan=\"2\">\n\t\t\t\t<button type=\"submit\" class=\"btn btn-success\"><i class=\"icon-floppy\"></i> Save Options </button>\t\t\t\t\n\t\t\t</td>\n\t\t</tr>\n\t\t</table>\n\t\t<input type=\"hidden\" name=\"backup_ftp_status\" value=\"\" />\n\t\t</form>";
-        echo panel_close();
+        echo render_alert('Only local backups are enabled.', 'warning');
     }
     public function Save()
     {
-        global $intro;
-        global $array;
-        foreach( $_POST as $key => $val ) 
-        {
-            if( $key != 'maa' && $key != 'B1' && $key != 'app_name' && $key != 'app_action' ) 
-            {
-                $val = $intro->input->post($key);
-                $val = addslashes($val);
-                $this->OptionsCheckNew($key);
-                $intro->db->query('update ' . PREFIX . ('_options set val=\'' . $val . '\' where name=\'' . $key . '\''));
-            }
-        }
-        $intro->redirect($this->appname, 'options');
+        echo render_alert('Only local backups are enabled.', 'warning');
     }
     public function OptionsCheckNew($name)
     {

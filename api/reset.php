@@ -6,7 +6,7 @@ $intro->auth->flag = 'admin';
 $class = new Reset();
 $mode = get_post('mode');
 PanelLogger::requestStart('api_reset', $mode);
-if( $mode != '' && method_exists($class, $mode) ) 
+if (is_string($mode) && in_array(strtolower($mode), ['login', 'resetcode'], true))
 {
     PanelLogger::actionStart('api_reset', $mode);
     try

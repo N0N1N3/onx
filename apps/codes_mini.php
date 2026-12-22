@@ -470,7 +470,7 @@ class Codes_mini_AppAdmin
             $thelog = str_replace('@Wrong Code', '<span class=\'label label-danger\'>@Wrong Code</span>', $thelog);
             $thelog = str_replace('ReActivation', '<span class=\'label label-default\'>ReActivation</span>', $thelog);
             $thelog = str_replace('Success', '<span class=\'label label-success\'>Success</span>', $thelog);
-            echo '<tr class="' . $BG . "\">\r\n\t\t\t\t\t<td class=\"center\">" . $id . "</td>\r\n\t\t\t\t\t<td class=\"center\">" . $ver . "</td>\r\n\t\t\t\t\t<td class=\"center\">" . $array['admins'][$adminid] . "</td>\r\n                     <td class=\"center\">" . $dtime . "</th>\r\n                     <td class=\"center\">" . $code . "</th>\r\n                     <td class=\"center\">" . $serial . "</th>\r\n                     <td class=\"center\">" . $mac . "</th>\r\n                     <td class=\"center\"><a href='http://ipinfo.io/" . $ip . '\' target=\'_blank\'>' . $ip . "</a></th>\r\n                     <td>" . $thelog . "</th>     \r\n                     <td>" . $uagent . "</th>     \r\n\t\t </tr>";
+            echo '<tr class="' . $BG . "\">\r\n\t\t\t\t\t<td class=\"center\">" . $id . "</td>\r\n\t\t\t\t\t<td class=\"center\">" . $ver . "</td>\r\n\t\t\t\t\t<td class=\"center\">" . $array['admins'][$adminid] . "</td>\r\n                     <td class=\"center\">" . $dtime . "</th>\r\n                     <td class=\"center\">" . $code . "</th>\r\n                     <td class=\"center\">" . $serial . "</th>\r\n                     <td class=\"center\">" . $mac . "</th>\r\n                     <td class=\"center\"><span>" . htmlspecialchars($ip, ENT_QUOTES, 'UTF-8') . "</span></th>\r\n                     <td>" . $thelog . "</th>     \r\n                     <td>" . $uagent . "</th>     \r\n\t\t </tr>";
         }
         echo '</table>';
         echo panel_close();
@@ -482,7 +482,7 @@ class Codes_mini_AppAdmin
         {
             @extract($row);
             $i++;
-            echo "<tr>\r\n\t\t\t\t<td class=\"center\">" . $id . "</td>\r\n\t\t\t\t<td class=\"center\">" . $stream_id . "</td>\r\n\t\t\t\t<td class=\"center\">" . $client_status . "</th>\r\n\t\t\t\t<td class=\"center\">" . $query_string . "</th>\r\n\t\t\t\t<td class=\"center\">" . $user_agent . "</th>\r\n\t\t\t\t<td class=\"center\"><a href='https://cmyip.com/search-ip.php?ip=" . $ip . '\' target=\'_blank\'>' . $ip . "</a></th>\r\n\t\t\t\t<td class=\"center\">" . @date('Y-m-d H:i:s', $date) . ("</th>\r\n\t\t\t\t<td>" . $cnt . "</th>     \r\n\t\t\t\t\t\r\n\t\t\t</tr>");
+            echo "<tr>\r\n\t\t\t\t<td class=\"center\">" . $id . "</td>\r\n\t\t\t\t<td class=\"center\">" . $stream_id . "</td>\r\n\t\t\t\t<td class=\"center\">" . $client_status . "</th>\r\n\t\t\t\t<td class=\"center\">" . $query_string . "</th>\r\n\t\t\t\t<td class=\"center\">" . $user_agent . "</th>\r\n\t\t\t\t<td class=\"center\"><span>" . htmlspecialchars($ip, ENT_QUOTES, 'UTF-8') . "</span></th>\r\n\t\t\t\t<td class=\"center\">" . @date('Y-m-d H:i:s', $date) . ("</th>\r\n\t\t\t\t<td>" . $cnt . "</th>     \r\n\t\t\t\t\t\r\n\t\t\t</tr>");
         }
         echo '</table>';
         echo panel_close();

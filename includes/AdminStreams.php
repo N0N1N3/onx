@@ -192,7 +192,14 @@ class AdminStreams
         global $sess_admin;
         $id = $streams = intval($intro->input->get_post('id'));
         $bypass = intval($intro->input->get_post('bypass'));
-        $host = main_server_endpoint('host_port') . ('live/' . $intro->option['play_strm_user'] . '/' . $intro->option['play_strm_pass'] . '/' . $id . '.m3u8');
+        $origin = rtrim(main_server_endpoint('host_port'), '/');
+        if (!preg_match('~^http://[a-zA-Z0-9.-]+:[0-9]{1,5}$~D', $origin)) {
+            return;
+        }
+        if (!headers_sent()) {
+            header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' $origin; media-src 'self' blob: $origin; worker-src 'self' blob:; object-src 'none'; base-uri 'self'");
+        }
+        $host = $origin . '/' . ('live/' . $intro->option['play_strm_user'] . '/' . $intro->option['play_strm_pass'] . '/' . $id . '.m3u8');
         $sql = $intro->db->query('SELECT * FROM users where username=\'' . $intro->option['play_strm_user'] . '\' AND password=\'' . $intro->option['play_strm_pass'] . '\';');
         $row = $intro->db->fetch_assoc($sql);
         if( isset($row['id']) ) 
@@ -226,7 +233,7 @@ class AdminStreams
         {
             exit( render_alert("<h3>Please set: User/Pass to Play Streams <br/>Go to \n\t\t\t<a href=\"" . $intro->app_url('options', 'index', '#userToPlayStrm') . "\">Tools-> Codes Options</a>\n\t\t\t<br/> First create username from <a href=\"" . $intro->app_url('users', 'Form', '?t=add') . "\">Users</a> with 5 connections for HLS\n\t\t\t<br/> This user will be used to play streams.\n\t\t\t<br>Then set: User/Pass to Play Streams from Streams List</h3>", 'danger') );
         }
-        echo "<html>\n\t\t<head>\n\t\t<script src=\"https://cdn.jsdelivr.net/npm/hls.js@latest\"></script>\n\t\t</head>\n\t\t<body>\n\t\t<video id=\"video\" width=\"100%\" height=\"100%\" controls></video>\n\t\t<script>\n\t\tvar video = document.getElementById('video');\n\t\tif(Hls.isSupported()) {\n\t\t\tvar hls = new Hls();\n\t\t\thls.loadSource('" . $host . "');\n\t\t\thls.attachMedia(video);\n\t\t\thls.on(Hls.Events.MANIFEST_PARSED,function() {video.play();});\n\t\t}\n\t\t</script>\n\t\t</body>\n\t\t</html>";
+        echo "<html>\n\t\t<head>\n\t\t<script src=\"" . admin_path . "style/local/hls.min.js\"></script>\n\t\t</head>\n\t\t<body>\n\t\t<video id=\"video\" width=\"100%\" height=\"100%\" controls></video>\n\t\t<script>\n\t\tvar video = document.getElementById('video');\n\t\tif(Hls.isSupported()) {\n\t\t\tvar hls = new Hls();\n\t\t\thls.loadSource('" . $host . "');\n\t\t\thls.attachMedia(video);\n\t\t\thls.on(Hls.Events.MANIFEST_PARSED,function() {video.play();});\n\t\t}\n\t\t</script>\n\t\t</body>\n\t\t</html>";
     }
     public function Stop()
     {

@@ -65,7 +65,6 @@ class Auth
             $date = Date('Y-m-d H:i:s');
             $user_agent = $this->user_agent();
             $this->db->query('UPDATE ' . PREFIX . '_admin SET ' . (' ipaddress=\'' . $ip . '\',user_agent=\'' . $user_agent . '\', ') . (' lastlogin=\'' . $date . '\' WHERE adminid=') . intval($row['adminid']) . ';');
-            $this->db->_optimize_db('solus_admin', 'solus_logs', 'solus_logs_sys');
             return true;
         }
         return false;

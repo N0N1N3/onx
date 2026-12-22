@@ -631,6 +631,15 @@ class Servers_AppAdmin
         }
         return "\n\t\t<div class=\"progress\" style=\"margin-bottom: 0;\">\n\t\t\t<div class=\"progress-bar progress-bar-" . $color . '" role="progressbar" aria-valuenow="' . $val . "\"\n\t\t\t\taria-valuemin=\"0\" aria-valuemax=\"" . $valuemax . '" style="width:' . $val . "%;color:#777777;\">\n\t\t\t\t" . $val . "%\n\t\t\t</div>\n\t\t</div>";
     }
+    private function xtreamSsh($server_ip, $ssh_port)
+    {
+        if (!filter_var($server_ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) ||
+            !filter_var($ssh_port, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 65535]])) {
+            echo render_alert('Invalid Xtream SSH endpoint.', 'danger');
+            return null;
+        }
+        return new Net_SSH2($server_ip, (int)$ssh_port);
+    }
     public function FixGeoIP()
     {
         global $intro;
@@ -643,12 +652,15 @@ class Servers_AppAdmin
         $pwd = legacy_decode_server_credential($row['ssh_password']);
         $this->nav();
         echo panel_open('Fix no clients connect for server: ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
-        $ssh = new Net_SSH2($server_ip, $ssh_port);
+        $ssh = $this->xtreamSsh($server_ip, $ssh_port);
+        if (!$ssh) {
+            return;
+        }
         if( !$ssh->login('root', $pwd) ) 
         {
             exit( render_alert('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
         }
-        $ssh->exec(' wget -t 5 -O /tmp/GeoLite2.mmdb  http://localhost/uploads/GeoLite2.mmdb');
+        $ssh->exec(' wget --no-proxy --max-redirect=0 -t 5 -O /tmp/GeoLite2.mmdb  http://127.0.0.1/uploads/GeoLite2.mmdb');
         $size = intval($ssh->exec(' du  /tmp/GeoLite2.mmdb | cut -f1'));
         if( $size > 3000 ) 
         {
@@ -686,7 +698,10 @@ class Servers_AppAdmin
         $pwd = legacy_decode_server_credential($row['ssh_password']);
         $this->nav();
         echo panel_open('Flush Firewall: ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
-        $ssh = new Net_SSH2($server_ip, $ssh_port);
+        $ssh = $this->xtreamSsh($server_ip, $ssh_port);
+        if (!$ssh) {
+            return;
+        }
         if( !$ssh->login('root', $pwd) ) 
         {
             exit( render_alert('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
@@ -709,7 +724,10 @@ class Servers_AppAdmin
         $pwd = legacy_decode_server_credential($row['ssh_password']);
         $this->nav();
         echo panel_open('Clean tmp, logs, streams tmp: ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
-        $ssh = new Net_SSH2($server_ip, $ssh_port);
+        $ssh = $this->xtreamSsh($server_ip, $ssh_port);
+        if (!$ssh) {
+            return;
+        }
         if( !$ssh->login('root', $pwd) ) 
         {
             exit( render_alert('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
@@ -725,28 +743,7 @@ class Servers_AppAdmin
     }
     public function Youtube()
     {
-        global $intro;
-        $sid = intval($intro->input->get_post('id'));
-        $sql = $intro->db->query('SELECT * FROM streaming_servers WHERE id=' . $sid . ';');
-        $row = $intro->db->fetch_assoc($sql);
-        $server_ip = $row['server_ip'];
-        $ssh_port = $row['ssh_port'];
-        $http_broadcast_port = $row['http_broadcast_port'];
-        $pwd = legacy_decode_server_credential($row['ssh_password']);
-        $this->nav();
-        echo panel_open('Update Youtube libraray: ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
-        $ssh = new Net_SSH2($server_ip, $ssh_port);
-        if( !$ssh->login('root', $pwd) ) 
-        {
-            exit( render_alert('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
-        }
-        $ssh->exec(' sudo apt-get install -y python &>/dev/null &');
-        $ssh->exec(' sudo rm -f /home/xtreamcodes/iptv_xtream_codes/bin/youtube &>/dev/null &');
-        $ssh->exec(' sudo wget https://yt-dl.org/downloads/latest/youtube-dl -O /home/xtreamcodes/iptv_xtream_codes/bin/youtube &>/dev/null &');
-        $ssh->exec(' sudo chmod a+rx /home/xtreamcodes/iptv_xtream_codes/bin/youtube &>/dev/null &');
-        $ssh->disconnect();
-        echo render_alert('<h4>Success.</h4>', 'success');
-        echo panel_close();
+        echo render_alert('External service disabled. Only configured Xtream servers are supported.', 'warning');
     }
     public function Reboot()
     {
@@ -760,7 +757,10 @@ class Servers_AppAdmin
         $pwd = legacy_decode_server_credential($row['ssh_password']);
         $this->nav();
         echo panel_open('Reboot server : ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
-        $ssh = new Net_SSH2($server_ip, $ssh_port);
+        $ssh = $this->xtreamSsh($server_ip, $ssh_port);
+        if (!$ssh) {
+            return;
+        }
         if( !$ssh->login('root', $pwd) ) 
         {
             exit( render_alert('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
@@ -782,7 +782,10 @@ class Servers_AppAdmin
         $pwd = legacy_decode_server_credential($row['ssh_password']);
         $this->nav();
         echo panel_open('Disk Space for : ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
-        $ssh = new Net_SSH2($server_ip, $ssh_port);
+        $ssh = $this->xtreamSsh($server_ip, $ssh_port);
+        if (!$ssh) {
+            return;
+        }
         if( !$ssh->login('root', $pwd) ) 
         {
             exit( render_alert('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
@@ -852,7 +855,10 @@ class Servers_AppAdmin
         $pwd = legacy_decode_server_credential($row['ssh_password']);
         $this->nav();
         echo panel_open('Config file for Server Name: ' . $row['server_name'] . ' ' . $row['server_ip'], 'success');
-        $ssh = new Net_SSH2($server_ip, $ssh_port);
+        $ssh = $this->xtreamSsh($server_ip, $ssh_port);
+        if (!$ssh) {
+            return;
+        }
         if( !$ssh->login('root', $pwd) ) 
         {
             exit( render_alert('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
@@ -938,7 +944,10 @@ class Servers_AppAdmin
             $this->nav();
             echo panel_open();
         }
-        $ssh = new Net_SSH2($server_ip, $ssh_port);
+        $ssh = $this->xtreamSsh($server_ip, $ssh_port);
+        if (!$ssh) {
+            return;
+        }
         if( !$ssh->login('root', $pwd) ) 
         {
             $loginRes = render_alert('<h4>Error: Login Failed</h4>', 'danger');
@@ -1011,7 +1020,10 @@ class Servers_AppAdmin
         $pwd = legacy_decode_server_credential($row['ssh_password']);
         $this->nav();
         echo panel_open('Install Services for: ' . $row['server_name'] . ' ' . $row['server_ip'], 'warning');
-        $ssh = new Net_SSH2($server_ip, $ssh_port);
+        $ssh = $this->xtreamSsh($server_ip, $ssh_port);
+        if (!$ssh) {
+            return;
+        }
         if( !$ssh->login('root', $pwd) ) 
         {
             exit( render_alert('<h4>Error: SSH Login Failed , please check IP/PORT/Password.</h4>', 'danger') );
@@ -1053,7 +1065,10 @@ class Servers_AppAdmin
         $ssh_port = $row['ssh_port'];
         $http_broadcast_port = $row['http_broadcast_port'];
         $pwd = legacy_decode_server_credential($row['ssh_password']);
-        $ssh = new Net_SSH2($server_ip, $ssh_port);
+        $ssh = $this->xtreamSsh($server_ip, $ssh_port);
+        if (!$ssh) {
+            return;
+        }
         if( !$ssh->login('root', $pwd) ) 
         {
             exit( render_alert('<h4>Error: Login Failed</h4>', 'danger') );
@@ -1186,49 +1201,7 @@ class Servers_AppAdmin
     }
     public function doMainInstall()
     {
-        global $intro;
-        global $error;
-        $server_ip = trim($intro->input->post('server_ip'));
-        $server_ip6 = trim($intro->input->post('server_ip6'));
-        $ssh_port = intval($intro->input->post('ssh_port'));
-        $ssh_user = trim($intro->input->post('ssh_user'));
-        $ssh_password = trim($intro->input->post('ssh_password'));
-        $mysql_password = trim($intro->input->post('mysql_password'));
-        if( $server_ip == '' || $ssh_port == 0 || $ssh_user == '' || $ssh_password == '' || $mysql_password == '' ) 
-        {
-            if( $server_ip == '' ) 
-            {
-                $error['server_ip'] = '<span class=\'error\'>Required!</span>';
-            }
-            if( $ssh_port == 0 ) 
-            {
-                $error['ssh_port'] = '<span class=\'error\'>Required!</span>';
-            }
-            if( $ssh_user == '' ) 
-            {
-                $error['ssh_user'] = '<span class=\'error\'>Required!</span>';
-            }
-            if( $ssh_password == '' ) 
-            {
-                $error['ssh_password'] = '<span class=\'error\'>Required!</span>';
-            }
-            if( $mysql_password == '' ) 
-            {
-                $error['mysql_password'] = '<span class=\'error\'>Required!</span>';
-            }
-            $this->MainInstall();
-            exit();
-        }
-        $this->nav();
-        echo panel_open(' Start Main Server Installer ', 'success');
-        $ssh = new Net_SSH2($server_ip, $ssh_port);
-        if( !$ssh->login($ssh_user, $ssh_password) ) 
-        {
-            exit( render_alert('<h4>Error: Login Failed. Please check SSH login info.</h4>', 'danger') );
-        }
-        $ssh->disconnect();
-        echo render_alert('<h4>Success.</h4>', 'success');
-        echo panel_close();
+        echo render_alert('External service disabled. Only configured Xtream servers are supported.', 'warning');
     }
     public function KeyToPass()
     {
@@ -1250,72 +1223,6 @@ class Servers_AppAdmin
     }
     public function doKeyToPass()
     {
-        global $intro;
-        global $error;
-        $server_ip = trim($intro->input->post('server_ip'));
-        $server_ip6 = trim($intro->input->post('server_ip6'));
-        $ssh_port = intval($intro->input->post('ssh_port'));
-        $ssh_user = trim($intro->input->post('ssh_user'));
-        $ssh_password = trim($intro->input->post('ssh_password'));
-        $ssh_key_phrase = trim($intro->input->post('ssh_key_phrase'));
-        $new_root_password = trim($intro->input->post('new_root_password'));
-        if( $ssh_port == 0 || $ssh_user == '' || !is_uploaded_file($_FILES['key_file']['tmp_name']) || $server_ip == '' || $new_root_password == '' || strlen($new_root_password) < 8 ) 
-        {
-            if( $ssh_port == 0 ) 
-            {
-                $error['ssh_port'] = render_alert('Enter SSH Port!', 'danger');
-            }
-            if( $ssh_user == '' ) 
-            {
-                $error['ssh_user'] = render_alert('Enter SSH User!', 'danger');
-            }
-            if( $server_ip == '' ) 
-            {
-                $error['server_ip'] = render_alert('Enter server IP!', 'danger');
-            }
-            if( $new_root_password == '' ) 
-            {
-                $error['new_root_password'] = render_alert('Enter New root Password!', 'danger');
-            }
-            if( strlen($new_root_password) < 8 ) 
-            {
-                $error['new_root_password'] = render_alert('New root Password Must be 8 chars or more AND must be Strong Password!', 'danger');
-            }
-            if( !is_uploaded_file($_FILES['key_file']['tmp_name']) ) 
-            {
-                $error['key_file'] = render_alert('Please Upload SSH Key!', 'danger');
-            }
-            $this->KeyToPass();
-            exit();
-        }
-        $this->nav();
-        echo panel_open(' Set Password for root ', 'success');
-        $key = new Crypt_RSA();
-        if( $ssh_key_phrase != '' ) 
-        {
-            $key->setPassword($ssh_key_phrase);
-        }
-        $key->loadKey(file_get_contents($_FILES['key_file']['tmp_name']));
-        $ssh = new Net_SSH2($server_ip);
-        if( !$ssh->login($ssh_user, $key) ) 
-        {
-            exit( render_alert('<h4>Error: Key Login Failed. Please check SSH Key/user info.</h4>', 'danger') );
-        }
-        $ssh->exec(' echo -e "Y" | apt install -y sudo ');
-        $ssh->exec(' sudo  sed -i \'s/#PermitRootLogin prohibit-password*/PermitRootLogin yes/\' /etc/ssh/sshd_config && sudo  sed -i \'s/#PasswordAuthentication yes*/PasswordAuthentication yes/\' /etc/ssh/sshd_config');
-        $ssh->exec(' sudo  echo \'\' > /etc/motd.head');
-        $ssh->exec(' sudo service ssh reload');
-        $pwd_change = $ssh->exec(' sudo echo -e "' . $new_root_password . "\n" . $new_root_password . '" | sudo passwd root');
-        if( preg_match('/successfully/i', $pwd_change) ) 
-        {
-            echo render_alert('<h4>Success. New root Password = ' . $new_root_password . ' </h4>', 'success');
-        }
-        else
-        {
-            echo render_alert('<h4>Failed.</h4>', 'danger');
-        }
-        echo '<textarea style="width:90%;height:100px">' . $pwd_change . '</textarea><hr>';
-        $ssh->disconnect();
-        echo panel_close();
+        echo render_alert('External service disabled. Only configured Xtream servers are supported.', 'warning');
     }
 }

@@ -169,30 +169,6 @@ class IntroTmdb
     }
     public function youtube($movie = '', $year = '', $return = 'echo')
     {
-        global $intro;
-        if( $movie == '' ) 
-        {
-            $movie = trim(urldecode($intro->input->get_post('movie')));
-        }
-        if( $year == '' ) 
-        {
-            $year = trim($intro->input->get_post('year'));
-        }
-        $movieName = str_replace(' ', '+', $movie);
-        $movieName = str_replace('.', '+', $movieName);
-        $movieYear = $year;
-        $url = 'http://www.youtube.com/results?search_query=' . $movieName . '+' . $movieYear . '+trailer&aq=1&hl=en';
-        $page = file_get_contents($url);
-        if( $page != '' && preg_match('~"url":"/watch\?v=(.*?)","webPageType"~s', $page, $matches) ) 
-        {
-            if( $return == 'echo' ) 
-            {
-                echo $matches[1];
-            }
-            else
-            {
-                return $matches[1];
-            }
-        }
+        throw new RuntimeException('External service disabled.');
     }
 }

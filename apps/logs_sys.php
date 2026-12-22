@@ -131,7 +131,7 @@ class Logs_sys_AppAdmin
             {
                 $flag = 'flag flag-' . strtolower($country);
             }
-            echo "\n\t\t\t<tr>\n\t\t\t\t<td class=\"center\">" . $id . "</td>\n\t\t\t\t<td class=\"center\">" . $admin_user . "</td>\n\t\t\t\t<td class=\"center\">" . $dtime . "</th>\n\t\t\t\t<td class=\"center\">" . $app . "</th>\n\t\t\t\t<td class=\"center\">" . $action . "</th>\n\t\t\t\t<td class=\"center\"><a href='https://www.ip2location.com/demo/" . $ip . '\' target=\'_blank\'>' . $ip . "</a></th>\n\t\t\t\t<td class=\"center\"><img src=\"" . admin_path . ('style/css/flags/blank.gif" class="' . $flag . '" title="' . $country . "\" /></th>\n\t\t\t\t<td><a class='AjaxModal' href='" . $this->base . '/View?id=' . $id . '&amp;NH=1\'>' . $the_log . "</a></th>     \n\t\t\t</tr>");
+            echo "\n\t\t\t<tr>\n\t\t\t\t<td class=\"center\">" . $id . "</td>\n\t\t\t\t<td class=\"center\">" . $admin_user . "</td>\n\t\t\t\t<td class=\"center\">" . $dtime . "</th>\n\t\t\t\t<td class=\"center\">" . $app . "</th>\n\t\t\t\t<td class=\"center\">" . $action . "</th>\n\t\t\t\t<td class=\"center\"><span>" . htmlspecialchars($ip, ENT_QUOTES, 'UTF-8') . "</span></th>\n\t\t\t\t<td class=\"center\"><img src=\"" . admin_path . ('style/css/flags/blank.gif" class="' . $flag . '" title="' . $country . "\" /></th>\n\t\t\t\t<td><a class='AjaxModal' href='" . $this->base . '/View?id=' . $id . '&amp;NH=1\'>' . $the_log . "</a></th>     \n\t\t\t</tr>");
         }
         echo '</table>';
         $order = str_replace(' desc', '_desc', $order);

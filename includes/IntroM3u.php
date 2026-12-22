@@ -66,8 +66,6 @@ class IntroM3u
                 $_M3U .= ('#EXTINF:-1 tvg-id="" tvg-name="' . $stream_display_name . '" ' . ('tvg-logo="' . $stream_icon . '" group-title="' . $bouquet_name . '",' . $stream_display_name . "\n") . ($stream . "\n"));
             }
         }
-        $curl = new IntroCurl($intro->option['remote_movies_api']);
-        $_M3U .= $curl->getM3uVOD();
         file_put_contents($this->FileName, $_M3U);
         unset($_M3U);
     }

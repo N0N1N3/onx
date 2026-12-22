@@ -2,9 +2,9 @@
 define('_CHECK_X_ME', true);
 require('../load2.php');
 require('API_USER_CFG.php');
-$class = new intro_ps();
+$class = new OnxUserApi();
 $mode = $intro->input->get_post('mode');
-if( $mode != '' && method_exists($class, $mode) ) 
+if (is_string($mode) && in_array(strtolower($mode), ['bouquets', 'bouquets_json', 'add_user', 'edit_user', 'add_code', 'del_user', 'sus_user', 'code_reset', 'code_info', 'code_logs', 'devices', 'renew_user', 'renew_code'], true))
 {
     $class->$mode();
 }
@@ -12,7 +12,7 @@ else
 {
     echo 'Error: mode not defined.';
 }
-class intro_ps
+class OnxUserApi
 {
     private $cfg = null;
     private $length = null;

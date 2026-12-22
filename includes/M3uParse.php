@@ -13,6 +13,9 @@ class M3uParse
     {
         global $intro;
         global $array;
+        if (!is_uploaded_file($data)) {
+            return;
+        }
         $data = file_get_contents($data);
         $data = explode("\n", $data);
         if( isset($data[0]) && strlen($data[0]) < 10 ) 

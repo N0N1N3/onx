@@ -143,7 +143,7 @@ class Logs_AppAdmin
             {
                 $flag = 'flag flag-' . strtolower($country);
             }
-            echo "\n\t\t\t<tr>\n\t\t\t\t<td class=\"center\">" . $id . "</td>\n\t\t\t\t<td class=\"center\">" . $ver . "</td>\n\t\t\t\t<td class=\"center\">" . $array['admins'][$adminid] . "</td>\n\t\t\t\t<td class=\"center\">" . $dtime . "</th>\n\t\t\t\t<td class=\"center\">" . $model . "</th>\n\t\t\t\t<td class=\"center\">" . $code . "</th>\n\t\t\t\t<td class=\"center\">" . $serial . "</th>\n\t\t\t\t<td class=\"center\">" . $mac . "</th>\n\t\t\t\t<td class=\"center\"><a href='https://www.ip2location.com/demo/" . $ip . '\' target=\'_blank\'>' . $ip . "</a></th>\n\t\t\t\t<td><img src=\"" . admin_path . ('style/css/flags/blank.gif" class="' . $flag . '" title="' . $country . "\" /></th>     \n\t\t\t\t<td>" . $thelog . "</th>     \n\t\t\t\t<td>" . $uagent . "</th>     \n\t\t </tr>");
+            echo "\n\t\t\t<tr>\n\t\t\t\t<td class=\"center\">" . $id . "</td>\n\t\t\t\t<td class=\"center\">" . $ver . "</td>\n\t\t\t\t<td class=\"center\">" . $array['admins'][$adminid] . "</td>\n\t\t\t\t<td class=\"center\">" . $dtime . "</th>\n\t\t\t\t<td class=\"center\">" . $model . "</th>\n\t\t\t\t<td class=\"center\">" . $code . "</th>\n\t\t\t\t<td class=\"center\">" . $serial . "</th>\n\t\t\t\t<td class=\"center\">" . $mac . "</th>\n\t\t\t\t<td class=\"center\"><span>" . htmlspecialchars($ip, ENT_QUOTES, 'UTF-8') . "</span></th>\n\t\t\t\t<td><img src=\"" . admin_path . ('style/css/flags/blank.gif" class="' . $flag . '" title="' . $country . "\" /></th>     \n\t\t\t\t<td>" . $thelog . "</th>     \n\t\t\t\t<td>" . $uagent . "</th>     \n\t\t </tr>");
         }
         echo '</table>';
         $order = str_replace(' desc', '_desc', $order);
@@ -206,7 +206,7 @@ class Logs_AppAdmin
         {
             @extract($myrow);
             $date = ($date != '' ? date('Y-m-d H:i:s', $date) : '');
-            echo "<tr>\n\t\t\t\t<td class=\"center\">" . $user_name . "</td>\n\t\t\t\t<td class=\"c\">" . $stream_name . "</td>\n\t\t\t\t<td class=\"c\">" . $client_status . "</th>\n\t\t\t\t<td class=\"c\">" . $query_string . "</th>\n\t\t\t\t<td class=\"c\"><a title=\"" . $user_agent . '">' . substr($user_agent, 0, 15) . ("</a></th>\n\t\t\t\t<td class=\"c\"><a href='https://www.ip2location.com/demo/" . $ip . '\' target=\'_blank\'>' . $ip . "</a></th>\n\t\t\t\t<td class=\"c\">" . $extra_data . "</th>\n\t\t\t\t<td class=\"c\">" . $date . "</th>\n\n\t\t\t</tr>");
+            echo "<tr>\n\t\t\t\t<td class=\"center\">" . $user_name . "</td>\n\t\t\t\t<td class=\"c\">" . $stream_name . "</td>\n\t\t\t\t<td class=\"c\">" . $client_status . "</th>\n\t\t\t\t<td class=\"c\">" . $query_string . "</th>\n\t\t\t\t<td class=\"c\"><a title=\"" . $user_agent . '">' . substr($user_agent, 0, 15) . ("</a></th>\n\t\t\t\t<td class=\"c\"><span>" . htmlspecialchars($ip, ENT_QUOTES, 'UTF-8') . "</span></th>\n\t\t\t\t<td class=\"c\">" . $extra_data . "</th>\n\t\t\t\t<td class=\"c\">" . $date . "</th>\n\n\t\t\t</tr>");
         }
         echo '</table>';
         echo '<center>' . render_pagination($this->base . '/Clients?order=' . $order . $params, $totalrows, $rows_per_page, $page) . '</center>';
@@ -270,7 +270,7 @@ class Logs_AppAdmin
         {
             @extract($row);
             $i++;
-            echo "<tr>\n\t\t\t\t<td class=\"center\">" . $id . "</td>\n\t\t\t\t<td class=\"center\">" . $stream_id . "</td>\n\t\t\t\t<td class=\"center\">" . $user_id . "</td>\n\t\t\t\t<td class=\"center\">" . $client_status . "</th>\n\t\t\t\t<td class=\"center\">" . $query_string . "</th>\n\t\t\t\t<td class=\"center\">" . $user_agent . "</th>\n\t\t\t\t<td class=\"center\"><a href='https://www.ip2location.com/demo/" . $ip . '\' target=\'_blank\'>' . $ip . "</a></th>\n\t\t\t\t<td class=\"center\">" . @date('Y-m-d H:i:s', $date) . ("</th>\n\t\t\t\t<td>" . $cnt . "</th>     \n\t\t\t\t\t\n\t\t\t</tr>");
+            echo "<tr>\n\t\t\t\t<td class=\"center\">" . $id . "</td>\n\t\t\t\t<td class=\"center\">" . $stream_id . "</td>\n\t\t\t\t<td class=\"center\">" . $user_id . "</td>\n\t\t\t\t<td class=\"center\">" . $client_status . "</th>\n\t\t\t\t<td class=\"center\">" . $query_string . "</th>\n\t\t\t\t<td class=\"center\">" . $user_agent . "</th>\n\t\t\t\t<td class=\"center\"><span>" . htmlspecialchars($ip, ENT_QUOTES, 'UTF-8') . "</span></th>\n\t\t\t\t<td class=\"center\">" . @date('Y-m-d H:i:s', $date) . ("</th>\n\t\t\t\t<td>" . $cnt . "</th>     \n\t\t\t\t\t\n\t\t\t</tr>");
         }
         echo '</table>';
         echo panel_close();
@@ -313,7 +313,7 @@ class Logs_AppAdmin
             {
                 $flag = 'flag flag-' . strtolower($country);
             }
-            echo "<tr>\n\t\t\t\t<td class=\"center\">" . $id . "</td>\n\t\t\t\t<td class=\"center\">" . $username . "</td>\n\t\t\t\t<td class=\"center\"><a href='https://www.ip2location.com/demo/" . $ip . '\' target=\'_blank\'>' . $ip . "</a></td>\n\t\t\t\t<td class=\"center\"><img src=\"" . admin_path . ('style/css/flags/blank.gif" class="' . $flag . '" title="' . $country . "\" /></td>\n\t\t\t\t<td class=\"center\">" . $tries . "</th>\n\t\t\t\t<td class=\"center\">") . date('Y-m-d H:i:s', $timeDiff) . ("</th>\n\t\t\t\t<td><a class=\"btn btn-danger btn-xs p_del intro_ui_del\" href=\"" . $this->base . '/DelBF?id=' . $id . "\" OnClick=\"return false;\" title=\"Delete and allow reseller to login\"><i class=\"icon-cancel-circled2\"></i></a></th>     \n\t\t\t\t\t\n\t\t\t</tr>");
+            echo "<tr>\n\t\t\t\t<td class=\"center\">" . $id . "</td>\n\t\t\t\t<td class=\"center\">" . $username . "</td>\n\t\t\t\t<td class=\"center\"><span>" . htmlspecialchars($ip, ENT_QUOTES, 'UTF-8') . "</span></td>\n\t\t\t\t<td class=\"center\"><img src=\"" . admin_path . ('style/css/flags/blank.gif" class="' . $flag . '" title="' . $country . "\" /></td>\n\t\t\t\t<td class=\"center\">" . $tries . "</th>\n\t\t\t\t<td class=\"center\">") . date('Y-m-d H:i:s', $timeDiff) . ("</th>\n\t\t\t\t<td><a class=\"btn btn-danger btn-xs p_del intro_ui_del\" href=\"" . $this->base . '/DelBF?id=' . $id . "\" OnClick=\"return false;\" title=\"Delete and allow reseller to login\"><i class=\"icon-cancel-circled2\"></i></a></th>     \n\t\t\t\t\t\n\t\t\t</tr>");
         }
         echo '</table>';
         echo panel_close();
