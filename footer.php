@@ -10,7 +10,7 @@ if( isset($intro->option['hide_introtech_copy']) && $intro->option['hide_introte
 }
 else
 {
-    echo "\n\t\t\t\t<h5 class='center'><a href='http://intro.ps/' target=_blank>" . _intro_ver . '</a></h5>';
+    echo "\n\t\t\t\t<h5 class='center'><a href='http://localhost/' target=_blank>" . _intro_ver . '</a></h5>';
 }
 echo ' Mem: <span class=\'label-success\'> ' . _obf_0D223F350731381A3F101E2F0B0536222129393F132201() . '</span>';
 echo "\t\t</div>\n\t</div>\n</div><!-- End MainContainer -->\n";

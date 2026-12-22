@@ -447,7 +447,7 @@ class APIv6 extends API6Core
             while( $row = mysqli_fetch_array($sql) ) 
             {
                 $i++;
-                $icon = (trim($row['bouquet_icon']) == '' ? 'http://intro.ps/uploads/logo/tv.png' : trim($row['bouquet_icon']));
+                $icon = (trim($row['bouquet_icon']) == '' ? 'http://localhost/uploads/logo/tv.png' : trim($row['bouquet_icon']));
                 $ar[] = [
                     'pkg_id' => $row['id'], 
                     'pkg_name' => $row['bouquet_name'], 
@@ -648,7 +648,7 @@ class APIv6 extends API6Core
                     'stream_pkg_id' => $bq_id, 
                     'stream_icon' => $icon, 
                     'stream_order' => $i, 
-					'stream_epg' => 'http://lynxiptv.com/player_api.php?username='.$this->user.'&password='.$this->pass.'&action=get_short_epg&stream_id='.$ch.'',
+					'stream_epg' => 'http://localhost/player_api.php?username='.$this->user.'&password='.$this->pass.'&action=get_short_epg&stream_id='.$ch.'',
                     'stream_url' => $stream
                 ];
                 if( isset($_CFG['vod']) && $_CFG['vod'] == 'Yes' ) 
@@ -710,7 +710,7 @@ class APIv6 extends API6Core
         {
             $i++;
             $category_icon = trim($row['category_icon']);
-            $icon = ($category_icon == '' ? 'http://intro.ps/uploads/logo/movie.png' : $category_icon);
+            $icon = ($category_icon == '' ? 'http://localhost/uploads/logo/movie.png' : $category_icon);
             $ar[] = [
                 'cat_id' => $row['id'], 
                 'cat_name' => $row['category_name'], 
@@ -770,7 +770,7 @@ class APIv6 extends API6Core
         {
             $i++;
             $category_icon = trim($row['category_icon']);
-            $icon = ($category_icon == '' ? 'http://intro.ps/uploads/logo/movie.png' : $category_icon);
+            $icon = ($category_icon == '' ? 'http://localhost/uploads/logo/movie.png' : $category_icon);
             $ar[] = [
                 'cat_id' => $row['id'], 
                 'cat_name' => $row['category_name'], 
@@ -832,7 +832,7 @@ class APIv6 extends API6Core
         {
             $i++;
             $category_icon = trim($row['category_icon']);
-            $icon = ($category_icon == '' ? 'http://intro.ps/uploads/logo/movie.png' : $category_icon);
+            $icon = ($category_icon == '' ? 'http://localhost/uploads/logo/movie.png' : $category_icon);
             $ar[] = [
                 'cat_id' => $row['id'], 
                 'cat_name' => $row['category_name'], 
@@ -864,7 +864,7 @@ class APIv6 extends API6Core
         {
             $i++;
             $category_icon = trim($row['category_icon']);
-            $icon = ($category_icon == '' ? 'http://intro.ps/uploads/logo/movie.png' : $category_icon);
+            $icon = ($category_icon == '' ? 'http://localhost/uploads/logo/movie.png' : $category_icon);
             $ar[] = [
                 'sub_id' => $row['id'], 
                 'sub_name' => $row['category_name'], 
@@ -1355,7 +1355,7 @@ class APIv6 extends API6Core
             }
             else
             {
-                $catimage = 'http://intro.ps/uploads/logo/movie.png';
+                $catimage = 'http://localhost/uploads/logo/movie.png';
             }
             $ar[] = [
                 'cat_id' => $catid, 
@@ -1391,7 +1391,7 @@ class APIv6 extends API6Core
             }
             else
             {
-                $s_photo = 'http://intro.ps/uploads/logo/movie.png';
+                $s_photo = 'http://localhost/uploads/logo/movie.png';
             }
             $JSON = json_decode($s_jsondata, true);
             $plot = (isset($JSON['series_Plot']) ? strip_tags($JSON['series_Plot']) : 'n/a');
@@ -1429,7 +1429,7 @@ class APIv6 extends API6Core
         }
         else
         {
-            $s_photo = 'http://intro.ps/uploads/logo/movie.png';
+            $s_photo = 'http://localhost/uploads/logo/movie.png';
         }
         $ar = [];
         $ar['id'] = $sid;

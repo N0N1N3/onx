@@ -6,4 +6,4 @@ $_CFG['XOR'] = "yes";
 $_CFG['XOR_KEY'] = "98676774";
 $_CFG['update_password'] = "Yes";
 $_CFG['vod'] = "Yes/No";
-$_CFG['portalName'] = "LYNX";
+$_CFG['portalName'] = "onx";

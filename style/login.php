@@ -14,7 +14,7 @@ echo $copyright;
 echo "</title>\r\n<link rel=\"stylesheet\" href=\"style/css/bootstrap.min.css\">\t\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"style/css/login.css\">\r\n<style>\r\nbody {\r\n\t\tbackground: url(style/img/loginbg.jpg) no-repeat center center fixed;\r\n\t\t-webkit-background-size: cover;\r\n\t\t-moz-background-size: cover;\r\n\t\t-o-background-size: cover;\r\n\t\tbackground-size: cover;\r\n\t}\r\n</style>\r\n</head>\r\n\r\n<body>\r\n\r\n\r\n<div class=\"container\">\r\n\t<div class=\"row\">\r\n\t\t<div class=\"col-sm-6 col-md-4 col-md-offset-4\">\r\n\t\t\t<h1 class=\"text-center login-title\">Login in</h1>\r\n\t\t\t<div class=\"account-wall\">\r\n\t\t\t\t<div class=\"row\">\r\n\t\t\t\t\t<div class=\"col-sm-12 col-md-12 text-center\">\r\n\t\t\t\t\t";
 if( isset($intro->option['hide_login_logo']) && $intro->option['hide_login_logo'] == 1 ) 
 {
-    echo '<h3 style=\'color:#4d4cff\'>Login to LYNX IPTV Panel</h3>';
+    echo '<h3 style=\'color:#4d4cff\'>Login to onx IPTV Panel</h3>';
 }
 else
 {
@@ -40,5 +40,5 @@ if( isset($intro->option['hide_introtech_copy']) && $intro->option['hide_introte
 }
 else
 {
-    echo "<center>\r\n\t<h5 class='center'><a href='http://intro.ps/' target=_blank>" . _intro_ver . "</a></h5>\r\n\t</center>";
+    echo "<center>\r\n\t<h5 class='center'><a href='http://localhost/' target=_blank>" . _intro_ver . "</a></h5>\r\n\t</center>";
 }

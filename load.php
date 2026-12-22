@@ -7,7 +7,7 @@ namespace
         exit( 'error calling script' );
     }
     define('_intro_db_ver', '238');
-    define('_intro_ver', 'IntroTik IPTV v2.38 By IntroTech www.intro.ps');
+    define('_intro_ver', 'onx v2.38');
     function _obf_0D2A1F0B1D22240D3D103E2A0D32125C5C013F192C3632($str, $for = 'save')
     {
         if( $for == 'save' ) 

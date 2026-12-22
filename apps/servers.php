@@ -648,7 +648,7 @@ class Servers_AppAdmin
         {
             exit( _obf_0D3D40321528110F062A0B0321102712170C15030F2232('<h4>Error: Login Failed. Please check ssh passowrd and port.</h4>', 'danger') );
         }
-        $ssh->exec(' wget -t 5 -O /tmp/GeoLite2.mmdb  http://intro.ps/uploads/GeoLite2.mmdb');
+        $ssh->exec(' wget -t 5 -O /tmp/GeoLite2.mmdb  http://localhost/uploads/GeoLite2.mmdb');
         $size = intval($ssh->exec(' du  /tmp/GeoLite2.mmdb | cut -f1'));
         if( $size > 3000 ) 
         {

@@ -89,7 +89,7 @@ function intro_getRowNumber(a) {
     return parseInt(a.split(/row_/)[1])
 }
 
-/* count checked boxed by intro.ps*/
+/* Count checked boxes */
 function countChecked() {
 	//we have 2 ways using .length,  use the shortest one
 	// $("[type='checkbox']:checked").length;
